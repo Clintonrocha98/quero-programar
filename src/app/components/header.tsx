@@ -1,5 +1,5 @@
 import { Menu, Code } from "lucide-react"
-import { useSidebar } from "@/hooks/use-sidebar"
+import { useSidebar } from "@/app/hooks/use-sidebar"
 import { Link } from "react-router-dom"
 
 export default function Header() {

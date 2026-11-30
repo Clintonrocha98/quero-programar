@@ -1,25 +1,25 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import Header from "./components/header";
-import { AppLayout } from "./components/layout";
-import { SidebarProvider } from "./contexts/sidebar-provider";
-import { Skeleton } from "./components/ui/skeleton";
-import HomePage from "./pages/home";
-import TechnologiesPage from "./pages/technologies-list";
-import ResourcesPage from "./pages/resources";
-import NotFound from "./pages/not-found";
-import ArticlesPage from "./pages/articles";
-import StudyPlanPage from "./pages/study-plan";
-import TechnologyDetailsPage from "./pages/technology-details";
-import DebugGuidePage from "./pages/debug-guide";
-import FourNoobsPage from "./pages/4noobs/4noobs-list";
-import FourNoobsCategoryPage from "./pages/4noobs/4noobs-details";
-import GuiaHubPage from "./pages/guia/guia-hub";
-import MentoriaHubPage from "./pages/mentoria/mentoria-hub";
-import MentoriaPagina from "./pages/mentoria/mentoria-pagina";
-import { useSeo } from "./hooks/use-seo";
+import Header from "@/app/components/header";
+import { AppLayout } from "@/app/components/layout";
+import { SidebarProvider } from "@/app/contexts/sidebar-provider";
+import { Skeleton } from "@/components/ui/skeleton";
+import HomePage from "@/pages/home";
+import TechnologiesPage from "@/pages/technologies-list";
+import ResourcesPage from "@/pages/resources";
+import NotFound from "@/components/not-found";
+import ArticlesPage from "@/pages/articles";
+import StudyPlanPage from "@/pages/study-plan";
+import TechnologyDetailsPage from "@/pages/technology-details";
+import DebugGuidePage from "@/pages/debug-guide";
+import FourNoobsPage from "@/pages/4noobs/4noobs-list";
+import FourNoobsCategoryPage from "@/pages/4noobs/4noobs-details";
+import GuiaHubPage from "@/pages/guia/guia-hub";
+import MentoriaHubPage from "@/pages/mentoria/mentoria-hub";
+import MentoriaPagina from "@/pages/mentoria/mentoria-pagina";
+import { useSeo } from "@/app/hooks/use-seo";
 
-const CurriculoPage = lazy(() => import("./pages/guia/curriculo"));
+const CurriculoPage = lazy(() => import("@/pages/guia/curriculo"));
 
 function RoteamentoComLayout() {
   const { pathname } = useLocation()

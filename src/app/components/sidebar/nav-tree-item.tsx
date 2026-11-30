@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { NavItem } from '@/types/navigation'
-import { useSidebar } from '@/hooks/use-sidebar'
-import { useActiveRoute } from '@/hooks/use-active-route'
+import { useSidebar } from '@/app/hooks/use-sidebar'
+import { useActiveRoute } from '@/app/hooks/use-active-route'
 import { cn } from '@/lib/utils'
 import { ToggleIcon } from '@/components/ui/toggle-icon'
 

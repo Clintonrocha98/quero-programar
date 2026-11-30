@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
-import { Sidebar, SidebarDrawer } from '@/components/sidebar'
-import Footer from '@/components/footer'
+import { Sidebar, SidebarDrawer } from '@/app/components/sidebar'
+import Footer from '@/app/components/footer'
 import { cn } from '@/lib/utils'
 
 type LarguraLayout = 'padrao' | 'media' | 'ampla'

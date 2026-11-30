@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { useHoverMotion } from '@/hooks/use-hover-motion'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { getMentoriaPage, mentoriaPages } from '@/data/content'
-import NotFound from '@/pages/not-found'
+import NotFound from '@/components/not-found'
 
 export default function MentoriaPagina() {
   const { pagina = '' } = useParams()

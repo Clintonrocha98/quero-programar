@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
-import { useSidebar } from '@/hooks/use-sidebar'
+import { useSidebar } from '@/app/hooks/use-sidebar'
 import { Sidebar } from './sidebar'
 import { cn } from '@/lib/utils'
 import { gsap } from '@/lib/gsap'

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { SITE_URL, montarTitulo, resolverSeo } from '@/lib/seo'
+import { SITE_URL, montarTitulo, resolverSeo } from '@/app/lib/seo'
 
 function definirConteudo(seletor: string, valor: string): void {
   document.querySelector(seletor)?.setAttribute('content', valor)

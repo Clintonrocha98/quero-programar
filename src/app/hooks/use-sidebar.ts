@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 import { SidebarContextValue } from '@/types/navigation'
-import { SidebarContext } from '@/contexts/sidebar-context'
+import { SidebarContext } from '@/app/contexts/sidebar-context'
 
 export function useSidebar(): SidebarContextValue {
   const context = useContext(SidebarContext)
