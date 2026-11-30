@@ -1,5 +1,5 @@
 import TechnologyCard from "@/components/technology-card";
-import { technologiesForCards } from "@/data/content";
+import { cardsTecnologias } from "@/data/tecnologias";
 
 
 export default function TechnologiesPage() {
@@ -7,7 +7,7 @@ export default function TechnologiesPage() {
     <main className="min-h-screen py-10 pt-6">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="grid gap-6 md:grid-cols-2">
-          {technologiesForCards.map((language) => (
+          {cardsTecnologias.map((language) => (
             <TechnologyCard key={language.name} language={language} />
           ))}
         </div>
