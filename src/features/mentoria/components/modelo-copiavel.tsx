@@ -32,18 +32,21 @@ interface ModeloCopiavelProps {
 export function ModeloCopiavel({ modelo, abertoInicialmente = false, hidden = false }: ModeloCopiavelProps) {
   const { copiado, erro, copiar } = useClipboard()
   const [aberto, setAberto] = useState(abertoInicialmente)
+  const [abertoInicialmenteAnterior, setAbertoInicialmenteAnterior] = useState(abertoInicialmente)
   const [cortado, setCortado] = useState(false)
   const refTexto = useRef<HTMLPreElement>(null)
   const papel = estiloPapel[modelo.quemEnvia]
   const idTexto = `${modelo.id}-texto`
-  const mostrarAlternancia = cortado || aberto
-  const mostrarDegrade = cortado && !aberto
 
-  useEffect(() => {
+  if (abertoInicialmente !== abertoInicialmenteAnterior) {
+    setAbertoInicialmenteAnterior(abertoInicialmente)
     if (abertoInicialmente) {
       setAberto(true)
     }
-  }, [abertoInicialmente])
+  }
+
+  const mostrarAlternancia = cortado || aberto
+  const mostrarDegrade = cortado && !aberto
 
   useEffect(() => {
     const elemento = refTexto.current
