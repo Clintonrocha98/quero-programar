@@ -10,8 +10,8 @@ import {
   roteiros,
   type DuracaoSessao,
   type RoteiroSessao as Roteiro,
-} from '@/data/mentoria-roteiro'
-import { calcularFaixas, formatarFaixa, montarTextoRoteiro } from '@/lib/mentoria-roteiro'
+} from '@/features/mentoria/data/mentoria-roteiro'
+import { calcularFaixas, formatarFaixa, montarTextoRoteiro } from '@/features/mentoria/lib/mentoria-roteiro'
 import { BarraTempoRoteiro } from './barra-tempo-roteiro'
 
 const estiloOpcao = (ativo: boolean) =>

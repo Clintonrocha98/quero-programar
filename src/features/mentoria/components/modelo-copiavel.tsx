@@ -3,7 +3,7 @@ import { Check, ChevronDown, Copy } from 'lucide-react'
 import { ToggleIcon } from '@/components/ui/toggle-icon'
 import { cn } from '@/lib/utils'
 import { useClipboard } from '@/hooks/use-clipboard'
-import type { ModeloMensagem } from '@/data/mentoria-modelos'
+import type { ModeloMensagem } from '@/features/mentoria/data/mentoria-modelos'
 import { CampoDestacado } from './campo-destacado'
 import { estiloPapel } from './papel'
 

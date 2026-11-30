@@ -1,4 +1,4 @@
-import type { QuemEnvia } from '@/data/mentoria-modelos'
+import type { QuemEnvia } from '@/features/mentoria/data/mentoria-modelos'
 
 interface EstiloPapel {
   rotulo: string

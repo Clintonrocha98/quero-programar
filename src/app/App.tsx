@@ -15,8 +15,8 @@ import DebugGuidePage from "@/pages/debug-guide";
 import FourNoobsPage from "@/pages/4noobs/4noobs-list";
 import FourNoobsCategoryPage from "@/pages/4noobs/4noobs-details";
 import GuiaHubPage from "@/pages/guia/guia-hub";
-import MentoriaHubPage from "@/pages/mentoria/mentoria-hub";
-import MentoriaPagina from "@/pages/mentoria/mentoria-pagina";
+import MentoriaHubPage from "@/features/mentoria/pages/mentoria-hub";
+import MentoriaPagina from "@/features/mentoria/pages/mentoria-pagina";
 import { useSeo } from "@/app/hooks/use-seo";
 
 const CurriculoPage = lazy(() => import("@/features/curriculo/pages/curriculo"));

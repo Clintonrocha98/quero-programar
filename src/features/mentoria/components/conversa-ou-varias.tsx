@@ -2,7 +2,7 @@ import { useId, useRef, type ReactNode } from 'react'
 import { Flag } from 'lucide-react'
 import { dashFlow } from '@/lib/animations'
 import { useEntranceMotion } from '@/hooks/use-entrance-motion'
-import { frequenciaAberta } from '@/data/mentoria-guias'
+import { frequenciaAberta } from '@/features/mentoria/data/mentoria-guias'
 
 interface ConversaOuVariasProps {
   children: ReactNode

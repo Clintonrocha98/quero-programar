@@ -5,8 +5,8 @@ import { cn } from '@/lib/utils'
 import { gsap } from '@/lib/gsap'
 import { spinOnce } from '@/lib/animations'
 import { useEntranceMotion } from '@/hooks/use-entrance-motion'
-import { gruposModelo, modelos } from '@/data/mentoria-modelos'
-import { frequenciaAberta } from '@/data/mentoria-guias'
+import { gruposModelo, modelos } from '@/features/mentoria/data/mentoria-modelos'
+import { frequenciaAberta } from '@/features/mentoria/data/mentoria-guias'
 
 interface CicloMentoriaProps {
   destino: 'pagina-modelos' | 'mesma-pagina'

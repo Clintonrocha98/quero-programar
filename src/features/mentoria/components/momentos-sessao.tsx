@@ -14,7 +14,7 @@ import { gsap } from '@/lib/gsap'
 import { fadeUp } from '@/lib/animations'
 import { useEntranceMotion } from '@/hooks/use-entrance-motion'
 import { useStateMotion } from '@/hooks/use-state-motion'
-import type { Papel } from '@/data/mentoria-guias'
+import type { Papel } from '@/features/mentoria/data/mentoria-guias'
 
 type IdMomento = 'antes' | 'durante' | 'depois'
 

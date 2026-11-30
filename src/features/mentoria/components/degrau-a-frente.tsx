@@ -2,7 +2,7 @@ import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { dropIn, fadeUp, growUp } from '@/lib/animations'
 import { useEntranceMotion } from '@/hooks/use-entrance-motion'
-import { exemplosPassoAFrente, type Papel } from '@/data/mentoria-guias'
+import { exemplosPassoAFrente, type Papel } from '@/features/mentoria/data/mentoria-guias'
 
 interface DegrauAFrenteProps {
   perspectiva: Papel | 'neutra'

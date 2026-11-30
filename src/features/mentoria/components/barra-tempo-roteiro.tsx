@@ -2,8 +2,8 @@ import { useRef } from 'react'
 import { cn } from '@/lib/utils'
 import { gsap } from '@/lib/gsap'
 import { useStateMotion } from '@/hooks/use-state-motion'
-import { ajudaRoteiro, type DuracaoSessao } from '@/data/mentoria-roteiro'
-import type { BlocoComFaixa } from '@/lib/mentoria-roteiro'
+import { ajudaRoteiro, type DuracaoSessao } from '@/features/mentoria/data/mentoria-roteiro'
+import type { BlocoComFaixa } from '@/features/mentoria/lib/mentoria-roteiro'
 
 interface BarraTempoRoteiroProps {
   faixas: BlocoComFaixa[]

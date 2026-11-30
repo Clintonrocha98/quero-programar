@@ -1,4 +1,4 @@
-import type { BlocoRoteiro, DuracaoSessao, RoteiroSessao } from '@/data/mentoria-roteiro'
+import type { BlocoRoteiro, DuracaoSessao, RoteiroSessao } from '@/features/mentoria/data/mentoria-roteiro'
 
 export interface BlocoComFaixa {
   bloco: BlocoRoteiro

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { cn } from '@/lib/utils'
-import { gruposModelo, modelos, type QuemEnvia } from '@/data/mentoria-modelos'
-import type { Papel } from '@/data/mentoria-guias'
+import { gruposModelo, modelos, type QuemEnvia } from '@/features/mentoria/data/mentoria-modelos'
+import type { Papel } from '@/features/mentoria/data/mentoria-guias'
 import { ModeloCopiavel } from './modelo-copiavel'
 import { estiloPapel } from './papel'
 

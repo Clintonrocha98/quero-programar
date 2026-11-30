@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { FadeUp } from '@/components/ui/fade-up'
-import { cardapioTemas } from '@/data/mentoria-roteiro'
+import { cardapioTemas } from '@/features/mentoria/data/mentoria-roteiro'
 
 interface CardapioTemasProps {
   titulo: string
