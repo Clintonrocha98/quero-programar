@@ -6,7 +6,7 @@
 
 ## Tech Stack
 
-- **SPA** React 18 + TypeScript, build com Vite 5 (`package.json`).
+- **SPA** React 19 + TypeScript, build com Vite 8 (`package.json`).
 - **Roteamento:** React Router v7. As rotas ficam em `src/app/App.tsx`.
 - **Estilo:** Tailwind CSS 3 com o tema "Dark Metallic" (`tailwind.config.js`).
 - **Conteúdo:** dado TS e componentes TSX. Os recursos ficam em `src/data/recursos.ts`; as páginas de catálogo são dado em `src/features/<slug>/data/`; a narrativa é TSX na feature.

@@ -3,57 +3,53 @@ import { useMemo } from 'react'
 import { NavItem } from '@/types/navigation'
 import { navigationConfig } from '@/data/navigation'
 
+interface ActiveMatch {
+  activeItemId: string | null
+  parentIds: string[]
+}
+
 export function useActiveRoute() {
   const location = useLocation()
   const pathname = location.pathname
 
   const { activeItemId, parentIds } = useMemo(() => {
-    let foundActiveId: string | null = null
-    let foundParentIds: string[] = []
-
-    const findExactMatch = (items: NavItem[], currentParentPath: string[] = []): boolean => {
+    const findExactMatch = (items: NavItem[], currentParentPath: string[] = []): ActiveMatch | null => {
       for (const item of items) {
         if (item.href === pathname) {
-          foundActiveId = item.id
-          foundParentIds = [...currentParentPath]
-          return true
+          return { activeItemId: item.id, parentIds: currentParentPath }
         }
 
         if (item.children && item.children.length > 0) {
-          if (findExactMatch(item.children, [...currentParentPath, item.id])) {
-            return true
+          const match = findExactMatch(item.children, [...currentParentPath, item.id])
+          if (match) {
+            return match
           }
         }
       }
-      return false
+      return null
     }
 
-    const findPartialMatch = (items: NavItem[], currentParentPath: string[] = []): boolean => {
+    const findPartialMatch = (items: NavItem[], currentParentPath: string[] = []): ActiveMatch | null => {
       for (const item of items) {
         if (item.children && item.children.length > 0) {
-          if (findPartialMatch(item.children, [...currentParentPath, item.id])) {
-            return true
+          const match = findPartialMatch(item.children, [...currentParentPath, item.id])
+          if (match) {
+            return match
           }
         }
 
         // O "/" final evita que /tecnologias case com /tecnologias-avancadas.
         if (item.href && item.href !== '/' && pathname.startsWith(item.href + '/')) {
-          foundActiveId = item.id
-          foundParentIds = [...currentParentPath]
-          return true
+          return { activeItemId: item.id, parentIds: currentParentPath }
         }
       }
-      return false
+      return null
     }
 
-    if (!findExactMatch(navigationConfig.items)) {
-      findPartialMatch(navigationConfig.items)
-    }
-
-    return {
-      activeItemId: foundActiveId,
-      parentIds: foundParentIds
-    }
+    return (
+      findExactMatch(navigationConfig.items) ??
+      findPartialMatch(navigationConfig.items) ?? { activeItemId: null, parentIds: [] }
+    )
   }, [pathname])
 
   return {
