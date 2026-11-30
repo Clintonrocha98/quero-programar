@@ -19,7 +19,7 @@ Este repo é o QueroProgramar, um site estático (SPA React + Vite), projeto pes
 ## Verificação obrigatória
 
 - Antes de dizer que uma mudança está pronta, rode:
-    - `pnpm lint` — ESLint com `--max-warnings 0`.
+    - `pnpm lint` — ESLint com `--max-warnings 0` e `prettier --check`. `pnpm format` corrige a formatação.
     - `pnpm build` — roda `tsc`, o `vite build` e a geração de SEO (`build:seo`).
-- Corrija as falhas que a mudança causa. Nunca adicione `eslint-disable`, `@ts-ignore`, `@ts-expect-error` ou `any` só para passar um check.
+- Corrija as falhas que a mudança causa. Nunca adicione `eslint-disable`, `@ts-ignore`, `@ts-expect-error` ou `any` só para passar um check. Um `eslint-disable` nem tem efeito; a exceção fica no `eslint.config.js` (veja `.ai/rules/lint.md`).
 - Reporte uma falha que já existia antes da mudança, ou um check que não rodou, exatamente assim. Um check que falhou ou não rodou não é um check que passou.
