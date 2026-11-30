@@ -2,7 +2,11 @@ import { Link } from "react-router-dom"
 import { ChevronRight } from "lucide-react"
 import { technologiesForCards } from "@/data/content"
 import { getTechnologyIcon } from "@/components/technology-icon"
+import { useRef } from "react"
 import { cn } from "@/lib/utils"
+import { caretBlink, fadeUp, typewriter } from "@/lib/animations"
+import { useEntranceMotion } from "@/hooks/use-entrance-motion"
+import { useHoverMotion } from "@/hooks/use-hover-motion"
 
 const garantias = ["gratuito, sempre", "sem trilha obrigatória", "sem conta, sem cadastro", "curadoria de quem já passou por isso"]
 
@@ -16,10 +20,25 @@ const perguntasDaComunidade = [
 
 const painel = "rounded-xl border border-metal-700 bg-metal-900"
 
+const comando = "por onde eu começo?"
+
 export default function HomePage() {
+  const terminalRef = useRef<HTMLElement>(null)
+  const movimentoBotao = useHoverMotion([{ press: { scale: 0.97 }, duration: 0.15 }])
+  const movimentoPergunta = useHoverMotion([{ target: "[data-hover-arrow]", hover: { x: 2 }, duration: 0.15 }])
+
+  useEntranceMotion(
+    () => {
+      typewriter("[data-command]", comando.length, { delay: 0.3 })
+      caretBlink("[data-caret]")
+      fadeUp("[data-reply]", { delay: 1.6, duration: 0.42, ease: "expo.out" })
+    },
+    { scope: terminalRef },
+  )
+
   return (
     <div className="flex flex-col gap-5">
-      <section className={painel}>
+      <section ref={terminalRef} className={painel}>
         <div className="flex items-center gap-2 border-b border-metal-700 px-4 py-3" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-metal-700" />
           <span className="h-2.5 w-2.5 rounded-full bg-metal-700" />
@@ -31,13 +50,13 @@ export default function HomePage() {
           <div>
             <p className="font-mono text-lg md:text-2xl">
               <span className="text-steel-blue-light">$ </span>
-              <span className="inline-block overflow-hidden whitespace-nowrap align-bottom animate-digitar motion-reduce:animate-none">
-                por onde eu começo?
+              <span data-command className="inline-block whitespace-nowrap align-bottom">
+                {comando}
               </span>
-              <span className="inline-block h-[1.1em] w-[0.6ch] animate-piscar bg-primary align-[-0.15em] motion-reduce:animate-none" aria-hidden="true" />
+              <span data-caret className="inline-block h-[1.1em] w-[0.6ch] bg-primary align-[-0.15em]" aria-hidden="true" />
             </p>
 
-            <div className="mt-6 space-y-4 animate-responder motion-reduce:animate-none">
+            <div data-reply className="mt-6 space-y-4">
               <h1 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-metal-100 lg:text-5xl">
                 Pelo Plano de Estudos. Depois, escolha uma tecnologia.
               </h1>
@@ -46,14 +65,15 @@ export default function HomePage() {
               </p>
               <Link
                 to="/plano-de-estudos"
-                className="inline-flex rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground transition-[filter,transform] hover:text-primary-foreground hover:no-underline hover:brightness-110 active:scale-[0.97]"
+                className="inline-flex rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground transition-[filter] hover:text-primary-foreground hover:no-underline hover:brightness-110"
+                {...movimentoBotao}
               >
                 Abrir o Plano de Estudos
               </Link>
             </div>
           </div>
 
-          <ul className="hidden space-y-1 font-mono text-[13px] text-metal-400 animate-responder motion-reduce:animate-none lg:block">
+          <ul data-reply className="hidden space-y-1 font-mono text-[13px] text-metal-400 lg:block">
             {garantias.map((garantia) => (
               <li key={garantia}><span className="text-steel-blue-light">✓</span> {garantia}</li>
             ))}
@@ -90,9 +110,10 @@ export default function HomePage() {
                 <Link
                   to={href}
                   className="group flex items-center justify-between gap-3 border-b border-dashed border-metal-700 py-2.5 font-mono text-[13px] text-metal-400 hover:text-metal-100 hover:no-underline"
+                  {...movimentoPergunta}
                 >
                   <span><span className="text-steel-blue-light">$ </span>{pergunta}</span>
-                  <ChevronRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                  <ChevronRight data-hover-arrow className="h-4 w-4 shrink-0 group-hover:text-primary" />
                 </Link>
               </li>
             ))}
