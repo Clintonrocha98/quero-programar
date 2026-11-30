@@ -17,7 +17,7 @@ export default function FourNoobsCategoryPage() {
   const { meta, Content } = categoryData
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="space-y-8">
       <div className="space-y-4 border-b border-metal-800 pb-8">
         <h1 className="text-4xl font-bold tracking-tight text-metal-100 flex items-center gap-3">
           {meta.title}

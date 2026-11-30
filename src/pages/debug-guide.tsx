@@ -161,7 +161,7 @@ export default function DebugGuidePage() {
 
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-metal-950/60 backdrop-blur-sm">
-          <div className="bg-metal-900 border border-metal-700 rounded-xl shadow-2xl max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-metal-900 border border-metal-700 rounded-xl shadow-2xl max-w-lg w-full overflow-hidden">
             <div className="p-6">
               <div className="w-12 h-12 rounded-full bg-emerald-accent/10 flex items-center justify-center mb-4 mx-auto">
                 <Check className="h-6 w-6 text-emerald-accent" />

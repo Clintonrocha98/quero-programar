@@ -4,7 +4,7 @@ import { fourNoobsForCards } from '@/data/content'
 
 export default function FourNoobsPage() {
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="space-y-8">
       <div className="space-y-4">
         <h1 className="text-4xl font-bold tracking-tight text-metal-100 flex items-center gap-3">
           <BookOpen className="w-10 h-10 text-steel-blue-light" />

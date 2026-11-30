@@ -109,7 +109,7 @@ export function StudyPathNavigator({ children, className }: StudyPathNavigatorPr
       </div>
 
       <div className="flex-1 min-w-0">
-        <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div>
           <div className="mb-8 border-b border-metal-800 pb-6">
             <div className="flex items-center gap-2 text-steel-blue text-xs font-bold mb-2 uppercase tracking-wide">
               Fase {activeIndex + 1} de {totalSections}

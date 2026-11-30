@@ -7,7 +7,7 @@ import { CurriculoProvider } from '@/contexts/curriculo-provider'
 export default function CurriculoPage() {
   return (
     <CurriculoProvider>
-      <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="space-y-8">
         <Breadcrumb
           items={[{ label: 'Guia', href: '/guia' }, { label: 'Modelo de Currículo' }]}
         />
