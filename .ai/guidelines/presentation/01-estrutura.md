@@ -1,6 +1,6 @@
 # Estrutura do frontend
 
-O site é uma SPA React 18 + Vite + TypeScript, com conteúdo em dado TS e TSX e estilo em Tailwind. Não há backend: todo o estado vive no navegador.
+O site é uma SPA React 19 + Vite + TypeScript, com conteúdo em dado TS e TSX e estilo em Tailwind. Não há backend: todo o estado vive no navegador.
 
 O código segue a arquitetura por feature. Uma **feature** é uma seção do site: um item de topo da navegação (`data/navigation.ts`). Todo o código de uma feature mora em `src/features/<slug>/`.
 

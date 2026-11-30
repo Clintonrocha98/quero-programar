@@ -8,7 +8,7 @@ Uma plataforma web open-source projetada para guiar desenvolvedores iniciantes c
 
 Este projeto utiliza uma arquitetura moderna focada em performance e experiência de desenvolvimento (DX).
 
-- **Framework:** React 18 + Vite
+- **Framework:** React 19 + Vite
 - **Linguagem:** TypeScript
 - **Estilização:** Tailwind CSS (com configuração personalizada "Dark Metallic")
 - **Conteúdo:** dado TS tipado e componentes TSX
