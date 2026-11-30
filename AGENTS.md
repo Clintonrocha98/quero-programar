@@ -17,6 +17,7 @@ Leia e siga sempre estes arquivos:
 - @.ai/guidelines/general.md
 - @.ai/guidelines/domain/01-docs-de-dominio.md
 - @.ai/guidelines/presentation/01-estrutura.md
+- @.ai/guidelines/presentation/02-animacoes.md
 - @.ai/guidelines/workflow/01-commits-e-branches.md
 
 ## Rules por caminho
