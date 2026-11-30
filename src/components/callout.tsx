@@ -2,10 +2,10 @@ import { cn } from "@/lib/utils"
 import { Lightbulb, AlertTriangle, Star, Info } from "lucide-react"
 import type { ReactNode } from "react"
 
-type CalloutType = "tip" | "warning" | "insight" | "info"
+export type CalloutType = "tip" | "warning" | "insight" | "info"
 
 interface CalloutProps {
-  type?: CalloutType | string
+  type?: CalloutType
   children: ReactNode
 }
 
@@ -45,8 +45,7 @@ const calloutStyles: Record<
 }
 
 export function Callout({ type = "tip", children }: CalloutProps) {
-  const calloutType = (calloutStyles[type as CalloutType] ? type : "tip") as CalloutType
-  const style = calloutStyles[calloutType]
+  const style = calloutStyles[type]
 
   return (
     <div
