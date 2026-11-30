@@ -64,8 +64,7 @@ export function BulletList({
     if (destino < 0 || destino >= itens.length) return
 
     const novosItens = [...itens]
-    const [item] = novosItens.splice(indice, 1)
-    novosItens.splice(destino, 0, item)
+    novosItens.splice(destino, 0, ...novosItens.splice(indice, 1))
     onChange(novosItens)
   }
 

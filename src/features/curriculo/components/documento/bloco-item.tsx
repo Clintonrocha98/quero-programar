@@ -21,6 +21,8 @@ export function BlocoItem({ experiencia, blocoIndex }: BlocoItemProps) {
   const bloco = experiencia.blocos[blocoIndex]
   const podeRemover = experiencia.blocos.length > 1
 
+  if (!bloco) return null
+
   return (
     <div className="group/bloco relative space-y-1" {...revelarControles}>
       {podeRemover && (

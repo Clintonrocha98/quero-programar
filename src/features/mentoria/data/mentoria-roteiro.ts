@@ -29,7 +29,7 @@ export const ajudaRoteiro = {
   copiar: 'Copie e mande junto com o convite. Assim a outra pessoa chega preparada.',
 } as const
 
-export const roteiros: RoteiroSessao[] = [
+export const roteiros: [RoteiroSessao, ...RoteiroSessao[]] = [
   {
     id: 'primeira-sessao',
     titulo: 'Primeira sessão',

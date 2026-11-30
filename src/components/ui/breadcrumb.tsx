@@ -69,9 +69,8 @@ export function Breadcrumb({
   let displayItems = allItems
 
   if (maxItems && allItems.length > maxItems) {
-    const firstItem = allItems[0]
     const lastItems = allItems.slice(-maxItems + 1)
-    displayItems = [firstItem, { label: "...", href: undefined }, ...lastItems]
+    displayItems = [...allItems.slice(0, 1), { label: "...", href: undefined }, ...lastItems]
   }
 
   const defaultSeparator = (

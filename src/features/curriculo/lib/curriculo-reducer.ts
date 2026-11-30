@@ -271,8 +271,7 @@ export function curriculoReducer(
       if (indiceDestino < 0 || indiceDestino >= state.data.projetos.length) return state
 
       const projetos = [...state.data.projetos]
-      const [projeto] = projetos.splice(indice, 1)
-      projetos.splice(indiceDestino, 0, projeto)
+      projetos.splice(indiceDestino, 0, ...projetos.splice(indice, 1))
 
       return { ...state, data: { ...state.data, projetos } }
     }

@@ -31,7 +31,7 @@ export function StudyPathNavigator({ children, className }: StudyPathNavigatorPr
 
   useEffect(() => {
     if (tabsRef.current) {
-      const activeTab = tabsRef.current.children[activeIndex] as HTMLElement
+      const activeTab = tabsRef.current.children[activeIndex] as HTMLElement | undefined
       if (activeTab) {
         const containerWidth = tabsRef.current.offsetWidth
         const tabLeft = activeTab.offsetLeft

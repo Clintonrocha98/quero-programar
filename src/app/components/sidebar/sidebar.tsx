@@ -21,7 +21,7 @@ export function Sidebar({ className, showLogo = false }: SidebarProps) {
   const { parentIds } = useActiveRoute()
 
   useEffect(() => {
-    if (parentIds && parentIds.length > 0) {
+    if (parentIds.length > 0) {
       parentIds.forEach(id => expandItem(id))
     }
   }, [parentIds, expandItem])

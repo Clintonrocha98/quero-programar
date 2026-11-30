@@ -25,7 +25,7 @@ export function ResourceLink({ resource }: { resource: ResourceProps }) {
       site: "bg-cyan-accent/20 text-cyan-accent border border-cyan-accent/30",
     }
 
-    return colors[type.toLowerCase()] || "bg-metal-700/50 text-metal-300 border border-metal-600/30"
+    return colors[type.toLowerCase()] ?? "bg-metal-700/50 text-metal-300 border border-metal-600/30"
   }
 
   return (
