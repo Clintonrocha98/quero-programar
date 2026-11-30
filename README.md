@@ -11,7 +11,7 @@ Este projeto utiliza uma arquitetura moderna focada em performance e experiênci
 - **Framework:** React 18 + Vite
 - **Linguagem:** TypeScript
 - **Estilização:** Tailwind CSS (com configuração personalizada "Dark Metallic")
-- **Conteúdo:** MDX (Markdown + JSX)
+- **Conteúdo:** dado TS tipado e componentes TSX
 - **Roteamento:** React Router v7
 - **Ícones:** Lucide React
 - **Gerenciador de Pacotes:** `pnpm`
@@ -55,7 +55,8 @@ src/
 ├── lib/                  # Utilitários (cn, gsap, animações)
 ├── types/                # Tipos compartilhados
 └── data/
-    ├── content/          # Arquivos MDX, registrados em index.ts
+    ├── recursos.ts       # Catálogo de recursos (links externos)
+    ├── tecnologias.ts    # Registro das tecnologias (também 4noobs.ts)
     └── navigation.ts     # Navegação lateral (e seo.json, icons.ts)
 ```
 
@@ -89,13 +90,13 @@ gerar-html.mjs       →  dist/<rota>.html       (meta tags por rota)
 Os metadados vêm de duas fontes:
 
 - `src/data/seo.json` define título, descrição e seção das rotas fixas.
-- O `frontmatter` dos arquivos MDX define os metadados das rotas de tecnologia e de 4Noobs.
+- `src/data/tecnologias.ts` e `src/data/4noobs.ts` definem os metadados das rotas de tecnologia e de 4Noobs.
 
 O componente `useSeo` (`src/app/hooks/use-seo.ts`) atualiza o título e as meta tags durante a navegação no cliente. O prerender atende o crawler. O hook atende o usuário.
 
 ### Como adicionar uma página ao SEO
 
-- Rota de tecnologia ou de 4Noobs: nenhuma ação. O script lê o `frontmatter` do MDX novo.
+- Rota de tecnologia ou de 4Noobs: nenhuma ação. O script lê o registro TS.
 - Rota fixa nova: adicione uma entrada em `src/data/seo.json` com `titulo`, `descricao` e `secao`.
 
 ### Como trocar o domínio
@@ -116,89 +117,73 @@ pnpm build:seo
 
 O comando exige um `dist` existente. As fontes usadas pelas imagens ficam em `scripts/og/fontes`.
 
-## Guia de Contribuição de Conteúdo (MDX)
+## Guia de Contribuição de Conteúdo
 
-Toda a documentação de tecnologias e trilhas vive em arquivos `.mdx` dentro de `src/data/content`.
+O conteúdo é dado TS e componentes TSX. O `tsc` valida tudo: um id de recurso, um tipo de material ou um nível errado quebra o `pnpm build`. As regras completas estão em [`.ai/rules/conteudo.md`](.ai/rules/conteudo.md).
 
-### Como adicionar uma nova tecnologia ou tópico:
+### Como adicionar um recurso
 
-1.  **Crie o arquivo:**
-    Adicione um novo arquivo `.mdx` em `src/data/content/` (ex: `rust.mdx`).
+Todo link externo fica uma vez só em `src/data/recursos.ts`. Procure a URL antes de criar: o recurso pode já existir.
 
-2.  **Defina o Frontmatter (Obrigatório):**
-    No topo do arquivo, você deve exportar o objeto `frontmatter`:
+```ts
+export const recursos = {
+  'o-livro-de-rust': {
+    titulo: 'O Livro de Rust',
+    url: 'https://doc.rust-lang.org/book/',
+    tipo: 'documentacao',
+    porque: 'A documentação oficial, do básico ao avançado.',
+  },
+} satisfies Record<string, Recurso>
+```
 
-    ```tsx
-    export const frontmatter = {
-      id: "rust",                 // Slug usado na URL (ex: /tecnologias/rust)
-      title: "Rust",              // Título exibido na página
-      description: "Uma linguagem focada em segurança e performance.",
-      icon: "🦀",                 // Emoji ou ícone
-      color: "bg-orange-600"      // Cor de fundo do ícone (classe Tailwind)
-    }
+O `tipo` é um dos valores de `TipoMaterial` (`src/types/conteudo.ts`).
+
+### Como adicionar uma nova tecnologia
+
+1.  **Registre a tecnologia** em `src/data/tecnologias.ts`. A chave vira a URL (`/tecnologias/rust`) e o SEO sai sozinho:
+
+    ```ts
+    rust: {
+      titulo: 'Rust',
+      descricao: 'Uma linguagem focada em segurança e performance.',
+      cor: 'bg-orange-600',
+    },
     ```
 
-3.  **Importe os Componentes:**
-    Abaixo do frontmatter, importe os componentes que você usará:
+2.  **Escreva as seções** em `src/features/tecnologias/data/tecnologias-rust.ts`:
 
-    ```tsx
-    import { ResourceCard } from '@/components/resource-card'
-    import { Callout } from '@/components/callout'
-    import { ContentSection } from '@/components/content-section'
-    import { CodeBlock } from '@/components/code-block'
-    ```
+    ```ts
+    import type { Secao } from '@/types/conteudo'
 
-4.  **Escreva o Conteúdo:**
-    Utilize Markdown padrão misturado com os componentes React:
-
-    ```mdx
-    # Introdução
-
-    Rust é incrível. Aqui está um exemplo de código:
-
-    <CodeBlock 
-      language="rust" 
-      code={`fn main() {
-        println!("Hello World!");
-      }`} 
-    />
-
-    <ContentSection title="Recursos Básicos">
-      <ResourceCard 
-        title="O Livro de Rust" 
-        url="https://doc.rust-lang.org/book/" 
-        type="documentacao"
-      >
-        A documentação oficial.
-      </ResourceCard>
-    </ContentSection>
-
-    <Callout type="insight">Comece pelo Ownership e Borrowing!</Callout>
-    ```
-
-5.  **Registre o Conteúdo:**
-    Abra `src/data/content/index.ts` e registre seu novo arquivo:
-
-    ```typescript
-    // 1. Importe o conteúdo e o frontmatter
-    import RustContent, { frontmatter as rustMeta } from './technologies/rust.mdx'
-
-    // ...
-
-    // 2. Adicione ao objeto 'technologies'
-    export const technologies: Record<string, ContentItem<TechnologyMeta>> = {
-      // ... outras tecnologias
-      rust: {
-        meta: rustMeta,
-        Content: RustContent,
+    export const secoesRust: Secao[] = [
+      {
+        titulo: 'Recursos Básicos',
+        nivel: 'beginner',
+        intro: 'Comece pela documentação oficial.',
+        blocos: [
+          { recursos: ['o-livro-de-rust'] },
+          { dica: 'insight', texto: 'Comece pelo Ownership e Borrowing!' },
+        ],
       },
-    }
+    ]
     ```
 
-### Componentes Disponíveis no MDX
+    Um recurso pode trocar o título ou o porquê só nesta página: `{ recurso: 'o-livro-de-rust', porque: '...' }`.
 
-*   **`<ContentSection title="Título" level="beginner|intermediate|advanced">`**: Agrupa conteúdo com um título e badge de nível opcional.
-*   **`<ResourceCard title="" url="" type="curso|leitura|..." >`**: Card para links externos. O `type` define a cor da tag automaticamente.
+3.  **Ligue as seções** em `src/features/tecnologias/data/tecnologias-secoes.ts`. O `tsc` avisa se faltar.
+
+4.  **Ícone (opcional):** adicione um `case` em `src/components/technology-icon.tsx`.
+
+As categorias 4Noobs seguem o mesmo caminho, com `src/data/4noobs.ts` e `src/features/4noobs/data/`.
+
+### Páginas com texto corrido
+
+A mentoria e o plano de estudos são componentes TSX (`src/features/mentoria/components/paginas/`, `src/features/plano-de-estudos/components/`). Escreva o texto em JSX: `<h2>`, `<p>`, `<ul>`, `<strong>`. Use `<Link to>` para link interno e `ResourceCard` para link de estudo.
+
+### Componentes de conteúdo
+
+*   **`<ContentSection title="Título" level="beginner|intermediate|advanced|tools">`**: Agrupa conteúdo com um título e badge de nível opcional.
+*   **`<ResourceCard recurso="id" />`**: Card de um recurso do catálogo. Aceita `titulo` e `porque` para trocar o texto na página.
 *   **`<Callout type="tip|warning|insight|info">`**: Caixas de destaque para dicas ou avisos.
 *   **`<CodeBlock code="" language="" filename="">`**: Bloco de código com syntax highlighting e botão de copiar.
 *   **`<QuoteBlock variant="default|primary|accent">`**: Citações estilizadas.

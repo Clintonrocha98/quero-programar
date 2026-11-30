@@ -22,4 +22,4 @@ Um guia do que estudar antes de começar a programar, navegável por abas (`Stud
 
 ## Onde está
 
-`src/data/content/pages/study-plan.mdx`, `src/features/plano-de-estudos/pages/study-plan.tsx`, `src/components/study-path-navigator.tsx`.
+`src/features/plano-de-estudos/components/plano-de-estudos-conteudo.tsx`, `src/features/plano-de-estudos/pages/study-plan.tsx`, `src/components/study-path-navigator.tsx`.
