@@ -22,4 +22,4 @@ Um checklist interativo agrupado por situação (há mensagem de erro, parou "se
 
 ## Onde está
 
-`src/pages/debug-guide.tsx`.
+`src/features/como-debugar/pages/debug-guide.tsx`.

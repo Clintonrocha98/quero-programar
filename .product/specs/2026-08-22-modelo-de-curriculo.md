@@ -26,4 +26,4 @@ Montar o primeiro currículo de dev é difícil: a pessoa não sabe o que escrev
 
 ## Onde está
 
-`src/pages/guia/`, `src/components/curriculo/`, `src/data/curriculo-modelo.ts`, `src/data/curriculo-dicas.ts`, `src/lib/curriculo-storage.ts`, `src/lib/curriculo-pdf.ts`.
+`src/features/curriculo/pages/`, `src/features/guia/pages/`, `src/features/curriculo/components/`, `src/features/curriculo/data/curriculo-modelo.ts`, `src/features/curriculo/data/curriculo-dicas.ts`, `src/features/curriculo/lib/curriculo-storage.ts`, `src/features/curriculo/lib/curriculo-pdf.ts`.

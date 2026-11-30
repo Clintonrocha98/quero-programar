@@ -31,4 +31,4 @@ Um protótipo comparou três layouts (Terminal, Dia → Noite inspirado no ardia
 
 ## Onde está
 
-`src/pages/home.tsx`, `src/components/sidebar/`, `src/index.css`, `tailwind.config.js`, `src/main.tsx`.
+`src/features/home/pages/home.tsx`, `src/app/components/sidebar/`, `src/index.css`, `tailwind.config.js`, `src/main.tsx`.
