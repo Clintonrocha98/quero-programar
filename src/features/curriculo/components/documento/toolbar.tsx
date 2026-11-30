@@ -35,7 +35,7 @@ export function CurriculoToolbar() {
       <button
         type="button"
         disabled={gerando}
-        onClick={handleBaixarPdf}
+        onClick={() => void handleBaixarPdf()}
         className="inline-flex items-center gap-2 rounded-md border border-steel-blue/30 bg-steel-blue/20 px-4 py-2 text-sm font-medium text-steel-blue-light transition-colors hover:bg-steel-blue/30 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {gerando ? (

@@ -43,7 +43,9 @@ export function DegrauAFrente({ perspectiva, disposicao = 'empilhada', children,
     { scope: figuraRef },
   )
 
-  useEntranceMotion(() => fadeUp('[data-example]'), { scope: figuraRef, dependencies: [exemplo.id] })
+  useEntranceMotion(() => {
+    fadeUp('[data-example]')
+  }, { scope: figuraRef, dependencies: [exemplo.id] })
 
   return (
     <figure

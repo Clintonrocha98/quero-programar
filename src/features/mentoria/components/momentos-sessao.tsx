@@ -92,7 +92,9 @@ export function MomentosSessao({ rotulo, tom = 'mentor', children }: MomentosSes
     { scope: raizRef, dependencies: [indiceAtivo] },
   )
 
-  useEntranceMotion(() => fadeUp('[role="tabpanel"]:not([hidden]) [data-panel]'), {
+  useEntranceMotion(() => {
+    fadeUp('[role="tabpanel"]:not([hidden]) [data-panel]')
+  }, {
     scope: raizRef,
     dependencies: [indiceAtivo],
   })

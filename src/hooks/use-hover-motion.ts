@@ -67,7 +67,7 @@ export function useHoverMotion(motions: HoverMotion[], { focusWithin = false, an
     onFocus: (event: FocusEvent<HTMLElement>) => animate(event.currentTarget, 'hover'),
     onBlur: (event: FocusEvent<HTMLElement>) => {
       const trigger = event.currentTarget
-      const focusStaysInside = trigger.contains(event.relatedTarget as Node | null)
+      const focusStaysInside = trigger.contains(event.relatedTarget)
       if (!focusStaysInside && !trigger.matches(':hover')) animate(trigger, 'rest')
     },
   }

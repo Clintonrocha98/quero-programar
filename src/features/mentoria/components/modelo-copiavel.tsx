@@ -91,7 +91,7 @@ export function ModeloCopiavel({ modelo, abertoInicialmente = false, hidden = fa
         </div>
         <button
           type="button"
-          onClick={() => copiar(modelo.texto)}
+          onClick={() => void copiar(modelo.texto)}
           aria-label={`Copiar modelo: ${modelo.titulo}`}
           className="inline-flex w-fit flex-shrink-0 items-center gap-2 rounded-lg bg-steel-blue px-3 py-1.5 text-sm font-semibold text-metal-100 transition-colors hover:bg-steel-blue-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent"
         >

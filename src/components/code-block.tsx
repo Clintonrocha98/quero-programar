@@ -1,6 +1,6 @@
 import {cn} from "@/lib/utils"
-import {useState} from "react"
-import {Highlight, type Language, themes} from "prism-react-renderer"
+import {useClipboard} from "@/hooks/use-clipboard"
+import {Highlight, themes} from "prism-react-renderer"
 
 export interface CodeBlockProps extends React.HTMLAttributes<HTMLDivElement> {
   code: string
@@ -60,13 +60,7 @@ export function CodeBlock({
                             maxHeight,
                             ...props
                           }: CodeBlockProps) {
-  const [copied, setCopied] = useState(false)
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(code)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
+  const { copiado: copied, copiar } = useClipboard()
 
   const style = maxHeight
     ? {maxHeight: typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight}
@@ -101,7 +95,7 @@ export function CodeBlock({
           </span>
           <button
             type="button"
-            onClick={handleCopy}
+            onClick={() => void copiar(code)}
             className="rounded-md p-1.5 text-metal-400 transition-colors hover:bg-metal-800 hover:text-metal-200"
             aria-label={copied ? "Copiado" : "Copiar código"}
           >
@@ -124,7 +118,7 @@ export function CodeBlock({
         <Highlight
           theme={themes.vsDark}
           code={code}
-          language={language as Language}
+          language={language}
         >
           {({className, style, tokens, getLineProps, getTokenProps}) => (
             <pre style={{...style, backgroundColor: "transparent"}} className={cn(className, 'm-0')}>

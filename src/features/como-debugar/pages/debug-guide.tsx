@@ -130,7 +130,7 @@ export default function DebugGuidePage() {
             Progresso: <span className={allChecked ? "text-emerald-accent" : "text-steel-blue-light"}>{checkedCount}</span> / {totalItems} itens verificados
           </div>
           <button
-            onClick={handleCopyAndShowModal}
+            onClick={() => void handleCopyAndShowModal()}
             disabled={!allChecked}
             className={`flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-[background-color,box-shadow,color] ${
               allChecked 

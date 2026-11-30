@@ -31,7 +31,9 @@ function TracoAberto() {
   const tracoRef = useRef<SVGSVGElement>(null)
 
   useEntranceMotion(
-    () => dashFlow('[data-dash]', { scrollTrigger: { trigger: tracoRef.current, start: 'top 85%', once: true } }),
+    () => {
+      dashFlow('[data-dash]', { scrollTrigger: { trigger: tracoRef.current, start: 'top 85%', once: true } })
+    },
     { scope: tracoRef },
   )
 

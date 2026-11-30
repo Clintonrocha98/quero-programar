@@ -182,7 +182,7 @@ export function RoteiroSessao() {
           <p className="text-sm leading-relaxed text-metal-300 sm:max-w-xs sm:text-right">{ajudaRoteiro.copiar}</p>
           <button
             type="button"
-            onClick={() => copiar(montarTextoRoteiro(roteiro, duracao))}
+            onClick={() => void copiar(montarTextoRoteiro(roteiro, duracao))}
             className="inline-flex w-fit flex-shrink-0 items-center gap-2 rounded-lg bg-steel-blue px-4 py-2 text-sm font-semibold text-metal-100 transition-colors hover:bg-steel-blue-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent"
           >
             {copiado ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
