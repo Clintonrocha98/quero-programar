@@ -1,43 +1,59 @@
 ---
 paths:
   - 'src/**/*.tsx'
-  - 'src/hooks/use-revelar-ao-rolar.ts'
+  - 'src/lib/gsap.ts'
+  - 'src/lib/animations.ts'
+  - 'src/hooks/use-*-motion.ts'
   - 'tailwind.config.js'
 ---
 
 # Animações
 
-A ferramenta (GSAP) e o processo ficam em `.ai/guidelines/presentation/02-animacoes.md`. Esta rule descreve o que o código já faz.
+A ferramenta e o processo ficam em `.ai/guidelines/presentation/02-animacoes.md`. Esta rule descreve o que o código já faz.
 
-## Keyframes moram no `tailwind.config.js`
+## Uma ferramenta por propriedade
 
-- Uma animação CSS é um par `keyframes` + `animation` em `theme.extend` do `tailwind.config.js`. O JSX usa a classe `animate-<nome>`. Nada de `@keyframes` em `src/index.css` nem `animation` em `style`.
-- Duração, curva e repetição ficam no `animation` do config. O JSX só escolhe o atraso de cada item, em `style={{ animationDelay }}`, como em `src/components/mentoria/degrau-a-frente.tsx`.
+| Propriedade | Quem anima |
+| --- | --- |
+| `transform` (`x`, `y`, `scale`, `rotation`), `opacity`, `clipPath`, `strokeDashoffset`, `flexGrow` | GSAP |
+| `color`, `background-color`, `border-color`, `box-shadow`, `filter` | classe (`hover:`, `transition-colors`, `transition-[border-color,box-shadow]`) |
 
-## Toda animação do config respeita reduced motion
+- Liste as propriedades da transição CSS. Não use `transition-all`, `transition-transform` nem `transition-opacity`.
+- Não declare `keyframes` nem `animation` no `tailwind.config.js`.
+- As exceções são o feedback de carregamento (`animate-spin`, `animate-pulse` no `Skeleton`) e o arraste do dnd-kit (`transform` e `transition` em `src/components/curriculo/inline/inline-tags.tsx`), que a própria lib controla.
 
-Sem a guarda, a classe não entra. Há duas formas no código:
+## GSAP entra por `@/lib`
+
+- Importe `gsap` de `@/lib/gsap`, nunca de `'gsap'`. O arquivo registra `ScrollTrigger` e `useGSAP` uma vez.
+- Um movimento que se repete vira preset em `@/lib/animations` (`fadeUp`, `dropIn`, `growUp`, `spinOnce`, `dashFlow`, `typewriter`, `caretBlink`). O preset termina no estilo natural do elemento.
+- O alvo de um tween é marcado com um atributo `data-*` em inglês (`data-step`, `data-reveal`, `data-hover-arrow`) e selecionado dentro do `scope`.
+
+## Um hook por tipo de movimento
+
+Componentes não chamam `useGSAP` direto: usam um destes hooks, que já tratam `prefers-reduced-motion`.
+
+| Movimento | Hook | Com reduced motion |
+| --- | --- | --- |
+| Entrada ao montar ou ao rolar até o elemento | `useEntranceMotion(animate, { scope, dependencies? })` | Nada roda; o elemento fica no estilo natural |
+| Mudança de estado (aberto, fechado, passo ativo) | `useStateMotion((instant) => …, { scope, dependencies })` | `instant` é `true`: aplique o estado com `duration: 0` |
+| Hover, press, foco dentro | `useHoverMotion(motions, { focusWithin?, anyPointer? })`, com os handlers espalhados no gatilho | O estado muda na hora, sem animar |
 
 ```tsx
-// Anima só quando o sistema permite movimento
-<div className="motion-safe:animate-surgir">
+const movimentoCard = useHoverMotion([{ target: '[data-hover-arrow]', hover: { x: 4 }, duration: 0.15 }])
 
-// Anima por padrão e desliga com reduced motion
-<span className="animate-digitar motion-reduce:animate-none">
+<Link to={href} className="group" {...movimentoCard}>
+  <ArrowRight data-hover-arrow className="h-4 w-4" aria-hidden="true" />
+</Link>
 ```
 
-A exceção é o feedback de carregamento: `animate-spin` (ação em andamento) e `animate-pulse` (`Skeleton`).
+- `useStateMotion` também passa `instant: true` na primeira execução: o estado inicial aparece sem animar no carregamento.
+- Controle que aparece no hover também aparece com o foco dentro e com toque: `{ focusWithin: true, anyPointer: true }`, como nos controles do currículo.
 
-## Revelar ao rolar usa o hook
+## Peças prontas
 
-- Um elemento que anima ao entrar na tela usa `useRevelarAoRolar`. O `ref` vai no container, que recebe `group` e `data-revelado={revelado}`. Os filhos animam com a variante `group-data-[revelado=true]:`.
+- `FadeUp` (`@/components/ui/fade-up`): um bloco que entra com `fadeUp` ao montar. Para repetir a entrada quando o conteúdo troca, mude a `key`.
+- `ToggleIcon` (`@/components/ui/toggle-icon`): um ícone que gira com um booleano (chevron de abrir e fechar).
 
-```tsx
-const { ref, revelado } = useRevelarAoRolar<HTMLOListElement>()
+## Revelar ao rolar
 
-<ol ref={ref} data-revelado={revelado} className="group">
-  <Repeat className="motion-safe:group-data-[revelado=true]:animate-girar-uma-vez" />
-</ol>
-```
-
-- Não crie outro `IntersectionObserver`. O hook já revela na hora quando o navegador não tem observer ou quando o sistema pede reduced motion.
+Use `scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true }` dentro de `useEntranceMotion`, como em `src/components/mentoria/ciclo-mentoria.tsx`. Não crie `IntersectionObserver`.

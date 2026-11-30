@@ -6,22 +6,24 @@ Este arquivo define a ferramenta e o processo para animar. O que o código já c
 
 | Caso | Use |
 | --- | --- |
-| Entrada, hover, foco, troca de estado de um elemento | CSS: keyframe no `tailwind.config.js` ou `transition` |
-| Sequência de vários passos, timeline que o leitor controla (avançar, voltar, pausar), cenário de escolha e resultado, SVG que anda por um caminho ou muda de forma | GSAP |
+| Movimento: entrada, revelação ao rolar, troca de estado, hover e press que movem ou mostram algo (`transform`, `opacity`) | GSAP |
+| Cor, borda, sombra e filtro no hover ou no estado | Classe do Tailwind com a transição da propriedade |
+| Feedback de carregamento (`animate-spin`, `animate-pulse`) | Classe do Tailwind |
 
 - GSAP é a biblioteca de animação do projeto. Não adicione Motion, Framer Motion, anime.js nem outra lib de animação.
-- Um elemento é animado por uma ferramenta só: classe `animate-*` / `transition-*` ou GSAP. Ao levar um elemento para o GSAP, tire dele as classes de animação e de transform (`scale-*`, `translate-*`, `rotate-*`).
-- O GSAP ainda não está instalado. A primeira feature que precisar dele instala `gsap` e `@gsap/react` e, na mesma PR, leva as convenções de uso para `.ai/rules/animacoes.md`.
-- Os plugins (`ScrollTrigger`, `MotionPathPlugin`, `MorphSVGPlugin`, `DrawSVGPlugin`) são grátis e vêm no pacote `gsap`.
-- `ScrollTrigger` é para timeline que avança junto com o scroll. Elemento que só aparece ao entrar na tela usa `useRevelarAoRolar` (veja a rule).
+- Uma propriedade é animada por uma ferramenta só. A tabela de quem anima o quê, os hooks e os presets ficam na rule.
+- Os plugins (`ScrollTrigger`, `MotionPathPlugin`, `MorphSVGPlugin`, `DrawSVGPlugin`) são grátis e vêm no pacote `gsap`. Registre um plugin novo em `src/lib/gsap.ts`.
+- `ScrollTrigger` com `once: true` revela o elemento ao entrar na tela. Sem `once`, ele amarra uma timeline ao scroll.
 
 ## GSAP em React
 
-- Anime dentro de `useGSAP` (de `@gsap/react`), não de `useEffect`. O hook reverte as animações quando o componente desmonta.
-- Passe `scope` com o ref do container. Sem `scope`, um seletor como `.no` acha elementos da página inteira.
-- Animação criada depois da montagem (clique, `setTimeout`, `requestAnimationFrame`) passa por `contextSafe`. Fora dele, ela não é revertida.
-- Um listener adicionado dentro do hook é removido na função de cleanup que o hook retorna.
-- Reduced motion no GSAP usa `gsap.matchMedia()` com `(prefers-reduced-motion: reduce)`: a cena mostra o estado final de cada passo, sem o movimento.
+Os hooks do projeto (`useEntranceMotion`, `useStateMotion`, `useHoverMotion`) já fazem o que vem abaixo. Ao escrever um hook novo de movimento, mantenha:
+
+- `useGSAP` (de `@gsap/react`) no lugar de `useEffect`. Ele reverte as animações quando o componente desmonta.
+- `scope` com o ref do container. Sem `scope`, um seletor como `[data-step]` acha elementos da página inteira.
+- `contextSafe` em animação criada depois da montagem (clique, `setTimeout`, `requestAnimationFrame`). Fora dele, ela não é revertida.
+- Remoção, na função de cleanup, de todo listener adicionado dentro do hook.
+- Respeito a `prefers-reduced-motion`: a entrada não roda e o estado é aplicado na hora.
 
 ## Cena interativa
 
