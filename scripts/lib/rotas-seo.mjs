@@ -1,8 +1,9 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { categorias4Noobs } from '../../src/data/4noobs.ts'
+import { tecnologias } from '../../src/data/tecnologias.ts'
 
 const RAIZ = new URL('../../', import.meta.url).pathname
-const CONTEUDO = join(RAIZ, 'src/data/content')
 
 function carregarEnv(arquivo) {
   if (!existsSync(arquivo)) {
@@ -26,33 +27,6 @@ export const SITE = seoData.site
 
 export const SITE_URL = (process.env.VITE_SITE_URL ?? 'https://quero-programar.pages.dev').replace(/\/+$/, '')
 
-function lerFrontmatter(arquivo) {
-  const fonte = readFileSync(arquivo, 'utf8')
-  const bloco = /export const frontmatter\s*=\s*(\{[\s\S]*?\n\})/.exec(fonte)
-
-  if (!bloco) {
-    throw new Error(`Frontmatter nao encontrado em ${arquivo}`)
-  }
-
-  const frontmatter = new Function(`return ${bloco[1]}`)()
-
-  if (!frontmatter.title || !frontmatter.description) {
-    throw new Error(`Frontmatter sem title ou description em ${arquivo}`)
-  }
-
-  return frontmatter
-}
-
-function lerPasta(pasta, montarRota) {
-  return readdirSync(join(CONTEUDO, pasta))
-    .filter((arquivo) => arquivo.endsWith('.mdx'))
-    .map((arquivo) => {
-      const id = arquivo.replace(/\.mdx$/, '')
-      const frontmatter = lerFrontmatter(join(CONTEUDO, pasta, arquivo))
-      return montarRota(id, frontmatter)
-    })
-}
-
 /** Converte o caminho da rota no nome de arquivo usado pela imagem OG. */
 export function slugDaRota(caminho) {
   return caminho === '/' ? 'home' : caminho.replace(/^\//, '').replace(/\//g, '-')
@@ -67,21 +41,21 @@ export function montarTitulo(titulo) {
 export function listarRotas() {
   const estaticas = Object.entries(seoData.rotas).map(([caminho, meta]) => ({ caminho, ...meta }))
 
-  const tecnologias = lerPasta('technologies', (id, frontmatter) => ({
+  const rotasTecnologias = Object.entries(tecnologias).map(([id, tecnologia]) => ({
     caminho: `/tecnologias/${id}`,
-    titulo: frontmatter.title,
-    descricao: frontmatter.description,
+    titulo: tecnologia.titulo,
+    descricao: tecnologia.descricao,
     secao: 'Tecnologias',
   }))
 
-  const categorias = lerPasta('4noobs', (id, frontmatter) => ({
+  const rotasCategorias = Object.entries(categorias4Noobs).map(([id, categoria]) => ({
     caminho: `/he4rt/4noobs/${id}`,
-    titulo: `${frontmatter.title} 4Noobs`,
-    descricao: frontmatter.description,
+    titulo: `${categoria.titulo} 4Noobs`,
+    descricao: categoria.descricao,
     secao: 'He4rt 4Noobs',
   }))
 
-  return [...estaticas, ...tecnologias, ...categorias].map((rota) => ({
+  return [...estaticas, ...rotasTecnologias, ...rotasCategorias].map((rota) => ({
     ...rota,
     slug: slugDaRota(rota.caminho),
     tituloCompleto: montarTitulo(rota.titulo),
