@@ -19,7 +19,7 @@ import MentoriaHubPage from "@/pages/mentoria/mentoria-hub";
 import MentoriaPagina from "@/pages/mentoria/mentoria-pagina";
 import { useSeo } from "@/app/hooks/use-seo";
 
-const CurriculoPage = lazy(() => import("@/pages/guia/curriculo"));
+const CurriculoPage = lazy(() => import("@/features/curriculo/pages/curriculo"));
 
 function RoteamentoComLayout() {
   const { pathname } = useLocation()
