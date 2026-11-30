@@ -189,19 +189,11 @@ export function InlinePeriod({
           </div>
 
           <label className="mb-3 flex items-center gap-2 text-xs text-neutral-600">
-            <input
-              type="checkbox"
-              checked={atualLocal}
-              onChange={(evento) => setAtualLocal(evento.target.checked)}
-            />
+            <input type="checkbox" checked={atualLocal} onChange={(evento) => setAtualLocal(evento.target.checked)} />
             {rotuloAtual ?? 'Atual'}
           </label>
 
-          <button
-            type="button"
-            onClick={aplicarEFechar}
-            className="rounded bg-neutral-900 px-3 py-1 text-white"
-          >
+          <button type="button" onClick={aplicarEFechar} className="rounded bg-neutral-900 px-3 py-1 text-white">
             Aplicar
           </button>
         </div>

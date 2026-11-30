@@ -12,8 +12,7 @@ import { useHoverMotion } from '@/hooks/use-hover-motion'
 const CLASSES_TITULO =
   'text-[0.95em] font-bold uppercase tracking-wide border-b border-neutral-300 pb-1 mb-3 text-neutral-900'
 
-const CLASSES_CONTROLES =
-  'absolute right-0 top-0 rounded bg-white/90 opacity-0'
+const CLASSES_CONTROLES = 'absolute right-0 top-0 rounded bg-white/90 opacity-0'
 
 const CLASSES_BOTAO_ADICIONAR =
   'mt-3 inline-flex items-center gap-1 font-sans text-xs text-neutral-400 hover:text-neutral-700'
@@ -109,9 +108,7 @@ function LinhaCertificacao({ item }: { item: Certificacao }) {
   return (
     <div className="group/opc relative" {...revelarControles}>
       <ItemControls
-        aoRemover={() =>
-          dispatch({ type: 'removerItemOpcional', secao: 'certificacoes', id: item.id })
-        }
+        aoRemover={() => dispatch({ type: 'removerItemOpcional', secao: 'certificacoes', id: item.id })}
         rotuloItem="certificação"
         className={CLASSES_CONTROLES}
       />

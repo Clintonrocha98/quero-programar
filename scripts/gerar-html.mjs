@@ -7,11 +7,7 @@ const DIST = join(RAIZ, 'dist')
 const MARCADOR = /<!--seo-->[\s\S]*?<!--\/seo-->/
 
 function escapar(valor) {
-  return valor
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+  return valor.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
 
 function montarTags(rota) {

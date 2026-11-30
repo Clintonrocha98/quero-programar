@@ -6,13 +6,12 @@ export const secoesPhp: Secao[] = [
     nivel: 'beginner',
     blocos: [
       {
-        recursos: [
-          'php4noobs',
-          'php4noobs-guia-introdutorio-udemy',
-          'basico-php-curso-em-video',
-        ],
+        recursos: ['php4noobs', 'php4noobs-guia-introdutorio-udemy', 'basico-php-curso-em-video'],
       },
-      { dica: 'tip', texto: 'PHP é muito usado com WordPress. Se você quer trabalhar com sites e blogs, PHP é essencial!' },
+      {
+        dica: 'tip',
+        texto: 'PHP é muito usado com WordPress. Se você quer trabalhar com sites e blogs, PHP é essencial!',
+      },
     ],
   },
   {
@@ -33,13 +32,13 @@ export const secoesPhp: Secao[] = [
     nivel: 'advanced',
     blocos: [
       {
-        recursos: [
-          'php-the-right-way',
-          'php-fig-psr',
-          'roadmap-php',
-        ],
+        recursos: ['php-the-right-way', 'php-fig-psr', 'roadmap-php'],
       },
-      { dica: 'insight', texto: 'PHP moderno é muito diferente do PHP antigo. Frameworks como Laravel tornaram o desenvolvimento muito mais organizado e produtivo!' },
+      {
+        dica: 'insight',
+        texto:
+          'PHP moderno é muito diferente do PHP antigo. Frameworks como Laravel tornaram o desenvolvimento muito mais organizado e produtivo!',
+      },
     ],
   },
 ]

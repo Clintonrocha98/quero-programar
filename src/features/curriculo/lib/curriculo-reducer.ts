@@ -56,10 +56,7 @@ export type CurriculoAction =
     }
   | { type: 'restaurarModelo' }
 
-function adicionarItemNaSecao(
-  opcionais: CurriculoOpcionais,
-  secao: SecaoOpcional,
-): CurriculoOpcionais {
+function adicionarItemNaSecao(opcionais: CurriculoOpcionais, secao: SecaoOpcional): CurriculoOpcionais {
   switch (secao) {
     case 'formacao':
       return { ...opcionais, formacao: [...opcionais.formacao, novaFormacao()] }
@@ -72,11 +69,7 @@ function adicionarItemNaSecao(
   }
 }
 
-function removerItemDaSecao(
-  opcionais: CurriculoOpcionais,
-  secao: SecaoOpcional,
-  id: string,
-): CurriculoOpcionais {
+function removerItemDaSecao(opcionais: CurriculoOpcionais, secao: SecaoOpcional, id: string): CurriculoOpcionais {
   switch (secao) {
     case 'formacao':
       return { ...opcionais, formacao: opcionais.formacao.filter((item) => item.id !== id) }
@@ -116,19 +109,14 @@ function atualizarItemDaSecao(
     case 'idiomas':
       return {
         ...opcionais,
-        idiomas: opcionais.idiomas.map((item) =>
-          item.id === id ? { ...item, ...(patch as Partial<Idioma>) } : item,
-        ),
+        idiomas: opcionais.idiomas.map((item) => (item.id === id ? { ...item, ...(patch as Partial<Idioma>) } : item)),
       }
     default:
       throw new Error(`Seção opcional desconhecida: ${String(secao)}`)
   }
 }
 
-export function curriculoReducer(
-  state: CurriculoBuilderState,
-  action: CurriculoAction,
-): CurriculoBuilderState {
+export function curriculoReducer(state: CurriculoBuilderState, action: CurriculoAction): CurriculoBuilderState {
   switch (action.type) {
     case 'hidratar':
       return action.state
@@ -165,9 +153,7 @@ export function curriculoReducer(
         ...state,
         data: {
           ...state.data,
-          experiencias: state.data.experiencias.filter(
-            (experiencia) => experiencia.id !== action.id,
-          ),
+          experiencias: state.data.experiencias.filter((experiencia) => experiencia.id !== action.id),
         },
       }
 
@@ -179,8 +165,7 @@ export function curriculoReducer(
           experiencias: state.data.experiencias.map((experiencia) => {
             if (experiencia.id !== action.id) return experiencia
 
-            const patch =
-              action.patch.atual === true ? { ...action.patch, data_fim: null } : action.patch
+            const patch = action.patch.atual === true ? { ...action.patch, data_fim: null } : action.patch
 
             return { ...experiencia, ...patch }
           }),
@@ -318,12 +303,7 @@ export function curriculoReducer(
         ...state,
         data: {
           ...state.data,
-          opcionais: atualizarItemDaSecao(
-            state.data.opcionais,
-            action.secao,
-            action.id,
-            action.patch,
-          ),
+          opcionais: atualizarItemDaSecao(state.data.opcionais, action.secao, action.id, action.patch),
         },
       }
 

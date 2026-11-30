@@ -15,12 +15,8 @@ export default function FourNoobsCategoryPage() {
   return (
     <div className="space-y-8">
       <div className="space-y-4 border-b border-metal-800 pb-8">
-        <h1 className="text-4xl font-bold tracking-tight text-metal-100 flex items-center gap-3">
-          {categoria.titulo}
-        </h1>
-        <p className="text-lg text-metal-300 max-w-3xl leading-relaxed">
-          {categoria.descricao}
-        </p>
+        <h1 className="text-4xl font-bold tracking-tight text-metal-100 flex items-center gap-3">{categoria.titulo}</h1>
+        <p className="text-lg text-metal-300 max-w-3xl leading-relaxed">{categoria.descricao}</p>
       </div>
 
       <div className="prose prose-invert prose-metal max-w-none hover:prose-a:text-steel-blue-light/80">

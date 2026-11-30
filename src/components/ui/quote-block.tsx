@@ -1,10 +1,9 @@
-import { cn } from "@/lib/utils"
-import type { ReactNode } from "react"
+import { cn } from '@/lib/utils'
+import type { ReactNode } from 'react'
 
-type QuoteVariant = "default" | "primary" | "accent" | "warning" | "success"
+type QuoteVariant = 'default' | 'primary' | 'accent' | 'warning' | 'success'
 
-export interface QuoteBlockProps
-  extends React.BlockquoteHTMLAttributes<HTMLQuoteElement> {
+export interface QuoteBlockProps extends React.BlockquoteHTMLAttributes<HTMLQuoteElement> {
   children: ReactNode
   author?: string
   source?: string
@@ -12,11 +11,11 @@ export interface QuoteBlockProps
 }
 
 const variantStyles: Record<QuoteVariant, string> = {
-  default: "border-metal-600 bg-metal-900/50",
-  primary: "border-steel-blue bg-steel-blue/10",
-  accent: "border-cyan-accent bg-cyan-accent/10",
-  warning: "border-amber-accent bg-amber-accent/10",
-  success: "border-emerald-accent bg-emerald-accent/10",
+  default: 'border-metal-600 bg-metal-900/50',
+  primary: 'border-steel-blue bg-steel-blue/10',
+  accent: 'border-cyan-accent bg-cyan-accent/10',
+  warning: 'border-amber-accent bg-amber-accent/10',
+  success: 'border-emerald-accent bg-emerald-accent/10',
 }
 
 function QuoteIcon({ className }: { className?: string }) {
@@ -34,36 +33,23 @@ function QuoteIcon({ className }: { className?: string }) {
   )
 }
 
-export function QuoteBlock({
-  className,
-  children,
-  author,
-  source,
-  variant = "default",
-  ...props
-}: QuoteBlockProps) {
+export function QuoteBlock({ className, children, author, source, variant = 'default', ...props }: QuoteBlockProps) {
   return (
     <blockquote
-      className={cn(
-        "relative rounded-r-lg border-l-4 py-4 pl-6 pr-4",
-        variantStyles[variant],
-        className
-      )}
+      className={cn('relative rounded-r-lg border-l-4 py-4 pl-6 pr-4', variantStyles[variant], className)}
       {...props}
     >
       <div className="absolute -left-3 -top-2 text-metal-600 opacity-30">
         <QuoteIcon className="h-8 w-8" />
       </div>
       <div className="relative">
-        <p className="text-base italic leading-relaxed text-metal-200">
-          {children}
-        </p>
+        <p className="text-base italic leading-relaxed text-metal-200">{children}</p>
         {(author || source) && (
           <footer className="mt-3 text-sm not-italic text-metal-400">
             {author && <span className="font-medium">— {author}</span>}
             {source && (
               <cite className="ml-1">
-                {author ? ", " : "— "}
+                {author ? ', ' : '— '}
                 {source}
               </cite>
             )}

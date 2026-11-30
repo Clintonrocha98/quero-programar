@@ -29,10 +29,7 @@ export function InlineText({
   if (autoDimensionar) {
     return (
       <span className="relative inline-block align-baseline">
-        <span
-          aria-hidden="true"
-          className={cn(classesTipografia, 'invisible whitespace-pre block')}
-        >
+        <span aria-hidden="true" className={cn(classesTipografia, 'invisible whitespace-pre block')}>
           {valor || placeholder || ' '}
         </span>
         <input

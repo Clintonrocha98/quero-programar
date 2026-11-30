@@ -1,6 +1,5 @@
-import TechnologyCard from "@/components/technology-card";
-import { cardsTecnologias } from "@/data/tecnologias";
-
+import TechnologyCard from '@/components/technology-card'
+import { cardsTecnologias } from '@/data/tecnologias'
 
 export default function TechnologiesPage() {
   return (

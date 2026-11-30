@@ -22,9 +22,7 @@ export function CurriculoToolbar() {
   }
 
   function handleRestaurarModelo() {
-    const confirmado = window.confirm(
-      'Restaurar o currículo modelo? Suas alterações atuais serão substituídas.',
-    )
+    const confirmado = window.confirm('Restaurar o currículo modelo? Suas alterações atuais serão substituídas.')
     if (confirmado) {
       dispatch({ type: 'restaurarModelo' })
     }
@@ -51,11 +49,7 @@ export function CurriculoToolbar() {
         )}
       </button>
 
-      {erroPdf ? (
-        <span className="text-xs text-rose-400">
-          Não foi possível gerar o PDF. Tente novamente.
-        </span>
-      ) : null}
+      {erroPdf ? <span className="text-xs text-rose-400">Não foi possível gerar o PDF. Tente novamente.</span> : null}
 
       <button
         type="button"

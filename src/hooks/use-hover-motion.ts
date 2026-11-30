@@ -28,7 +28,10 @@ function varsFor(motion: HoverMotion, state: MotionState): gsap.TweenVars {
   return rest
 }
 
-export function useHoverMotion(motions: HoverMotion[], { focusWithin = false, anyPointer = false }: HoverMotionOptions = {}) {
+export function useHoverMotion(
+  motions: HoverMotion[],
+  { focusWithin = false, anyPointer = false }: HoverMotionOptions = {},
+) {
   const { contextSafe } = useGSAP()
 
   const animate = contextSafe((trigger: HTMLElement, state: MotionState) => {

@@ -6,11 +6,7 @@ export const secoesRecursos: Secao[] = [
     intro: 'Guias para entender o que estudar e em qual ordem.',
     blocos: [
       {
-        recursos: [
-          'roadmap-sh',
-          'trilha-info',
-          'techguide-sh',
-        ],
+        recursos: ['roadmap-sh', 'trilha-info', 'techguide-sh'],
       },
       { dica: 'tip', texto: 'Use os roadmaps como bússola, não como checklist. Foque em uma coisa de cada vez!' },
     ],
@@ -20,11 +16,7 @@ export const secoesRecursos: Secao[] = [
     intro: 'Conteúdos abertos e colaborativos para aprender.',
     blocos: [
       {
-        recursos: [
-          '4noobs',
-          'learn-x-in-y-minutes',
-          'padroes-de-projeto-para-front-end',
-        ],
+        recursos: ['4noobs', 'learn-x-in-y-minutes', 'padroes-de-projeto-para-front-end'],
       },
     ],
   },
@@ -33,13 +25,12 @@ export const secoesRecursos: Secao[] = [
     intro: 'Recursos prontos para usar em seus projetos e currículo.',
     blocos: [
       {
-        recursos: [
-          'modelo-de-curriculo-para-devs',
-          'readme-templates',
-          'acervo-de-figmas-para-praticar-front-end',
-        ],
+        recursos: ['modelo-de-curriculo-para-devs', 'readme-templates', 'acervo-de-figmas-para-praticar-front-end'],
       },
-      { dica: 'insight', texto: 'Um bom README faz toda a diferença no seu portfólio. Dedique tempo para documentar bem seus projetos!' },
+      {
+        dica: 'insight',
+        texto: 'Um bom README faz toda a diferença no seu portfólio. Dedique tempo para documentar bem seus projetos!',
+      },
     ],
   },
   {
@@ -47,12 +38,7 @@ export const secoesRecursos: Secao[] = [
     intro: 'Ferramentas online para ajudar no dia a dia do desenvolvedor.',
     blocos: [
       {
-        recursos: [
-          'mermaid-live-editor',
-          'excalidraw',
-          'tldraw',
-          'carbon',
-        ],
+        recursos: ['mermaid-live-editor', 'excalidraw', 'tldraw', 'carbon'],
       },
     ],
   },
@@ -68,7 +54,10 @@ export const secoesRecursos: Secao[] = [
           'introduction-to-mongodb',
         ],
       },
-      { dica: 'warning', texto: 'O CS50 de Harvard é considerado um dos melhores cursos introdutórios do mundo. Vale muito a pena!' },
+      {
+        dica: 'warning',
+        texto: 'O CS50 de Harvard é considerado um dos melhores cursos introdutórios do mundo. Vale muito a pena!',
+      },
     ],
   },
   {
@@ -76,11 +65,7 @@ export const secoesRecursos: Secao[] = [
     intro: 'Materiais de leitura para aprofundar seus conhecimentos.',
     blocos: [
       {
-        recursos: [
-          'conventional-commits',
-          'refactoring-guru',
-          'functional-light-js',
-        ],
+        recursos: ['conventional-commits', 'refactoring-guru', 'functional-light-js'],
       },
     ],
   },
@@ -89,15 +74,13 @@ export const secoesRecursos: Secao[] = [
     intro: 'Plataformas para praticar e testar suas habilidades.',
     blocos: [
       {
-        recursos: [
-          'codewars',
-          'exercism',
-          'project-based-learning',
-          'desafios',
-          'backend-challenges',
-        ],
+        recursos: ['codewars', 'exercism', 'project-based-learning', 'desafios', 'backend-challenges'],
       },
-      { dica: 'insight', texto: 'A prática constante é o que diferencia um bom desenvolvedor. Reserve tempo todo dia para resolver pelo menos um desafio!' },
+      {
+        dica: 'insight',
+        texto:
+          'A prática constante é o que diferencia um bom desenvolvedor. Reserve tempo todo dia para resolver pelo menos um desafio!',
+      },
     ],
   },
 ]

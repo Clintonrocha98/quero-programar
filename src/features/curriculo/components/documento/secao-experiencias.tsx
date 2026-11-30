@@ -15,9 +15,7 @@ export function SecaoExperiencias() {
     <section>
       <h2 className={CLASSES_TITULO}>Experiências Profissionais</h2>
 
-      {avisoAtual && (
-        <p className="mb-2 font-sans text-[10px] text-amber-600">{avisoAtual.mensagem}</p>
-      )}
+      {avisoAtual && <p className="mb-2 font-sans text-[10px] text-amber-600">{avisoAtual.mensagem}</p>}
 
       <p className="mb-3 font-sans text-[10px] text-neutral-400">
         As experiências são ordenadas automaticamente da mais recente para a mais antiga.

@@ -14,12 +14,22 @@ export function PlanoDeEstudosConteudo() {
         <h3>Conteúdos</h3>
         <ul>
           <li>Sistema de arquivos (diretórios, paths absolutos/relativos)</li>
-          <li>Comandos essenciais: <b>ls</b>, <b>cd</b>, <b>pwd</b>, <b>cp</b>, <b>mv</b>, <b>rm</b></li>
-          <li>Leitura de arquivos: <b>cat</b>, <b>less</b>, <b>head</b>, <b>tail</b></li>
-          <li>Busca: <b>grep</b>, <b>find</b></li>
-          <li>Permissões: leitura, escrita, execução (<b>chmod</b>, <b>chown</b>)</li>
+          <li>
+            Comandos essenciais: <b>ls</b>, <b>cd</b>, <b>pwd</b>, <b>cp</b>, <b>mv</b>, <b>rm</b>
+          </li>
+          <li>
+            Leitura de arquivos: <b>cat</b>, <b>less</b>, <b>head</b>, <b>tail</b>
+          </li>
+          <li>
+            Busca: <b>grep</b>, <b>find</b>
+          </li>
+          <li>
+            Permissões: leitura, escrita, execução (<b>chmod</b>, <b>chown</b>)
+          </li>
           <li>Variáveis de ambiente</li>
-          <li>Redirecionamento e pipes (<b>{'>'}</b>, <b>{'>>'}</b>, <b>{'|'}</b>)</li>
+          <li>
+            Redirecionamento e pipes (<b>{'>'}</b>, <b>{'>>'}</b>, <b>{'|'}</b>)
+          </li>
         </ul>
 
         <CodeBlock
@@ -55,7 +65,11 @@ ps aux | grep chrome
 
         <h3>Conteúdo para Estudo</h3>
         <ResourceGroup>
-          <ResourceCard recurso="linux4noobs" titulo="Linux4Noobs" porque="Guia completo para iniciantes no mundo Linux." />
+          <ResourceCard
+            recurso="linux4noobs"
+            titulo="Linux4Noobs"
+            porque="Guia completo para iniciantes no mundo Linux."
+          />
         </ResourceGroup>
       </StudyPathSection>
 
@@ -116,8 +130,12 @@ ps aux | grep chrome
           <li>Conceitos fundamentais: tabelas, linhas, colunas, relações</li>
           <li>Modelagem relacional: 1:1, 1:N, N:N</li>
           <li>Chaves: primária, estrangeira</li>
-          <li>SQL básico: <b>SELECT</b>, <b>INSERT</b>, <b>UPDATE</b>, <b>DELETE</b></li>
-          <li>SQL intermediário: <b>WHERE</b>, <b>ORDER BY</b>, <b>LIMIT</b>, <b>JOIN</b>, <b>GROUP BY</b></li>
+          <li>
+            SQL básico: <b>SELECT</b>, <b>INSERT</b>, <b>UPDATE</b>, <b>DELETE</b>
+          </li>
+          <li>
+            SQL intermediário: <b>WHERE</b>, <b>ORDER BY</b>, <b>LIMIT</b>, <b>JOIN</b>, <b>GROUP BY</b>
+          </li>
           <li>Diferença prática entre MySQL e PostgreSQL</li>
         </ul>
 
@@ -155,10 +173,7 @@ JOIN orders ON users.id = orders.user_id;`}
         </ResourceGroup>
       </StudyPathSection>
 
-      <StudyPathSection
-        title="Fase 4: Arquitetura de Sistemas"
-        description="Aprender a pensar antes de programar."
-      >
+      <StudyPathSection title="Fase 4: Arquitetura de Sistemas" description="Aprender a pensar antes de programar.">
         <h3>Conteúdos</h3>
         <ul>
           <li>Separação de responsabilidades: dados, lógica, apresentação</li>
@@ -168,7 +183,9 @@ JOIN orders ON users.id = orders.user_id;`}
         </ul>
 
         <Callout type="insight">
-          <p>Antes de escrever uma linha de código, desenhe. Entender o fluxo de dados economiza horas de programação.</p>
+          <p>
+            Antes de escrever uma linha de código, desenhe. Entender o fluxo de dados economiza horas de programação.
+          </p>
         </Callout>
 
         <h3>Entregáveis</h3>
@@ -232,10 +249,7 @@ JOIN orders ON users.id = orders.user_id;`}
         </ResourceGroup>
       </StudyPathSection>
 
-      <StudyPathSection
-        title="Fase 6: Integração Mental"
-        description="Conectar tudo sem programar ainda."
-      >
+      <StudyPathSection title="Fase 6: Integração Mental" description="Conectar tudo sem programar ainda.">
         <h3>Conteúdos</h3>
         <ul>
           <li>Mapear tabelas → elementos da página</li>
@@ -275,10 +289,7 @@ Interface Web (HTML)
         </ResourceGroup>
       </StudyPathSection>
 
-      <StudyPathSection
-        title="Fase 7: Escolha de Linguagem & Programação"
-        description="Agora sim, codar com contexto."
-      >
+      <StudyPathSection title="Fase 7: Escolha de Linguagem & Programação" description="Agora sim, codar com contexto.">
         <h3>Conteúdos</h3>
         <ul>
           <li>Escolher uma linguagem (PHP, Python, Java, JS, etc.)</li>
@@ -315,10 +326,7 @@ console.log(userList);`}
         </ul>
       </StudyPathSection>
 
-      <StudyPathSection
-        title="Fase 8: Projetos Práticos"
-        description="Consolidar tudo."
-      >
+      <StudyPathSection title="Fase 8: Projetos Práticos" description="Consolidar tudo.">
         <h3>Projetos sugeridos</h3>
         <ul>
           <li>Sistema simples de cadastro</li>
@@ -336,7 +344,10 @@ console.log(userList);`}
         </ul>
 
         <Callout type="insight">
-          <p>Ao completar esta fase, você terá uma base sólida em web, dados e programação, usando a linguagem apenas como ferramenta e não como muleta.</p>
+          <p>
+            Ao completar esta fase, você terá uma base sólida em web, dados e programação, usando a linguagem apenas
+            como ferramenta e não como muleta.
+          </p>
         </Callout>
 
         <h3>Conclusão e Próximos Passos</h3>

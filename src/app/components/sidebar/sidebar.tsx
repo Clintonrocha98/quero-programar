@@ -22,23 +22,23 @@ export function Sidebar({ className, showLogo = false }: SidebarProps) {
 
   useEffect(() => {
     if (parentIds.length > 0) {
-      parentIds.forEach(id => expandItem(id))
+      parentIds.forEach((id) => expandItem(id))
     }
   }, [parentIds, expandItem])
 
   return (
-    <nav
-      className={cn('flex h-full flex-1 flex-col', className)}
-      aria-label="Navegação principal"
-    >
+    <nav className={cn('flex h-full flex-1 flex-col', className)} aria-label="Navegação principal">
       {showLogo && (
-        <Link to="/" className="flex items-center px-5 pb-4 pt-1 font-mono text-[15px] font-semibold text-metal-100 hover:text-metal-100 hover:no-underline">
+        <Link
+          to="/"
+          className="flex items-center px-5 pb-4 pt-1 font-mono text-[15px] font-semibold text-metal-100 hover:text-metal-100 hover:no-underline"
+        >
           <span className="text-primary">~/</span>quero-programar
         </Link>
       )}
 
       <div className="flex-1 space-y-0.5 px-3">
-        {navigationConfig.items.map(item => (
+        {navigationConfig.items.map((item) => (
           <NavTreeItem key={item.id} item={item} />
         ))}
       </div>
@@ -46,7 +46,9 @@ export function Sidebar({ className, showLogo = false }: SidebarProps) {
       <div className="mt-6 space-y-2 border-t border-metal-700 px-5 py-4 text-xs text-metal-400">
         <div className="flex items-center gap-2">
           <img src={he4rtLogo} alt="" className="h-4 w-4 object-contain" />
-          <span className="flex-1">Membro da <span className="text-metal-200">He4rt Developers</span></span>
+          <span className="flex-1">
+            Membro da <span className="text-metal-200">He4rt Developers</span>
+          </span>
           <a href="https://discord.gg/xJNRcM4h" target="_blank" rel="noopener noreferrer" className={linkExterno}>
             <MessageSquare className="h-4 w-4" />
             <span className="sr-only">Discord He4rt</span>
@@ -55,13 +57,25 @@ export function Sidebar({ className, showLogo = false }: SidebarProps) {
         <div className="flex items-center gap-2">
           <span className="flex-1">
             Feito por{' '}
-            <a href="https://github.com/clintonrocha98" target="_blank" rel="noopener noreferrer" className="text-metal-200 hover:text-metal-100">Clinton Rocha</a>
+            <a
+              href="https://github.com/clintonrocha98"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-metal-200 hover:text-metal-100"
+            >
+              Clinton Rocha
+            </a>
           </span>
           <a href="https://github.com/clintonrocha98" target="_blank" rel="noopener noreferrer" className={linkExterno}>
             <GithubIcon className="h-4 w-4" />
             <span className="sr-only">GitHub</span>
           </a>
-          <a href="https://www.linkedin.com/in/clintonrocha" target="_blank" rel="noopener noreferrer" className={linkExterno}>
+          <a
+            href="https://www.linkedin.com/in/clintonrocha"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkExterno}
+          >
             <LinkedinIcon className="h-4 w-4" />
             <span className="sr-only">LinkedIn</span>
           </a>

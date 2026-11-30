@@ -60,7 +60,7 @@ export function SidebarDrawer() {
         ref={overlayRef}
         className={cn(
           'fixed inset-0 z-40 bg-metal-950/50 backdrop-blur-sm lg:hidden',
-          !isOpen && 'pointer-events-none'
+          !isOpen && 'pointer-events-none',
         )}
         aria-hidden="true"
       />

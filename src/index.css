@@ -16,7 +16,7 @@
     --metal-300: #b4bac5;
     --metal-200: #d2d0ca;
     --metal-100: #e8e3d8;
-    
+
     /* Accent Colors */
     --steel-blue: #4a6fa5;
     --steel-blue-light: #7fa6dd;
@@ -26,36 +26,36 @@
     --amber-accent: #fbbf24;
     --emerald-accent: #34d399;
     --rose-accent: #fb7185;
-    
+
     /* Base Theme */
     --background: var(--metal-950);
     --foreground: var(--metal-100);
-    
+
     --card: var(--metal-900);
     --card-foreground: var(--metal-100);
-    
+
     --popover: var(--metal-850);
     --popover-foreground: var(--metal-100);
-    
+
     --primary: var(--ambar);
     --primary-foreground: var(--ambar-foreground);
-    
+
     --secondary: var(--metal-800);
     --secondary-foreground: var(--metal-200);
-    
+
     --muted: var(--metal-800);
     --muted-foreground: var(--metal-400);
-    
+
     --accent: var(--metal-700);
     --accent-foreground: var(--metal-100);
-    
+
     --destructive: var(--rose-accent);
     --destructive-foreground: var(--metal-950);
-    
+
     --border: var(--metal-700);
     --input: var(--metal-800);
     --ring: var(--steel-blue);
-    
+
     --radius: 0.5rem;
   }
 }
@@ -70,7 +70,9 @@
 }
 
 /* Custom Typography Overrides */
-.prose h1, .prose h2, .prose h3 {
+.prose h1,
+.prose h2,
+.prose h3 {
   @apply font-bold text-metal-100 mt-8 mb-4;
 }
 
@@ -104,11 +106,11 @@
 }
 
 .prose :not(pre) > code::before {
-  content: "" !important;
+  content: '' !important;
 }
 
 .prose :not(pre) > code::after {
-  content: "" !important;
+  content: '' !important;
 }
 
 /* Global resets/defaults */
@@ -170,27 +172,27 @@ a {
   margin-bottom: 0.25rem;
   color: var(--metal-100);
 }
-.prose .mentoria-lista[data-layout="grade"] > ul {
+.prose .mentoria-lista[data-layout='grade'] > ul {
   grid-template-columns: minmax(0, 1fr);
 }
 @media (min-width: 640px) {
-  .prose .mentoria-lista[data-layout="grade"] > ul {
+  .prose .mentoria-lista[data-layout='grade'] > ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .prose .mentoria-lista[data-layout="grade"] > ul > li:last-child:nth-child(odd) {
+  .prose .mentoria-lista[data-layout='grade'] > ul > li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 }
-.prose .mentoria-lista[data-layout="linhas"] > ul > li + li {
+.prose .mentoria-lista[data-layout='linhas'] > ul > li + li {
   padding-top: 0.75rem;
 }
-.mentoria-lista[data-tom="principio"] {
+.mentoria-lista[data-tom='principio'] {
   --tom-lista: var(--steel-blue-light);
 }
-.mentoria-lista[data-tom="limite"] {
+.mentoria-lista[data-tom='limite'] {
   --tom-lista: var(--amber-accent);
 }
-.mentoria-lista[data-tom="dica"] {
+.mentoria-lista[data-tom='dica'] {
   --tom-lista: var(--cyan-accent);
 }
 .prose.mentoria-artigo > .mentoria-lista {

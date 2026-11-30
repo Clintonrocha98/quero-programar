@@ -1,6 +1,6 @@
-import { cn } from "@/lib/utils"
-import { Link } from "react-router-dom"
-import type { ReactNode } from "react"
+import { cn } from '@/lib/utils'
+import { Link } from 'react-router-dom'
+import type { ReactNode } from 'react'
 
 export interface BreadcrumbItem {
   label: string
@@ -54,39 +54,24 @@ function HomeIcon({ className }: { className?: string }) {
   )
 }
 
-export function Breadcrumb({
-  className,
-  items,
-  separator,
-  maxItems,
-  showHome = true,
-  ...props
-}: BreadcrumbProps) {
-  const allItems = showHome
-    ? [{ label: "Início", href: "/", icon: <HomeIcon /> }, ...items]
-    : items
+export function Breadcrumb({ className, items, separator, maxItems, showHome = true, ...props }: BreadcrumbProps) {
+  const allItems = showHome ? [{ label: 'Início', href: '/', icon: <HomeIcon /> }, ...items] : items
 
   let displayItems = allItems
 
   if (maxItems && allItems.length > maxItems) {
     const lastItems = allItems.slice(-maxItems + 1)
-    displayItems = [...allItems.slice(0, 1), { label: "...", href: undefined }, ...lastItems]
+    displayItems = [...allItems.slice(0, 1), { label: '...', href: undefined }, ...lastItems]
   }
 
-  const defaultSeparator = (
-    <ChevronRight className="mx-2 h-4 w-4 flex-shrink-0 text-metal-500" />
-  )
+  const defaultSeparator = <ChevronRight className="mx-2 h-4 w-4 flex-shrink-0 text-metal-500" />
 
   return (
-    <nav
-      aria-label="Breadcrumb"
-      className={cn("flex items-center text-sm", className)}
-      {...props}
-    >
+    <nav aria-label="Breadcrumb" className={cn('flex items-center text-sm', className)} {...props}>
       <ol className="flex flex-wrap items-center gap-1">
         {displayItems.map((item, index) => {
           const isLast = index === displayItems.length - 1
-          const isEllipsis = item.label === "..."
+          const isEllipsis = item.label === '...'
 
           return (
             <li key={index} className="flex items-center">
@@ -95,10 +80,7 @@ export function Breadcrumb({
               {isEllipsis ? (
                 <span className="px-1 text-metal-500">...</span>
               ) : isLast ? (
-                <span
-                  className="flex items-center gap-1.5 font-medium text-metal-200"
-                  aria-current="page"
-                >
+                <span className="flex items-center gap-1.5 font-medium text-metal-200" aria-current="page">
                   {item.icon}
                   {item.label}
                 </span>

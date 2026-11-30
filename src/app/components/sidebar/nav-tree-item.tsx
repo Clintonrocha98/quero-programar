@@ -19,9 +19,7 @@ export function NavTreeItem({ item, depth = 0 }: NavTreeItemProps) {
 
   const isExpanded = expandedItems.includes(item.id)
   const recuo = recuoPorProfundidade[depth] ?? 'pl-9'
-  const badge = item.badge && (
-    <span className="ml-auto font-mono text-[11px] lowercase text-primary">{item.badge}</span>
-  )
+  const badge = item.badge && <span className="ml-auto font-mono text-[11px] lowercase text-primary">{item.badge}</span>
 
   if (item.children && item.children.length > 0) {
     return (
@@ -40,9 +38,7 @@ export function NavTreeItem({ item, depth = 0 }: NavTreeItemProps) {
           {badge}
         </button>
 
-        {isExpanded && item.children.map((child) => (
-          <NavTreeItem key={child.id} item={child} depth={depth + 1} />
-        ))}
+        {isExpanded && item.children.map((child) => <NavTreeItem key={child.id} item={child} depth={depth + 1} />)}
       </div>
     )
   }
@@ -58,9 +54,7 @@ export function NavTreeItem({ item, depth = 0 }: NavTreeItemProps) {
       className={cn(
         'flex items-center border-l border-metal-700 py-1.5 pr-3 text-sm transition-colors hover:bg-metal-900 hover:text-metal-100 hover:no-underline',
         recuo,
-        ativo
-          ? 'bg-metal-900 text-metal-100 shadow-[inset_2px_0_0_var(--primary)]'
-          : 'text-metal-400',
+        ativo ? 'bg-metal-900 text-metal-100 shadow-[inset_2px_0_0_var(--primary)]' : 'text-metal-400',
       )}
       aria-current={ativo ? 'page' : undefined}
     >

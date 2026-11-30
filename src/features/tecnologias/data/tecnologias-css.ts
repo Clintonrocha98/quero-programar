@@ -9,7 +9,10 @@ export const secoesCss: Secao[] = [
       {
         recursos: [
           'css4noobs',
-          { recurso: 'html-css-modulo-1-curso-em-video', porque: 'Primeiro módulo do curso de HTML e CSS do Guanabara.' },
+          {
+            recurso: 'html-css-modulo-1-curso-em-video',
+            porque: 'Primeiro módulo do curso de HTML e CSS do Guanabara.',
+          },
           { recurso: 'html-css-modulo-2-curso-em-video', porque: 'Continuação do curso com conceitos intermediários.' },
         ],
       },
@@ -21,11 +24,7 @@ export const secoesCss: Secao[] = [
     nivel: 'intermediate',
     blocos: [
       {
-        recursos: [
-          'aprenda-a-estilizar-html-utilizando-css-mdn',
-          'css-w3schools',
-          'css-tutorial-geeksforgeeks',
-        ],
+        recursos: ['aprenda-a-estilizar-html-utilizando-css-mdn', 'css-w3schools', 'css-tutorial-geeksforgeeks'],
       },
     ],
   },
@@ -50,12 +49,13 @@ export const secoesCss: Secao[] = [
     nivel: 'advanced',
     blocos: [
       {
-        recursos: [
-          'html-css-modulo-3-curso-em-video',
-          'html-css-modulo-4-curso-em-video',
-        ],
+        recursos: ['html-css-modulo-3-curso-em-video', 'html-css-modulo-4-curso-em-video'],
       },
-      { dica: 'insight', texto: 'Depois de dominar CSS básico, explore Flexbox e Grid. São essenciais para layouts modernos e responsivos!' },
+      {
+        dica: 'insight',
+        texto:
+          'Depois de dominar CSS básico, explore Flexbox e Grid. São essenciais para layouts modernos e responsivos!',
+      },
     ],
   },
 ]

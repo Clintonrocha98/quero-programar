@@ -22,8 +22,7 @@ export function SecaoHardSkills() {
       </div>
 
       <p className="mt-1 font-sans text-[10px] text-neutral-400">
-        Arraste para reordenar. Sugestão: linguagem → framework → ferramentas → testes → bancos →
-        infra → front-end.
+        Arraste para reordenar. Sugestão: linguagem → framework → ferramentas → testes → bancos → infra → front-end.
       </p>
     </section>
   )

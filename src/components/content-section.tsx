@@ -1,6 +1,6 @@
-import { Tag } from "@/components/ui/tag"
+import { Tag } from '@/components/ui/tag'
 
-export type Nivel = "beginner" | "intermediate" | "advanced" | "tools"
+export type Nivel = 'beginner' | 'intermediate' | 'advanced' | 'tools'
 
 interface ContentSectionProps {
   title: string
@@ -9,22 +9,22 @@ interface ContentSectionProps {
 }
 
 export function ContentSection({ title, level, children }: ContentSectionProps) {
-  const levelConfig: Record<string, { variant: "success" | "warning" | "error" | "primary"; label: string }> = {
+  const levelConfig: Record<string, { variant: 'success' | 'warning' | 'error' | 'primary'; label: string }> = {
     beginner: {
-      variant: "success",
-      label: "Iniciante",
+      variant: 'success',
+      label: 'Iniciante',
     },
     intermediate: {
-      variant: "warning",
-      label: "Intermediário",
+      variant: 'warning',
+      label: 'Intermediário',
     },
     advanced: {
-      variant: "error",
-      label: "Avançado",
+      variant: 'error',
+      label: 'Avançado',
     },
     tools: {
-      variant: "primary",
-      label: "Ferramentas",
+      variant: 'primary',
+      label: 'Ferramentas',
     },
   }
 
@@ -40,9 +40,7 @@ export function ContentSection({ title, level, children }: ContentSectionProps) 
           </Tag>
         )}
       </div>
-      <div className="space-y-4">
-        {children}
-      </div>
+      <div className="space-y-4">{children}</div>
     </section>
   )
 }

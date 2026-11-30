@@ -57,6 +57,6 @@ export function useActiveRoute() {
     activeItemId,
     parentIds,
     isActive: (itemId: string) => itemId === activeItemId,
-    isParentOfActive: (itemId: string) => parentIds.includes(itemId)
+    isParentOfActive: (itemId: string) => parentIds.includes(itemId),
   }
 }

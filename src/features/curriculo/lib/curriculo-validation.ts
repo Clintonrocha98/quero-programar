@@ -31,11 +31,7 @@ export function validarCurriculo(data: CurriculoData): AvisoValidacao[] {
   }
 
   data.experiencias.forEach((experiencia) => {
-    if (
-      experiencia.data_fim &&
-      experiencia.data_inicio &&
-      experiencia.data_fim < experiencia.data_inicio
-    ) {
+    if (experiencia.data_fim && experiencia.data_inicio && experiencia.data_fim < experiencia.data_inicio) {
       avisos.push({
         campo: `experiencias.${experiencia.id}.data_fim`,
         mensagem: 'Data de término anterior à de início',
@@ -57,9 +53,7 @@ export function validarCurriculo(data: CurriculoData): AvisoValidacao[] {
         })
       }
 
-      const realizacoesPreenchidas = bloco.realizacoes.filter(
-        (realizacao) => realizacao.trim() !== '',
-      )
+      const realizacoesPreenchidas = bloco.realizacoes.filter((realizacao) => realizacao.trim() !== '')
 
       if (
         realizacoesPreenchidas.length > 0 &&
@@ -95,8 +89,7 @@ export function validarCurriculo(data: CurriculoData): AvisoValidacao[] {
 
     if (
       destaquesPreenchidos.length > 0 &&
-      (destaquesPreenchidos.length < LIMITES.destaquesMin ||
-        destaquesPreenchidos.length > LIMITES.destaquesMax)
+      (destaquesPreenchidos.length < LIMITES.destaquesMin || destaquesPreenchidos.length > LIMITES.destaquesMax)
     ) {
       avisos.push({
         campo: `projetos.${projeto.id}.destaques`,

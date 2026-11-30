@@ -1,6 +1,6 @@
-import { useState, Children, isValidElement, ReactNode, ReactElement, useRef, useEffect } from "react"
-import { cn } from "@/lib/utils"
-import { ChevronRight, ChevronLeft, CheckCircle2 } from "lucide-react"
+import { useState, Children, isValidElement, ReactNode, ReactElement, useRef, useEffect } from 'react'
+import { cn } from '@/lib/utils'
+import { ChevronRight, ChevronLeft, CheckCircle2 } from 'lucide-react'
 
 interface StudyPathSectionProps {
   title: string
@@ -22,8 +22,7 @@ export function StudyPathNavigator({ children, className }: StudyPathNavigatorPr
   const tabsRef = useRef<HTMLDivElement>(null)
 
   const sections = Children.toArray(children).filter(
-    (child): child is ReactElement<StudyPathSectionProps> => 
-      isValidElement(child) && child.type === StudyPathSection
+    (child): child is ReactElement<StudyPathSectionProps> => isValidElement(child) && child.type === StudyPathSection,
   )
 
   const activeSection = sections[activeIndex]
@@ -36,12 +35,12 @@ export function StudyPathNavigator({ children, className }: StudyPathNavigatorPr
         const containerWidth = tabsRef.current.offsetWidth
         const tabLeft = activeTab.offsetLeft
         const tabWidth = activeTab.offsetWidth
-        
-        const scrollLeft = tabLeft - (containerWidth / 2) + (tabWidth / 2)
-        
+
+        const scrollLeft = tabLeft - containerWidth / 2 + tabWidth / 2
+
         tabsRef.current.scrollTo({
           left: scrollLeft,
-          behavior: 'smooth'
+          behavior: 'smooth',
         })
       }
     }
@@ -66,10 +65,9 @@ export function StudyPathNavigator({ children, className }: StudyPathNavigatorPr
   }
 
   return (
-    <div className={cn("flex flex-col gap-8 min-h-[600px] mt-8", className)}>
-      
+    <div className={cn('flex flex-col gap-8 min-h-[600px] mt-8', className)}>
       <div className="sticky top-[70px] z-30 -mx-4 px-4 md:mx-0 md:px-0 bg-metal-900/95 backdrop-blur supports-[backdrop-filter]:bg-metal-900/60 py-2 border-b border-metal-800 rounded">
-        <div 
+        <div
           ref={tabsRef}
           className="relative flex overflow-x-auto no-scrollbar gap-2 pb-1 w-fit mx-auto max-w-full"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -77,27 +75,29 @@ export function StudyPathNavigator({ children, className }: StudyPathNavigatorPr
           {sections.map((_, index) => {
             const isActive = activeIndex === index
             const isCompleted = activeIndex > index
-            
+
             return (
               <button
                 key={index}
                 onClick={() => setActiveIndex(index)}
                 className={cn(
-                  "flex items-center gap-2 px-2 py-2 rounded-full text-sm whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200 border flex-shrink-0",
+                  'flex items-center gap-2 px-2 py-2 rounded-full text-sm whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200 border flex-shrink-0',
                   isActive
-                    ? "bg-steel-blue text-metal-100 border-steel-blue font-medium shadow-lg shadow-steel-blue/20"
+                    ? 'bg-steel-blue text-metal-100 border-steel-blue font-medium shadow-lg shadow-steel-blue/20'
                     : isCompleted
-                      ? "bg-metal-900 text-steel-blue border-steel-blue/30 hover:bg-metal-800"
-                      : "bg-metal-900 text-metal-400 border-metal-800 hover:bg-metal-800 hover:text-metal-200"
+                      ? 'bg-metal-900 text-steel-blue border-steel-blue/30 hover:bg-metal-800'
+                      : 'bg-metal-900 text-metal-400 border-metal-800 hover:bg-metal-800 hover:text-metal-200',
                 )}
               >
                 {isCompleted ? (
                   <CheckCircle2 size={14} />
                 ) : (
-                  <span className={cn(
-                    "flex items-center justify-center w-4 h-4 rounded-full text-[10px] border",
-                    isActive ? "border-metal-100/50 text-metal-100" : "border-metal-600 text-metal-500"
-                  )}>
+                  <span
+                    className={cn(
+                      'flex items-center justify-center w-4 h-4 rounded-full text-[10px] border',
+                      isActive ? 'border-metal-100/50 text-metal-100' : 'border-metal-600 text-metal-500',
+                    )}
+                  >
                     {index + 1}
                   </span>
                 )}
@@ -114,29 +114,23 @@ export function StudyPathNavigator({ children, className }: StudyPathNavigatorPr
             <div className="flex items-center gap-2 text-steel-blue text-xs font-bold mb-2 uppercase tracking-wide">
               Fase {activeIndex + 1} de {totalSections}
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-metal-100 leading-tight">
-              {activeSection.props.title}
-            </h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-metal-100 leading-tight">{activeSection.props.title}</h2>
             {activeSection.props.description && (
-              <p className="text-metal-300 mt-3 text-lg leading-relaxed">
-                {activeSection.props.description}
-              </p>
+              <p className="text-metal-300 mt-3 text-lg leading-relaxed">{activeSection.props.description}</p>
             )}
           </div>
 
-          <div className="prose prose-invert prose-metal max-w-none mb-12">
-            {activeSection}
-          </div>
+          <div className="prose prose-invert prose-metal max-w-none mb-12">{activeSection}</div>
 
           <div className="flex items-center justify-between pt-8 border-t border-metal-800 gap-4">
             <button
               onClick={goToPrev}
               disabled={activeIndex === 0}
               className={cn(
-                "flex items-center gap-2 px-4 py-2 rounded-lg transition-colors text-sm font-medium",
+                'flex items-center gap-2 px-4 py-2 rounded-lg transition-colors text-sm font-medium',
                 activeIndex === 0
-                  ? "text-metal-600 cursor-not-allowed opacity-50"
-                  : "text-metal-300 hover:text-metal-100 hover:bg-metal-800"
+                  ? 'text-metal-600 cursor-not-allowed opacity-50'
+                  : 'text-metal-300 hover:text-metal-100 hover:bg-metal-800',
               )}
             >
               <ChevronLeft size={16} />
@@ -147,14 +141,14 @@ export function StudyPathNavigator({ children, className }: StudyPathNavigatorPr
               onClick={goToNext}
               disabled={activeIndex === totalSections - 1}
               className={cn(
-                "flex items-center gap-2 px-6 py-3 rounded-lg transition-colors text-sm font-medium ml-auto",
+                'flex items-center gap-2 px-6 py-3 rounded-lg transition-colors text-sm font-medium ml-auto',
                 activeIndex === totalSections - 1
-                  ? "text-metal-600 cursor-not-allowed bg-metal-900 opacity-50"
-                  : "bg-steel-blue hover:bg-steel-blue-light text-metal-100 shadow-lg shadow-steel-blue/20"
+                  ? 'text-metal-600 cursor-not-allowed bg-metal-900 opacity-50'
+                  : 'bg-steel-blue hover:bg-steel-blue-light text-metal-100 shadow-lg shadow-steel-blue/20',
               )}
             >
               {activeIndex === totalSections - 1 ? (
-                "Concluído"
+                'Concluído'
               ) : (
                 <>
                   Próxima Fase

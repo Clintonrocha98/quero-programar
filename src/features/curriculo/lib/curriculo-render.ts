@@ -61,9 +61,7 @@ export function periodoExperiencia(exp: Experiencia): string {
 export function tituloExperiencia(exp: Experiencia): string {
   const cargoComVinculo = `${exp.cargo.trim()}${sufixoVinculo(exp)}`.trim()
 
-  const partes = [exp.empresa.trim(), cargoComVinculo, periodoExperiencia(exp)].filter(
-    (parte) => parte !== '',
-  )
+  const partes = [exp.empresa.trim(), cargoComVinculo, periodoExperiencia(exp)].filter((parte) => parte !== '')
 
   return partes.join(' - ')
 }
@@ -110,9 +108,7 @@ export function experienciaTemConteudo(exp: Experiencia): boolean {
   return exp.empresa.trim() !== '' && exp.cargo.trim() !== ''
 }
 
-export function blocosVisiveis(
-  exp: Experiencia,
-): { contexto: string; realizacoes: string[] }[] {
+export function blocosVisiveis(exp: Experiencia): { contexto: string; realizacoes: string[] }[] {
   return exp.blocos
     .map((bloco) => ({
       contexto: bloco.contexto,
@@ -132,13 +128,7 @@ export function formatarPeriodoFormacao(f: Formacao): string {
 }
 
 type SecoesVisiveisPdf = Record<
-  | 'resumo'
-  | 'experiencias'
-  | 'hard_skills'
-  | 'projetos'
-  | 'formacao'
-  | 'certificacoes'
-  | 'idiomas',
+  'resumo' | 'experiencias' | 'hard_skills' | 'projetos' | 'formacao' | 'certificacoes' | 'idiomas',
   boolean
 >
 
@@ -151,13 +141,9 @@ export function secoesVisiveisPdf(
     experiencias: data.experiencias.some(experienciaTemConteudo),
     hard_skills: data.hard_skills.length > 0,
     projetos: data.projetos.some((projeto) => projeto.nome.trim() !== ''),
-    formacao:
-      opcionaisAtivos.formacao &&
-      data.opcionais.formacao.some((item) => item.instituicao.trim() !== ''),
+    formacao: opcionaisAtivos.formacao && data.opcionais.formacao.some((item) => item.instituicao.trim() !== ''),
     certificacoes:
-      opcionaisAtivos.certificacoes &&
-      data.opcionais.certificacoes.some((item) => item.nome.trim() !== ''),
-    idiomas:
-      opcionaisAtivos.idiomas && data.opcionais.idiomas.some((item) => item.idioma.trim() !== ''),
+      opcionaisAtivos.certificacoes && data.opcionais.certificacoes.some((item) => item.nome.trim() !== ''),
+    idiomas: opcionaisAtivos.idiomas && data.opcionais.idiomas.some((item) => item.idioma.trim() !== ''),
   }
 }

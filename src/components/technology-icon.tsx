@@ -1,12 +1,12 @@
-import { Code, Globe } from "lucide-react"
+import { Code, Globe } from 'lucide-react'
 
 export function getTechnologyIcon(name: string, className?: string) {
   const normalizedName = name.toLowerCase()
-  const sizeClass = "w-12 h-12"
+  const sizeClass = 'w-12 h-12'
   const combinedClass = className ? `${sizeClass} ${className}` : sizeClass
 
   switch (normalizedName) {
-    case "javascript":
+    case 'javascript':
       return (
         <img
           src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
@@ -14,7 +14,7 @@ export function getTechnologyIcon(name: string, className?: string) {
           className={combinedClass}
         />
       )
-    case "typescript":
+    case 'typescript':
       return (
         <img
           src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
@@ -22,7 +22,7 @@ export function getTechnologyIcon(name: string, className?: string) {
           className={combinedClass}
         />
       )
-    case "html":
+    case 'html':
       return (
         <img
           src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
@@ -30,7 +30,7 @@ export function getTechnologyIcon(name: string, className?: string) {
           className={combinedClass}
         />
       )
-    case "css":
+    case 'css':
       return (
         <img
           src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
@@ -38,7 +38,7 @@ export function getTechnologyIcon(name: string, className?: string) {
           className={combinedClass}
         />
       )
-    case "python":
+    case 'python':
       return (
         <img
           src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
@@ -46,7 +46,7 @@ export function getTechnologyIcon(name: string, className?: string) {
           className={combinedClass}
         />
       )
-    case "go":
+    case 'go':
       return (
         <img
           src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg"
@@ -54,7 +54,7 @@ export function getTechnologyIcon(name: string, className?: string) {
           className={combinedClass}
         />
       )
-    case "java":
+    case 'java':
       return (
         <img
           src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
@@ -62,7 +62,7 @@ export function getTechnologyIcon(name: string, className?: string) {
           className={combinedClass}
         />
       )
-    case "php":
+    case 'php':
       return (
         <img
           src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg"
@@ -70,7 +70,7 @@ export function getTechnologyIcon(name: string, className?: string) {
           className={combinedClass}
         />
       )
-    case "web":
+    case 'web':
       return <Globe className={combinedClass} />
     default:
       return <Code className={combinedClass} />

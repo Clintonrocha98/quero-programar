@@ -128,10 +128,7 @@ export function RoteiroSessao() {
                   className="mt-1 h-5 w-5 flex-shrink-0 cursor-pointer accent-steel-blue"
                 />
                 <div className="min-w-0 flex-1 space-y-1">
-                  <label
-                    htmlFor={idCampo}
-                    className="flex cursor-pointer flex-wrap items-baseline gap-x-3 gap-y-1"
-                  >
+                  <label htmlFor={idCampo} className="flex cursor-pointer flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span className="font-mono text-sm tabular-nums text-cyan-accent">
                       {formatarFaixa(inicio, fim)} min
                     </span>
@@ -175,8 +172,7 @@ export function RoteiroSessao() {
 
       <div className="flex flex-col gap-3 border-t border-metal-700/50 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <p className="text-sm text-metal-300" aria-live="polite">
-          <span className="font-semibold text-steel-blue-light">{totalMarcados}</span> de{' '}
-          {roteiro.blocos.length} blocos
+          <span className="font-semibold text-steel-blue-light">{totalMarcados}</span> de {roteiro.blocos.length} blocos
         </p>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
           <p className="text-sm leading-relaxed text-metal-300 sm:max-w-xs sm:text-right">{ajudaRoteiro.copiar}</p>
@@ -185,7 +181,11 @@ export function RoteiroSessao() {
             onClick={() => void copiar(montarTextoRoteiro(roteiro, duracao))}
             className="inline-flex w-fit flex-shrink-0 items-center gap-2 rounded-lg bg-steel-blue px-4 py-2 text-sm font-semibold text-metal-100 transition-colors hover:bg-steel-blue-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent"
           >
-            {copiado ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+            {copiado ? (
+              <Check className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Copy className="h-4 w-4" aria-hidden="true" />
+            )}
             <span aria-live="polite">{copiado ? 'Copiado!' : erro ? 'Não foi possível copiar' : 'Copiar roteiro'}</span>
           </button>
         </div>

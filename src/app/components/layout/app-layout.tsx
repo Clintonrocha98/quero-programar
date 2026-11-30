@@ -30,9 +30,7 @@ export function AppLayout({ children, largura = 'padrao', rodape = true }: AppLa
 
       <div className="lg:pl-72">
         <main className="min-h-[calc(100vh-4rem)] py-10">
-          <div className={cn('container mx-auto px-4', classesLargura[largura])}>
-            {children}
-          </div>
+          <div className={cn('container mx-auto px-4', classesLargura[largura])}>{children}</div>
         </main>
         {rodape && <Footer />}
       </div>

@@ -38,13 +38,7 @@ function TracoAberto() {
   )
 
   return (
-    <svg
-      ref={tracoRef}
-      viewBox="0 0 160 24"
-      aria-hidden="true"
-      className="h-6 w-40 text-metal-500"
-      fill="none"
-    >
+    <svg ref={tracoRef} viewBox="0 0 160 24" aria-hidden="true" className="h-6 w-40 text-metal-500" fill="none">
       <defs>
         <linearGradient id={idDegrade} x1="80" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="white" stopOpacity="1" />

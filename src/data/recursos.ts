@@ -174,14 +174,16 @@ export const recursos = {
     titulo: 'C++',
     url: 'https://github.com/Novout/cpp4noobs',
     tipo: 'repositorio',
-    porque: 'Esse tutorial tem como objetivo principal apresentar e ensinar a linguagem de programação C++ de uma maneira fácil, descomplicada e acessível para todos.',
+    porque:
+      'Esse tutorial tem como objetivo principal apresentar e ensinar a linguagem de programação C++ de uma maneira fácil, descomplicada e acessível para todos.',
     autor: 'Novout',
   },
   crystal4noobs: {
     titulo: 'Crystal',
     url: 'https://github.com/lanjoni/crystal4noobs',
     tipo: 'repositorio',
-    porque: 'Conheça Crystal, uma linguagem para humanos e computadores, com muito potencial e interações semelhantes ao Ruby.',
+    porque:
+      'Conheça Crystal, uma linguagem para humanos e computadores, com muito potencial e interações semelhantes ao Ruby.',
     autor: 'lanjoni',
   },
   'cs50-harvard': {
@@ -584,7 +586,8 @@ export const recursos = {
     titulo: 'javascript4noobs',
     url: 'https://github.com/ThiagoDellaNoce/javascript4noobs',
     tipo: 'repositorio',
-    porque: 'Material introdutório em formato de repositório no GitHub. Perfeito para ler e testar pequenos trechos de código.',
+    porque:
+      'Material introdutório em formato de repositório no GitHub. Perfeito para ler e testar pequenos trechos de código.',
     autor: 'ThiagoDellaNoce',
   },
   jessilyneh: {
@@ -668,7 +671,8 @@ export const recursos = {
     titulo: 'MDN - Javascript',
     url: 'https://developer.mozilla.org/pt-BR/docs/Web/JavaScript',
     tipo: 'documentacao',
-    porque: 'A documentação oficial e mais completa da web. Referência definitiva para qualquer dúvida sobre a linguagem.',
+    porque:
+      'A documentação oficial e mais completa da web. Referência definitiva para qualquer dúvida sobre a linguagem.',
   },
   'mermaid-live-editor': {
     titulo: 'Mermaid Live Editor',
@@ -997,7 +1001,7 @@ export const recursos = {
     porque: 'Guia interativo de carreira com caminhos sugeridos, tecnologias e habilidades por área da programação.',
   },
   'the-last-algorithms-course-you-ll-need': {
-    titulo: 'The Last Algorithms Course You\'ll Need',
+    titulo: "The Last Algorithms Course You'll Need",
     url: 'https://frontendmasters.com/courses/algorithms/',
     tipo: 'curso',
     porque: 'Curso completo de algoritmos e estruturas de dados na Frontend Masters.',

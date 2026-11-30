@@ -6,9 +6,7 @@ export const secoesCertificacoes: Secao[] = [
     intro: 'Prepare-se adequadamente para provas com estes guias de estudos.',
     blocos: [
       {
-        recursos: [
-          'lpi4noobs',
-        ],
+        recursos: ['lpi4noobs'],
       },
     ],
   },

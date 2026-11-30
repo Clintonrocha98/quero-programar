@@ -12,7 +12,7 @@ export function SidebarProvider({ children, defaultExpanded = [] }: SidebarProvi
   const [expandedItems, setExpandedItems] = useState<string[]>(defaultExpanded)
 
   const toggleSidebar = () => {
-    setIsOpen(prev => !prev)
+    setIsOpen((prev) => !prev)
   }
 
   const closeSidebar = useCallback(() => {
@@ -20,21 +20,15 @@ export function SidebarProvider({ children, defaultExpanded = [] }: SidebarProvi
   }, [])
 
   const toggleItem = (id: string) => {
-    setExpandedItems(prev =>
-      prev.includes(id)
-        ? prev.filter(item => item !== id)
-        : [...prev, id]
-    )
+    setExpandedItems((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]))
   }
 
   const expandItem = useCallback((id: string) => {
-    setExpandedItems(prev =>
-      prev.includes(id) ? prev : [...prev, id]
-    )
+    setExpandedItems((prev) => (prev.includes(id) ? prev : [...prev, id]))
   }, [])
 
   const collapseItem = (id: string) => {
-    setExpandedItems(prev => prev.filter(item => item !== id))
+    setExpandedItems((prev) => prev.filter((item) => item !== id))
   }
 
   const collapseAll = () => {
@@ -52,9 +46,5 @@ export function SidebarProvider({ children, defaultExpanded = [] }: SidebarProvi
     closeSidebar,
   }
 
-  return (
-    <SidebarContext.Provider value={value}>
-      {children}
-    </SidebarContext.Provider>
-  )
+  return <SidebarContext.Provider value={value}>{children}</SidebarContext.Provider>
 }

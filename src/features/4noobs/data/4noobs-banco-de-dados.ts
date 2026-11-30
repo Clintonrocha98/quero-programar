@@ -6,13 +6,7 @@ export const secoesBancoDeDados: Secao[] = [
     intro: 'Aprenda como as aplicações armazenam, buscam e gerenciam dados.',
     blocos: [
       {
-        recursos: [
-          'mysql4noobs',
-          'mongodb4noobs',
-          'postgresql4noobs',
-          'sql4noobs',
-          'redis-101',
-        ],
+        recursos: ['mysql4noobs', 'mongodb4noobs', 'postgresql4noobs', 'sql4noobs', 'redis-101'],
       },
     ],
   },

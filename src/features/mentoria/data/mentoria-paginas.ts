@@ -23,7 +23,8 @@ export const paginasMentoria = {
   },
   roteiro: {
     titulo: 'Roteiro da sessão',
-    descricao: 'Um roteiro em blocos para conduzir a primeira sessão e as conversas de acompanhamento, em 30 ou 60 minutos.',
+    descricao:
+      'Um roteiro em blocos para conduzir a primeira sessão e as conversas de acompanhamento, em 30 ou 60 minutos.',
     Conteudo: MentoriaRoteiro,
   },
   modelos: {

@@ -42,10 +42,7 @@ export const roteiros: [RoteiroSessao, ...RoteiroSessao[]] = [
         minutos: { 60: 5, 30: 3 },
         descricao:
           'Cumprimente, agradeça o tempo e combine quanto a conversa vai durar. Diga que não existe pergunta boba.',
-        perguntas: [
-          'Como está o seu dia até agora?',
-          'O que fez você querer esta conversa?',
-        ],
+        perguntas: ['Como está o seu dia até agora?', 'O que fez você querer esta conversa?'],
       },
       {
         id: 'trajetorias',
@@ -112,8 +109,7 @@ export const roteiros: [RoteiroSessao, ...RoteiroSessao[]] = [
   {
     id: 'acompanhamento',
     titulo: 'Acompanhamento',
-    descricao:
-      'Para as conversas seguintes, quando vocês já se conhecem. Quem é mentorado traz o tema do dia.',
+    descricao: 'Para as conversas seguintes, quando vocês já se conhecem. Quem é mentorado traz o tema do dia.',
     blocos: [
       {
         id: 'check-in',
@@ -155,8 +151,7 @@ export const roteiros: [RoteiroSessao, ...RoteiroSessao[]] = [
         id: 'proximo-passo',
         titulo: 'Próximo passo (uma ação pequena)',
         minutos: { 60: 10, 30: 5 },
-        descricao:
-          'Fechem uma única ação pequena, com data. É melhor uma ação feita do que três planejadas.',
+        descricao: 'Fechem uma única ação pequena, com data. É melhor uma ação feita do que três planejadas.',
         perguntas: [
           'Qual é a menor ação que você consegue fazer até a próxima conversa?',
           'Como saberíamos, daqui a duas semanas, que deu certo?',
@@ -167,12 +162,8 @@ export const roteiros: [RoteiroSessao, ...RoteiroSessao[]] = [
         id: 'feedback',
         titulo: 'Feedback da própria sessão',
         minutos: { 60: 5, 30: 2 },
-        descricao:
-          'Perguntem um ao outro como foi a conversa. Ajustem o formato antes que ele deixe de funcionar.',
-        perguntas: [
-          'O que funcionou hoje?',
-          'O que você quer mudar na próxima conversa?',
-        ],
+        descricao: 'Perguntem um ao outro como foi a conversa. Ajustem o formato antes que ele deixe de funcionar.',
+        perguntas: ['O que funcionou hoje?', 'O que você quer mudar na próxima conversa?'],
       },
     ],
   },

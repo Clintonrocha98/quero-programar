@@ -1,25 +1,25 @@
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import Header from "@/app/components/header";
-import { AppLayout } from "@/app/components/layout";
-import { SidebarProvider } from "@/app/contexts/sidebar-provider";
-import { Skeleton } from "@/components/ui/skeleton";
-import HomePage from "@/features/home/pages/home";
-import TechnologiesPage from "@/features/tecnologias/pages/technologies-list";
-import ResourcesPage from "@/features/recursos/pages/resources";
-import NotFound from "@/components/not-found";
-import ArticlesPage from "@/features/artigos/pages/articles";
-import StudyPlanPage from "@/features/plano-de-estudos/pages/study-plan";
-import TechnologyDetailsPage from "@/features/tecnologias/pages/technology-details";
-import DebugGuidePage from "@/features/como-debugar/pages/debug-guide";
-import FourNoobsPage from "@/features/4noobs/pages/4noobs-list";
-import FourNoobsCategoryPage from "@/features/4noobs/pages/4noobs-details";
-import GuiaHubPage from "@/features/guia/pages/guia-hub";
-import MentoriaHubPage from "@/features/mentoria/pages/mentoria-hub";
-import MentoriaPagina from "@/features/mentoria/pages/mentoria-pagina";
-import { useSeo } from "@/app/hooks/use-seo";
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import Header from '@/app/components/header'
+import { AppLayout } from '@/app/components/layout'
+import { SidebarProvider } from '@/app/contexts/sidebar-provider'
+import { Skeleton } from '@/components/ui/skeleton'
+import HomePage from '@/features/home/pages/home'
+import TechnologiesPage from '@/features/tecnologias/pages/technologies-list'
+import ResourcesPage from '@/features/recursos/pages/resources'
+import NotFound from '@/components/not-found'
+import ArticlesPage from '@/features/artigos/pages/articles'
+import StudyPlanPage from '@/features/plano-de-estudos/pages/study-plan'
+import TechnologyDetailsPage from '@/features/tecnologias/pages/technology-details'
+import DebugGuidePage from '@/features/como-debugar/pages/debug-guide'
+import FourNoobsPage from '@/features/4noobs/pages/4noobs-list'
+import FourNoobsCategoryPage from '@/features/4noobs/pages/4noobs-details'
+import GuiaHubPage from '@/features/guia/pages/guia-hub'
+import MentoriaHubPage from '@/features/mentoria/pages/mentoria-hub'
+import MentoriaPagina from '@/features/mentoria/pages/mentoria-pagina'
+import { useSeo } from '@/app/hooks/use-seo'
 
-const CurriculoPage = lazy(() => import("@/features/curriculo/pages/curriculo"));
+const CurriculoPage = lazy(() => import('@/features/curriculo/pages/curriculo'))
 
 function RoteamentoComLayout() {
   const { pathname } = useLocation()
@@ -78,4 +78,4 @@ function App() {
   )
 }
 
-export default App;
+export default App

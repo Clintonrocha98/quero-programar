@@ -12,7 +12,10 @@ export const secoesWeb: Secao[] = [
           'web-development-roadmap-geeksforgeeks',
         ],
       },
-      { dica: 'tip', texto: 'Desenvolvimento web envolve HTML, CSS e JavaScript. Comece por HTML, depois CSS e por fim JavaScript!' },
+      {
+        dica: 'tip',
+        texto: 'Desenvolvimento web envolve HTML, CSS e JavaScript. Comece por HTML, depois CSS e por fim JavaScript!',
+      },
     ],
   },
 ]

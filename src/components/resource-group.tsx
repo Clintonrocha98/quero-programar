@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils'
 
 interface ResourceGroupProps {
   children: React.ReactNode
@@ -6,9 +6,5 @@ interface ResourceGroupProps {
 }
 
 export function ResourceGroup({ children, className }: ResourceGroupProps) {
-  return (
-    <div className={cn("flex flex-col gap-2 ", className)}>
-      {children}
-    </div>
-  )
+  return <div className={cn('flex flex-col gap-2 ', className)}>{children}</div>
 }

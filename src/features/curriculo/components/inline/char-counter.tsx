@@ -7,8 +7,7 @@ export interface CharCounterProps {
 }
 
 export function CharCounter({ atual, max, min }: CharCounterProps) {
-  const foraDaFaixa =
-    (max !== undefined && atual > max) || (min !== undefined && atual > 0 && atual < min)
+  const foraDaFaixa = (max !== undefined && atual > max) || (min !== undefined && atual > 0 && atual < min)
 
   return (
     <span

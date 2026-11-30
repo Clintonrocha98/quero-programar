@@ -6,13 +6,12 @@ export const secoesJava: Secao[] = [
     nivel: 'beginner',
     blocos: [
       {
-        recursos: [
-          'java-para-iniciantes-curso-em-video',
-          'java4noobs',
-          'java-e-orientacao-a-objetos-alura',
-        ],
+        recursos: ['java-para-iniciantes-curso-em-video', 'java4noobs', 'java-e-orientacao-a-objetos-alura'],
       },
-      { dica: 'tip', texto: 'Java é verboso por natureza. Não se assuste com a quantidade de código - com o tempo você se acostuma!' },
+      {
+        dica: 'tip',
+        texto: 'Java é verboso por natureza. Não se assuste com a quantidade de código - com o tempo você se acostuma!',
+      },
     ],
   },
   {
@@ -20,12 +19,13 @@ export const secoesJava: Secao[] = [
     nivel: 'intermediate',
     blocos: [
       {
-        recursos: [
-          'poo-com-java-curso-em-video',
-          'w3schools-java',
-        ],
+        recursos: ['poo-com-java-curso-em-video', 'w3schools-java'],
       },
-      { dica: 'warning', texto: 'Entender POO é fundamental em Java. Não pule essa etapa - conceitos como herança, polimorfismo e encapsulamento são essenciais!' },
+      {
+        dica: 'warning',
+        texto:
+          'Entender POO é fundamental em Java. Não pule essa etapa - conceitos como herança, polimorfismo e encapsulamento são essenciais!',
+      },
     ],
   },
   {
@@ -33,11 +33,7 @@ export const secoesJava: Secao[] = [
     nivel: 'intermediate',
     blocos: [
       {
-        recursos: [
-          'java-curso-completo',
-          'java-intermediario',
-          'maratona-java-devdojo',
-        ],
+        recursos: ['java-curso-completo', 'java-intermediario', 'maratona-java-devdojo'],
       },
     ],
   },
@@ -46,12 +42,13 @@ export const secoesJava: Secao[] = [
     nivel: 'advanced',
     blocos: [
       {
-        recursos: [
-          'estrutura-de-dados-e-algoritmos-com-java',
-          'exercism-java-track',
-        ],
+        recursos: ['estrutura-de-dados-e-algoritmos-com-java', 'exercism-java-track'],
       },
-      { dica: 'insight', texto: 'Java é muito requisitado no mercado enterprise. Se você quer trabalhar em grandes empresas, Java é uma ótima escolha!' },
+      {
+        dica: 'insight',
+        texto:
+          'Java é muito requisitado no mercado enterprise. Se você quer trabalhar em grandes empresas, Java é uma ótima escolha!',
+      },
     ],
   },
 ]

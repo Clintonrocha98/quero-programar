@@ -1,6 +1,6 @@
-import { Category } from "@/types";
-import { Link } from "react-router-dom";
-import { Card } from "@/components/ui/card";
+import { Category } from '@/types'
+import { Link } from 'react-router-dom'
+import { Card } from '@/components/ui/card'
 
 export default function CategoryCard({ category }: { category: Category }) {
   return (
@@ -15,9 +15,7 @@ export default function CategoryCard({ category }: { category: Category }) {
               {category.name}
             </h2>
           </div>
-          <p className="text-metal-400 group-hover:text-metal-300 transition-colors">
-            {category.description}
-          </p>
+          <p className="text-metal-400 group-hover:text-metal-300 transition-colors">{category.description}</p>
         </div>
       </Card>
     </Link>

@@ -11,40 +11,15 @@ import type {
   Vinculo,
 } from '@/features/curriculo/types/curriculo'
 
-export const MESES_PT = [
-  'Jan',
-  'Fev',
-  'Mar',
-  'Abr',
-  'Mai',
-  'Jun',
-  'Jul',
-  'Ago',
-  'Set',
-  'Out',
-  'Nov',
-  'Dez',
-]
+export const MESES_PT = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
 
 export const VINCULOS: Vinculo[] = ['CLT', 'PJ', 'Estágio', 'Autônomo', 'Freelance']
 
-export const ESCOPOS_PROJETO: EscopoProjeto[] = [
-  'Back-end',
-  'Front-end',
-  'Fullstack',
-  'Mobile',
-  'CLI',
-]
+export const ESCOPOS_PROJETO: EscopoProjeto[] = ['Back-end', 'Front-end', 'Fullstack', 'Mobile', 'CLI']
 
 export const NIVEIS_FORMACAO: NivelFormacao[] = ['Técnico', 'Graduação', 'Pós']
 
-export const NIVEIS_IDIOMA: NivelIdioma[] = [
-  'Básico',
-  'Intermediário',
-  'Avançado',
-  'Fluente',
-  'Nativo',
-]
+export const NIVEIS_IDIOMA: NivelIdioma[] = ['Básico', 'Intermediário', 'Avançado', 'Fluente', 'Nativo']
 
 export const ANO_MINIMO = 1980
 

@@ -1,15 +1,15 @@
 export interface NavItem {
   id: string
   label: string
-  icon?: string           // Nome do ícone Lucide
-  href?: string           // Se definido, é um link final
-  children?: NavItem[]    // Se definido, é expansível
-  badge?: string          // Opcional: "Novo"
+  icon?: string // Nome do ícone Lucide
+  href?: string // Se definido, é um link final
+  children?: NavItem[] // Se definido, é expansível
+  badge?: string // Opcional: "Novo"
 }
 
 export interface NavigationConfig {
   items: NavItem[]
-  defaultExpanded?: string[]  // IDs das categorias expandidas por padrão
+  defaultExpanded?: string[] // IDs das categorias expandidas por padrão
 }
 
 export interface SidebarContextValue {

@@ -1,27 +1,27 @@
-import { cn } from "@/lib/utils"
-import { ExternalLink } from "lucide-react"
-import { GithubIcon } from "@/components/brand-icons"
-import { Tag } from "@/components/ui/tag"
-import { useHoverMotion } from "@/hooks/use-hover-motion"
-import { recursos } from "@/data/recursos"
-import type { Recurso, TipoMaterial, UsoRecurso } from "@/types/conteudo"
+import { cn } from '@/lib/utils'
+import { ExternalLink } from 'lucide-react'
+import { GithubIcon } from '@/components/brand-icons'
+import { Tag } from '@/components/ui/tag'
+import { useHoverMotion } from '@/hooks/use-hover-motion'
+import { recursos } from '@/data/recursos'
+import type { Recurso, TipoMaterial, UsoRecurso } from '@/types/conteudo'
 
-const typeVariants: Record<TipoMaterial, "primary" | "success" | "warning" | "error" | "info" | "default"> = {
-  curso: "primary",
-  leitura: "success",
-  documentacao: "info",
-  repositorio: "default",
-  artigo: "warning",
-  quiz: "error",
-  ferramenta: "info",
-  desafio: "warning",
-  tutorial: "primary",
-  perfil: "default",
-  exercicio: "default",
-  modelo: "default",
-  roadmap: "default",
-  youtube: "default",
-  recursos: "default",
+const typeVariants: Record<TipoMaterial, 'primary' | 'success' | 'warning' | 'error' | 'info' | 'default'> = {
+  curso: 'primary',
+  leitura: 'success',
+  documentacao: 'info',
+  repositorio: 'default',
+  artigo: 'warning',
+  quiz: 'error',
+  ferramenta: 'info',
+  desafio: 'warning',
+  tutorial: 'primary',
+  perfil: 'default',
+  exercicio: 'default',
+  modelo: 'default',
+  roadmap: 'default',
+  youtube: 'default',
+  recursos: 'default',
 }
 
 export function ResourceCard({ recurso, titulo, porque }: UsoRecurso) {
@@ -32,13 +32,13 @@ export function ResourceCard({ recurso, titulo, porque }: UsoRecurso) {
     <div
       {...revelarIcone}
       className={cn(
-        "group relative overflow-hidden rounded-lg flex flex-col",
-        "bg-gradient-to-b from-metal-850 to-metal-900",
-        "border border-metal-700",
-        "p-4 h-full",
-        "transition-[border-color,box-shadow] duration-300",
-        "hover:border-metal-600 hover:shadow-lg hover:shadow-metal-950/50",
-        "before:absolute before:inset-0 before:bg-gradient-to-br before:from-metal-100/[0.02] before:to-transparent before:pointer-events-none"
+        'group relative overflow-hidden rounded-lg flex flex-col',
+        'bg-gradient-to-b from-metal-850 to-metal-900',
+        'border border-metal-700',
+        'p-4 h-full',
+        'transition-[border-color,box-shadow] duration-300',
+        'hover:border-metal-600 hover:shadow-lg hover:shadow-metal-950/50',
+        'before:absolute before:inset-0 before:bg-gradient-to-br before:from-metal-100/[0.02] before:to-transparent before:pointer-events-none',
       )}
     >
       <div className="relative flex items-start gap-3 flex-none">
@@ -48,10 +48,10 @@ export function ResourceCard({ recurso, titulo, porque }: UsoRecurso) {
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              "inline-flex items-center gap-2",
-              "font-semibold text-metal-200",
-              "transition-colors duration-200",
-              "hover:text-steel-blue-light"
+              'inline-flex items-center gap-2',
+              'font-semibold text-metal-200',
+              'transition-colors duration-200',
+              'hover:text-steel-blue-light',
             )}
           >
             {titulo ?? padrao.titulo}
@@ -62,7 +62,7 @@ export function ResourceCard({ recurso, titulo, porque }: UsoRecurso) {
           </Tag>
         </div>
       </div>
-      
+
       <div className="relative mt-3 text-sm leading-relaxed text-metal-400 flex-1">
         <p>{porque ?? padrao.porque}</p>
       </div>
@@ -70,7 +70,9 @@ export function ResourceCard({ recurso, titulo, porque }: UsoRecurso) {
       {autor && (
         <div className="relative mt-4 pt-4 border-t border-metal-700/50 flex items-center gap-2 text-xs text-metal-400">
           <GithubIcon className="w-4 h-4 text-metal-500" />
-          <span>Criado por <span className="text-metal-300 font-medium">{autor}</span></span>
+          <span>
+            Criado por <span className="text-metal-300 font-medium">{autor}</span>
+          </span>
         </div>
       )}
     </div>

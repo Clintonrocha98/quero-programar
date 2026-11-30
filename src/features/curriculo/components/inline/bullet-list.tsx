@@ -92,8 +92,7 @@ export function BulletList({
 
   const totalPreenchidos = itens.filter((item) => item.trim() !== '').length
   const foraDaFaixa =
-    (minItens !== undefined && totalPreenchidos < minItens) ||
-    (maxItens !== undefined && totalPreenchidos > maxItens)
+    (minItens !== undefined && totalPreenchidos < minItens) || (maxItens !== undefined && totalPreenchidos > maxItens)
 
   return (
     <div>
@@ -133,9 +132,7 @@ export function BulletList({
         {textoAdicionar}
       </button>
 
-      {foraDaFaixa && (
-        <p className="font-sans text-[10px] text-amber-600">{mensagemFaixa(minItens, maxItens)}</p>
-      )}
+      {foraDaFaixa && <p className="font-sans text-[10px] text-amber-600">{mensagemFaixa(minItens, maxItens)}</p>}
     </div>
   )
 }
