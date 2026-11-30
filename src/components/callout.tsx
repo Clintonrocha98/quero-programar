@@ -52,7 +52,6 @@ export function Callout({ type = "tip", children }: CalloutProps) {
     <div
       className={cn(
         "relative flex items-start gap-3 rounded-lg border p-4 mb-4",
-        "transition-all duration-300",
         style.container
       )}
     >

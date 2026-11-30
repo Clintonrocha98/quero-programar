@@ -124,7 +124,7 @@ export default function DebugGuidePage() {
         ))}
       </div>
 
-      <div className="fixed bottom-0 left-0 lg:left-64 right-0 p-4 bg-metal-950/90 backdrop-blur-md border-t border-metal-800 z-40 transform transition-transform">
+      <div className="fixed bottom-0 left-0 lg:left-64 right-0 p-4 bg-metal-950/90 backdrop-blur-md border-t border-metal-800 z-40">
         <div className="container mx-auto px-4 max-w-4xl  flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-metal-300 font-medium">
             Progresso: <span className={allChecked ? "text-emerald-accent" : "text-steel-blue-light"}>{checkedCount}</span> / {totalItems} itens verificados
@@ -132,7 +132,7 @@ export default function DebugGuidePage() {
           <button
             onClick={handleCopyAndShowModal}
             disabled={!allChecked}
-            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-all ${
+            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-[background-color,box-shadow,color] ${
               allChecked 
                 ? "bg-steel-blue hover:bg-steel-blue-light text-metal-100 shadow-lg shadow-steel-blue/20" 
                 : "bg-metal-800 text-metal-500 cursor-not-allowed"

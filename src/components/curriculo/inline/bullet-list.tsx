@@ -2,6 +2,7 @@ import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { Plus } from 'lucide-react'
 import { InlineTextarea } from '@/components/curriculo/inline/inline-textarea'
 import { ItemControls } from '@/components/curriculo/inline/item-controls'
+import { useHoverMotion } from '@/hooks/use-hover-motion'
 
 export interface BulletListProps {
   itens: string[]
@@ -32,6 +33,10 @@ export function BulletList({
   minItens,
   maxItens,
 }: BulletListProps) {
+  const revelarControles = useHoverMotion([{ target: '[data-reveal]', hover: { opacity: 1 }, rest: { opacity: 0 } }], {
+    focusWithin: true,
+    anyPointer: true,
+  })
   const refs = useRef<(HTMLTextAreaElement | null)[]>([])
   const indiceFoco = useRef<number | null>(null)
 
@@ -95,7 +100,7 @@ export function BulletList({
     <div>
       <ul>
         {itens.map((item, indice) => (
-          <li key={indice} className="group flex items-start gap-2">
+          <li key={indice} className="group flex items-start gap-2" {...revelarControles}>
             <span className="select-none text-[0.7em] leading-[1.9]">●</span>
             <InlineTextarea
               valor={item}
@@ -114,7 +119,7 @@ export function BulletList({
               aoDescer={indice < itens.length - 1 ? () => moverItem(indice, 1) : undefined}
               aoRemover={itens.length > 1 ? () => removerItem(indice) : undefined}
               rotuloItem={rotuloItem}
-              className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+              className="opacity-0"
             />
           </li>
         ))}

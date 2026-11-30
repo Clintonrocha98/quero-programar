@@ -20,7 +20,7 @@ export function ItemControls({
   className,
 }: ItemControlsProps) {
   return (
-    <span className={cn('flex gap-0.5 font-sans', className)}>
+    <span data-reveal className={cn('flex gap-0.5 font-sans', className)}>
       <button
         type="button"
         onClick={aoSubir}

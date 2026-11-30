@@ -7,21 +7,26 @@ import { useCurriculo } from '@/hooks/use-curriculo'
 import { NIVEIS_FORMACAO, NIVEIS_IDIOMA } from '@/lib/curriculo-constants'
 import { formatarPeriodoFormacao } from '@/lib/curriculo-render'
 import type { Certificacao, Formacao, Idioma } from '@/types/curriculo'
+import { useHoverMotion } from '@/hooks/use-hover-motion'
 
 const CLASSES_TITULO =
   'text-[0.95em] font-bold uppercase tracking-wide border-b border-neutral-300 pb-1 mb-3 text-neutral-900'
 
 const CLASSES_CONTROLES =
-  'absolute right-0 top-0 rounded bg-white/90 opacity-0 transition-opacity group-hover/opc:opacity-100 group-focus-within/opc:opacity-100'
+  'absolute right-0 top-0 rounded bg-white/90 opacity-0'
 
 const CLASSES_BOTAO_ADICIONAR =
   'mt-3 inline-flex items-center gap-1 font-sans text-xs text-neutral-400 hover:text-neutral-700'
 
 function LinhaFormacao({ item }: { item: Formacao }) {
+  const revelarControles = useHoverMotion([{ target: '[data-reveal]', hover: { opacity: 1 }, rest: { opacity: 0 } }], {
+    focusWithin: true,
+    anyPointer: true,
+  })
   const { dispatch } = useCurriculo()
 
   return (
-    <div className="group/opc relative">
+    <div className="group/opc relative" {...revelarControles}>
       <ItemControls
         aoRemover={() => dispatch({ type: 'removerItemOpcional', secao: 'formacao', id: item.id })}
         rotuloItem="formação"
@@ -95,10 +100,14 @@ function LinhaFormacao({ item }: { item: Formacao }) {
 }
 
 function LinhaCertificacao({ item }: { item: Certificacao }) {
+  const revelarControles = useHoverMotion([{ target: '[data-reveal]', hover: { opacity: 1 }, rest: { opacity: 0 } }], {
+    focusWithin: true,
+    anyPointer: true,
+  })
   const { dispatch } = useCurriculo()
 
   return (
-    <div className="group/opc relative">
+    <div className="group/opc relative" {...revelarControles}>
       <ItemControls
         aoRemover={() =>
           dispatch({ type: 'removerItemOpcional', secao: 'certificacoes', id: item.id })
@@ -174,10 +183,14 @@ function LinhaCertificacao({ item }: { item: Certificacao }) {
 }
 
 function LinhaIdioma({ item }: { item: Idioma }) {
+  const revelarControles = useHoverMotion([{ target: '[data-reveal]', hover: { opacity: 1 }, rest: { opacity: 0 } }], {
+    focusWithin: true,
+    anyPointer: true,
+  })
   const { dispatch } = useCurriculo()
 
   return (
-    <div className="group/opc relative">
+    <div className="group/opc relative" {...revelarControles}>
       <ItemControls
         aoRemover={() => dispatch({ type: 'removerItemOpcional', secao: 'idiomas', id: item.id })}
         rotuloItem="idioma"
