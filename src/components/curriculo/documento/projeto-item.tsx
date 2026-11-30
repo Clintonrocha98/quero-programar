@@ -8,6 +8,7 @@ import { ItemControls } from '@/components/curriculo/inline/item-controls'
 import { useCurriculo } from '@/hooks/use-curriculo'
 import { ESCOPOS_PROJETO, LIMITES } from '@/lib/curriculo-constants'
 import type { Projeto } from '@/types/curriculo'
+import { useHoverMotion } from '@/hooks/use-hover-motion'
 
 export interface ProjetoItemProps {
   projeto: Projeto
@@ -16,11 +17,15 @@ export interface ProjetoItemProps {
 }
 
 export function ProjetoItem({ projeto, indice, total }: ProjetoItemProps) {
+  const revelarControles = useHoverMotion([{ target: '[data-reveal]', hover: { opacity: 1 }, rest: { opacity: 0 } }], {
+    focusWithin: true,
+    anyPointer: true,
+  })
   const { dispatch } = useCurriculo()
   const temDestaquePreenchido = projeto.destaques.some((destaque) => destaque.trim() !== '')
 
   return (
-    <div className="group/proj relative space-y-1.5">
+    <div className="group/proj relative space-y-1.5" {...revelarControles}>
       <ItemControls
         aoRemover={() => dispatch({ type: 'removerProjeto', id: projeto.id })}
         aoSubir={
@@ -34,7 +39,7 @@ export function ProjetoItem({ projeto, indice, total }: ProjetoItemProps) {
             : undefined
         }
         rotuloItem="projeto"
-        className="absolute right-0 top-0 rounded bg-white/90 opacity-0 transition-opacity group-hover/proj:opacity-100 group-focus-within/proj:opacity-100"
+        className="absolute right-0 top-0 rounded bg-white/90 opacity-0"
       />
 
       <div className="flex flex-wrap items-baseline gap-x-1 font-bold text-sm">

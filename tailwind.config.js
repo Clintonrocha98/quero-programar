@@ -72,47 +72,6 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
-      keyframes: {
-        surgir: {
-          from: { opacity: '0', transform: 'translateY(4px)' },
-          to: { opacity: '1', transform: 'none' },
-        },
-        'subir-degrau': {
-          from: { transform: 'scaleY(0)' },
-          to: { transform: 'scaleY(1)' },
-        },
-        pousar: {
-          '0%': { opacity: '0', transform: 'translateY(-12px)' },
-          '60%': { opacity: '1', transform: 'translateY(2px)' },
-          '100%': { opacity: '1', transform: 'none' },
-        },
-        'girar-uma-vez': {
-          from: { transform: 'rotate(0deg)' },
-          to: { transform: 'rotate(-360deg)' },
-        },
-        fluir: {
-          from: { strokeDashoffset: '32' },
-          to: { strokeDashoffset: '0' },
-        },
-        // 19ch e steps(19) seguem o tamanho de "por onde eu começo?" em src/pages/home.tsx.
-        digitar: {
-          from: { width: '0' },
-          to: { width: '19ch' },
-        },
-        piscar: {
-          '50%': { opacity: '0' },
-        },
-      },
-      animation: {
-        surgir: 'surgir 200ms ease-out both',
-        'subir-degrau': 'subir-degrau 450ms cubic-bezier(.2,.8,.2,1) both',
-        pousar: 'pousar 350ms ease-out both',
-        'girar-uma-vez': 'girar-uma-vez 700ms ease-in-out 1 both',
-        fluir: 'fluir 1.2s linear 1 both',
-        digitar: 'digitar 1.1s steps(19, end) 300ms both',
-        piscar: 'piscar 1s steps(1) infinite',
-        responder: 'surgir 420ms cubic-bezier(.22,1,.36,1) 1.6s both',
-      },
       typography: (theme) => ({
         metal: {
           css: {

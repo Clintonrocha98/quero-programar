@@ -9,12 +9,17 @@ import { useCurriculo } from '@/hooks/use-curriculo'
 import { VINCULOS } from '@/lib/curriculo-constants'
 import { periodoExperiencia } from '@/lib/curriculo-render'
 import type { Experiencia } from '@/types/curriculo'
+import { useHoverMotion } from '@/hooks/use-hover-motion'
 
 export interface ExperienciaItemProps {
   experiencia: Experiencia
 }
 
 export function ExperienciaItem({ experiencia }: ExperienciaItemProps) {
+  const revelarControles = useHoverMotion([{ target: '[data-reveal]', hover: { opacity: 1 }, rest: { opacity: 0 } }], {
+    focusWithin: true,
+    anyPointer: true,
+  })
   const { dispatch, avisos } = useCurriculo()
 
   const prefixo = `experiencias.${experiencia.id}.`
@@ -24,11 +29,11 @@ export function ExperienciaItem({ experiencia }: ExperienciaItemProps) {
   const avisoPeriodo = avisosItem.some((aviso) => aviso.campo.startsWith(`${prefixo}data`))
 
   return (
-    <div className="group/exp relative space-y-1.5">
+    <div className="group/exp relative space-y-1.5" {...revelarControles}>
       <ItemControls
         aoRemover={() => dispatch({ type: 'removerExperiencia', id: experiencia.id })}
         rotuloItem="experiência"
-        className="absolute right-0 top-0 rounded bg-white/90 opacity-0 transition-opacity group-hover/exp:opacity-100 group-focus-within/exp:opacity-100"
+        className="absolute right-0 top-0 rounded bg-white/90 opacity-0"
       />
 
       <div className="flex flex-wrap items-baseline gap-x-1 font-bold text-sm">

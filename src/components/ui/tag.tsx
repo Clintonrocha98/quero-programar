@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 import type { ReactNode } from "react"
 
 const tagVariants = cva(
-  "inline-flex items-center font-medium transition-all duration-200 border h-fit shrink-0 whitespace-nowrap",
+  "inline-flex items-center font-medium transition-colors duration-200 border h-fit shrink-0 whitespace-nowrap",
   {
     variants: {
       variant: {

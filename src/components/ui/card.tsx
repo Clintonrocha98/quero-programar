@@ -28,7 +28,7 @@ export function Card({children, className}: CardProps) {
         "relative overflow-hidden rounded-lg",
         "bg-gradient-to-b from-metal-850 to-metal-900",
         "border border-metal-700",
-        "transition-all duration-300",
+        "transition-[border-color,box-shadow] duration-300",
         "hover:border-metal-600",
         "before:absolute before:inset-0 before:bg-gradient-to-br before:from-metal-100/[0.03] before:to-transparent before:pointer-events-none",
         className

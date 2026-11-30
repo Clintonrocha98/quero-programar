@@ -4,6 +4,7 @@ import { NavItem } from '@/types/navigation'
 import { useSidebar } from '@/hooks/use-sidebar'
 import { useActiveRoute } from '@/hooks/use-active-route'
 import { cn } from '@/lib/utils'
+import { ToggleIcon } from '@/components/ui/toggle-icon'
 
 interface NavTreeItemProps {
   item: NavItem
@@ -34,7 +35,7 @@ export function NavTreeItem({ item, depth = 0 }: NavTreeItemProps) {
           )}
           aria-expanded={isExpanded}
         >
-          <ChevronRight className={cn('h-3.5 w-3.5 shrink-0 transition-transform', isExpanded && 'rotate-90')} />
+          <ToggleIcon icon={ChevronRight} open={isExpanded} degrees={90} className="h-3.5 w-3.5 shrink-0" />
           <span>{item.label}</span>
           {badge}
         </button>

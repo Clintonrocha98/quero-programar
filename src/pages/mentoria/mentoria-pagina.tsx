@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { useHoverMotion } from '@/hooks/use-hover-motion'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { getMentoriaPage, mentoriaPages } from '@/data/content'
 import NotFound from '@/pages/not-found'
@@ -9,6 +10,7 @@ export default function MentoriaPagina() {
   const { pagina = '' } = useParams()
   const { hash } = useLocation()
   const page = getMentoriaPage(pagina)
+  const movimentoLink = useHoverMotion([{ target: '[data-hover-arrow]', hover: { x: 4 }, duration: 0.15 }])
 
   useEffect(() => {
     const alvo = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
@@ -53,10 +55,11 @@ export default function MentoriaPagina() {
               <Link
                 to={`/mentoria/${id}`}
                 className="group flex h-full flex-col gap-1 rounded-lg border border-metal-700 bg-metal-900/50 p-4 transition-colors hover:border-metal-500 hover:no-underline"
+                {...movimentoLink}
               >
                 <span className="inline-flex items-center gap-1 font-semibold text-metal-100 group-hover:text-steel-blue-light transition-colors">
                   {item.meta.title}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  <ArrowRight data-hover-arrow className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="text-sm text-metal-300">{item.meta.description}</span>
               </Link>

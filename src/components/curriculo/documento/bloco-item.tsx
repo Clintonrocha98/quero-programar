@@ -5,6 +5,7 @@ import { ItemControls } from '@/components/curriculo/inline/item-controls'
 import { useCurriculo } from '@/hooks/use-curriculo'
 import { LIMITES } from '@/lib/curriculo-constants'
 import type { Experiencia } from '@/types/curriculo'
+import { useHoverMotion } from '@/hooks/use-hover-motion'
 
 export interface BlocoItemProps {
   experiencia: Experiencia
@@ -12,19 +13,23 @@ export interface BlocoItemProps {
 }
 
 export function BlocoItem({ experiencia, blocoIndex }: BlocoItemProps) {
+  const revelarControles = useHoverMotion([{ target: '[data-reveal]', hover: { opacity: 1 }, rest: { opacity: 0 } }], {
+    focusWithin: true,
+    anyPointer: true,
+  })
   const { dispatch } = useCurriculo()
   const bloco = experiencia.blocos[blocoIndex]
   const podeRemover = experiencia.blocos.length > 1
 
   return (
-    <div className="group/bloco relative space-y-1">
+    <div className="group/bloco relative space-y-1" {...revelarControles}>
       {podeRemover && (
         <ItemControls
           aoRemover={() =>
             dispatch({ type: 'removerBloco', experienciaId: experiencia.id, blocoIndex })
           }
           rotuloItem="bloco"
-          className="absolute right-0 top-6 rounded bg-white/90 opacity-0 transition-opacity group-hover/bloco:opacity-100 group-focus-within/bloco:opacity-100"
+          className="absolute right-0 top-6 rounded bg-white/90 opacity-0"
         />
       )}
 

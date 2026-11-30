@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Check, ChevronDown, Copy } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useClipboard } from '@/hooks/use-clipboard'
+import { FadeUp } from '@/components/ui/fade-up'
+import { ToggleIcon } from '@/components/ui/toggle-icon'
 import {
   ajudaRoteiro,
   duracoesSessao,
@@ -102,9 +104,9 @@ export function RoteiroSessao() {
         <p className="text-sm leading-relaxed text-metal-300">{roteiro.descricao}</p>
       </div>
 
-      <div key={roteiro.id} className="border-b border-metal-700/50 p-4 motion-safe:animate-surgir sm:px-5">
+      <FadeUp key={roteiro.id} className="border-b border-metal-700/50 p-4 sm:px-5">
         <BarraTempoRoteiro faixas={faixas} duracao={duracao} marcados={marcados} />
-      </div>
+      </FadeUp>
 
       <p className="px-4 pt-4 text-xs leading-relaxed text-metal-300 sm:px-5">{ajudaRoteiro.perguntas}</p>
 
@@ -151,22 +153,18 @@ export function RoteiroSessao() {
                     onClick={() => alternarExpandido(bloco.id)}
                     className="inline-flex items-center gap-1 rounded text-sm font-medium text-steel-blue-light transition-colors hover:text-cyan-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel-blue-light"
                   >
-                    <ChevronDown
-                      className={cn('h-4 w-4 transition-transform', expandido && 'rotate-180')}
-                      aria-hidden="true"
-                    />
+                    <ToggleIcon icon={ChevronDown} open={expandido} degrees={180} className="h-4 w-4" />
                     Perguntas-guia
                   </button>
 
                   {expandido && (
-                    <ul
-                      id={idPerguntas}
-                      className="grid list-disc gap-1 pl-5 pt-2 text-sm text-metal-300 motion-safe:animate-surgir"
-                    >
-                      {bloco.perguntas.map((pergunta) => (
-                        <li key={pergunta}>{pergunta}</li>
-                      ))}
-                    </ul>
+                    <FadeUp>
+                      <ul id={idPerguntas} className="grid list-disc gap-1 pl-5 pt-2 text-sm text-metal-300">
+                        {bloco.perguntas.map((pergunta) => (
+                          <li key={pergunta}>{pergunta}</li>
+                        ))}
+                      </ul>
+                    </FadeUp>
                   )}
                 </div>
               </div>

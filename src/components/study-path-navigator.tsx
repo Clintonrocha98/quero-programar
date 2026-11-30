@@ -83,7 +83,7 @@ export function StudyPathNavigator({ children, className }: StudyPathNavigatorPr
                 key={index}
                 onClick={() => setActiveIndex(index)}
                 className={cn(
-                  "flex items-center gap-2 px-2 py-2 rounded-full text-sm whitespace-nowrap transition-all duration-200 border flex-shrink-0",
+                  "flex items-center gap-2 px-2 py-2 rounded-full text-sm whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200 border flex-shrink-0",
                   isActive
                     ? "bg-steel-blue text-metal-100 border-steel-blue font-medium shadow-lg shadow-steel-blue/20"
                     : isCompleted
@@ -109,7 +109,7 @@ export function StudyPathNavigator({ children, className }: StudyPathNavigatorPr
       </div>
 
       <div className="flex-1 min-w-0">
-        <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div>
           <div className="mb-8 border-b border-metal-800 pb-6">
             <div className="flex items-center gap-2 text-steel-blue text-xs font-bold mb-2 uppercase tracking-wide">
               Fase {activeIndex + 1} de {totalSections}

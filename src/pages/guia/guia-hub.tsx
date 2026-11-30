@@ -2,10 +2,13 @@ import { Briefcase, FileText, Lightbulb } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Card } from '@/components/ui/card'
 import { Tag } from '@/components/ui/tag'
+import { useHoverMotion } from '@/hooks/use-hover-motion'
 
 export default function GuiaHubPage() {
+  const movimentoCard = useHoverMotion([{ target: '[data-hover-icon]', hover: { scale: 1.05 }, duration: 0.3 }])
+
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="space-y-8">
       <div className="space-y-4">
         <h1 className="text-4xl font-bold tracking-tight text-metal-100 flex items-center gap-3">
           <Briefcase className="w-10 h-10 text-steel-blue-light" />
@@ -18,10 +21,10 @@ export default function GuiaHubPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="h-full hover:border-metal-500 hover:shadow-lg hover:shadow-metal-900/50 transition-all duration-300">
-          <Link to="/guia/curriculo" className="block h-full p-6 hover:no-underline group">
+        <Card className="h-full hover:border-metal-500 hover:shadow-lg hover:shadow-metal-900/50 transition-[border-color,box-shadow] duration-300">
+          <Link to="/guia/curriculo" className="block h-full p-6 hover:no-underline group" {...movimentoCard}>
             <div className="flex items-center gap-4 mb-4">
-              <div className="text-steel-blue-light bg-steel-blue/10 p-3 rounded-lg shadow-sm group-hover:scale-105 transition-transform duration-300">
+              <div data-hover-icon className="text-steel-blue-light bg-steel-blue/10 p-3 rounded-lg shadow-sm">
                 <FileText className="w-6 h-6" />
               </div>
               <h2 className="text-xl font-bold text-metal-100 group-hover:text-steel-blue-light transition-colors m-0">

@@ -1,7 +1,10 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Repeat } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { useRevelarAoRolar } from '@/hooks/use-revelar-ao-rolar'
+import { gsap } from '@/lib/gsap'
+import { spinOnce } from '@/lib/animations'
+import { useEntranceMotion } from '@/hooks/use-entrance-motion'
 import { gruposModelo, modelos } from '@/data/mentoria-modelos'
 import { frequenciaAberta } from '@/data/mentoria-guias'
 
@@ -10,26 +13,33 @@ interface CicloMentoriaProps {
   titulo?: string
 }
 
-const atrasoConector = ['0ms', '150ms', '300ms']
-
 function contarModelos(quantidade: number) {
   return quantidade === 1 ? '1 modelo' : `${quantidade} modelos`
 }
 
 function Etapas({ destino }: Pick<CicloMentoriaProps, 'destino'>) {
-  const { ref, revelado } = useRevelarAoRolar<HTMLOListElement>()
+  const listaRef = useRef<HTMLOListElement>(null)
+
+  useEntranceMotion(
+    () => {
+      const revelar = gsap.timeline({ scrollTrigger: { trigger: listaRef.current, start: 'top 85%', once: true } })
+      const preencher = { duration: 0.3, ease: 'power2.out', stagger: 0.15 }
+      revelar
+        .from('[data-connector="y"]', { scaleY: 0, ...preencher }, 0)
+        .from('[data-connector="x"]', { scaleX: 0, ...preencher }, 0)
+        .add(spinOnce('[data-repeat]'), 0.45)
+    },
+    { scope: listaRef },
+  )
 
   return (
-    <ol ref={ref} data-revelado={revelado} className="group grid gap-2 md:grid-cols-4 md:gap-4">
+    <ol ref={listaRef} className="grid gap-2 md:grid-cols-4 md:gap-4">
       {gruposModelo.map((grupo, indice) => {
         const quantidade = modelos.filter((modelo) => modelo.grupo === grupo.id).length
         const temProxima = indice < gruposModelo.length - 1
         const etapaQueRepete = grupo.id === 'sessao'
         const alvo = destino === 'pagina-modelos' ? `/mentoria/modelos#grupo-${grupo.id}` : `#grupo-${grupo.id}`
-        const preenchimento = cn(
-          'absolute inset-0 bg-gradient-to-r from-steel-blue-light to-cyan-accent transition-transform duration-300 ease-out',
-          'motion-safe:group-data-[revelado=true]:scale-100',
-        )
+        const preenchimento = 'absolute inset-0 bg-gradient-to-r from-steel-blue-light to-cyan-accent'
 
         return (
           <li key={grupo.id} className="relative">
@@ -42,10 +52,7 @@ function Etapas({ destino }: Pick<CicloMentoriaProps, 'destino'>) {
                     etapaQueRepete ? 'top-[3.5rem]' : 'top-[2.75rem]',
                   )}
                 >
-                  <span
-                    className={cn(preenchimento, 'origin-top bg-gradient-to-b motion-safe:scale-y-0')}
-                    style={{ transitionDelay: atrasoConector[indice] }}
-                  />
+                  <span data-connector="y" className={cn(preenchimento, 'origin-top bg-gradient-to-b')} />
                 </span>
                 <span
                   aria-hidden="true"
@@ -54,10 +61,7 @@ function Etapas({ destino }: Pick<CicloMentoriaProps, 'destino'>) {
                     etapaQueRepete ? 'left-[4.25rem]' : 'left-[2.75rem]',
                   )}
                 >
-                  <span
-                    className={cn(preenchimento, 'origin-left motion-safe:scale-x-0')}
-                    style={{ transitionDelay: atrasoConector[indice] }}
-                  />
+                  <span data-connector="x" className={cn(preenchimento, 'origin-left')} />
                 </span>
               </>
             )}
@@ -74,11 +78,7 @@ function Etapas({ destino }: Pick<CicloMentoriaProps, 'destino'>) {
                   {indice + 1}
                 </span>
                 {etapaQueRepete && (
-                  <Repeat
-                    aria-hidden="true"
-                    className="h-4 w-4 text-cyan-accent motion-safe:group-data-[revelado=true]:animate-girar-uma-vez"
-                    style={{ animationDelay: '450ms' }}
-                  />
+                  <Repeat data-repeat aria-hidden="true" className="h-4 w-4 text-cyan-accent" />
                 )}
               </span>
               <span className="flex min-w-0 flex-col gap-1 font-normal">

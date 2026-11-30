@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils"
 import { ExternalLink, Github } from "lucide-react"
 import { Tag } from "@/components/ui/tag"
 import type { ReactNode } from "react"
+import { useHoverMotion } from "@/hooks/use-hover-motion"
 
 interface ResourceCardProps {
   title: string
@@ -25,15 +26,17 @@ const typeVariants: Record<string, "primary" | "secondary" | "success" | "warnin
 
 export function ResourceCard({ title, url, type, author, children }: ResourceCardProps) {
   const tagVariant = type ? typeVariants[type.toLowerCase()] || "default" : "default"
+  const revelarIcone = useHoverMotion([{ target: '[data-reveal]', hover: { opacity: 1 }, rest: { opacity: 0.5 } }])
 
   return (
     <div
+      {...revelarIcone}
       className={cn(
         "group relative overflow-hidden rounded-lg flex flex-col",
         "bg-gradient-to-b from-metal-850 to-metal-900",
         "border border-metal-700",
         "p-4 h-full",
-        "transition-all duration-300",
+        "transition-[border-color,box-shadow] duration-300",
         "hover:border-metal-600 hover:shadow-lg hover:shadow-metal-950/50",
         "before:absolute before:inset-0 before:bg-gradient-to-br before:from-metal-100/[0.02] before:to-transparent before:pointer-events-none"
       )}
@@ -52,7 +55,7 @@ export function ResourceCard({ title, url, type, author, children }: ResourceCar
             )}
           >
             {title}
-            <ExternalLink className="h-4 w-4 opacity-50 transition-opacity group-hover:opacity-100" />
+            <ExternalLink data-reveal className="h-4 w-4 opacity-50" />
           </a>
           {type && (
             <Tag variant={tagVariant} size="sm" className="ml-3">
