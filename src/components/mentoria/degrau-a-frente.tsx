@@ -1,5 +1,7 @@
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { dropIn, fadeUp, growUp } from '@/lib/animations'
+import { useEntranceMotion } from '@/hooks/use-entrance-motion'
 import { exemplosPassoAFrente, type Papel } from '@/data/mentoria-guias'
 
 interface DegrauAFrenteProps {
@@ -17,10 +19,7 @@ const rotulosPorPerspectiva: Record<DegrauAFrenteProps['perspectiva'], { atras: 
 
 function Marcador({ rotulo, cor }: { rotulo: string; cor: string }) {
   return (
-    <span
-      className="mb-2 flex items-start gap-1.5 pr-1 text-sm font-semibold leading-snug text-metal-100 motion-safe:animate-pousar"
-      style={{ animationDelay: '520ms' }}
-    >
+    <span data-marker className="mb-2 flex items-start gap-1.5 pr-1 text-sm font-semibold leading-snug text-metal-100">
       <span className={cn('mt-1 h-2.5 w-2.5 flex-shrink-0 rounded-full', cor)} />
       {rotulo}
     </span>
@@ -34,9 +33,21 @@ export function DegrauAFrente({ perspectiva, disposicao = 'empilhada', children,
   const rotulos = rotulosPorPerspectiva[perspectiva]
   const temLista = !!children
   const ladoALado = !temLista && disposicao === 'lado-a-lado'
+  const figuraRef = useRef<HTMLElement>(null)
+
+  useEntranceMotion(
+    () => {
+      growUp('[data-step]', { stagger: 0.09 })
+      dropIn('[data-marker]', { delay: 0.52 })
+    },
+    { scope: figuraRef },
+  )
+
+  useEntranceMotion(() => fadeUp('[data-example]'), { scope: figuraRef, dependencies: [exemplo.id] })
 
   return (
     <figure
+      ref={figuraRef}
       className={cn(
         'not-prose my-8 grid gap-4',
         temLista && 'md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] md:grid-rows-[auto_auto_1fr] md:gap-x-12',
@@ -55,26 +66,17 @@ export function DegrauAFrente({ perspectiva, disposicao = 'empilhada', children,
           <div className="grid grid-cols-3 items-end border-b border-metal-700">
             <div className="flex flex-col justify-end">
               <Marcador rotulo={rotulos.atras} cor="bg-cyan-accent" />
-              <div
-                className="h-[3.2rem] origin-bottom border-t-2 border-cyan-accent bg-metal-800 motion-safe:animate-subir-degrau sm:h-16"
-                style={{ animationDelay: '0ms' }}
-              />
+              <div data-step className="h-[3.2rem] origin-bottom border-t-2 border-cyan-accent bg-metal-800 sm:h-16" />
             </div>
             <div className="flex flex-col justify-end">
               <Marcador rotulo={rotulos.aFrente} cor="bg-steel-blue-light" />
-              <div
-                className="h-[5.6rem] origin-bottom border-t-2 border-steel-blue-light bg-metal-800 motion-safe:animate-subir-degrau sm:h-28"
-                style={{ animationDelay: '90ms' }}
-              />
+              <div data-step className="h-[5.6rem] origin-bottom border-t-2 border-steel-blue-light bg-metal-800 sm:h-28" />
             </div>
-            <div
-              className="h-32 origin-bottom border-x-2 border-t-2 border-dashed border-metal-600 motion-safe:animate-subir-degrau sm:h-40"
-              style={{ animationDelay: '180ms' }}
-            />
+            <div data-step className="h-32 origin-bottom border-x-2 border-t-2 border-dashed border-metal-600 sm:h-40" />
           </div>
-          <div key={exemplo.id} className="grid grid-cols-3 pt-2 text-sm leading-snug text-metal-300">
-            <span className="pr-2 motion-safe:animate-surgir">{exemplo.atras}</span>
-            <span className="pr-2 motion-safe:animate-surgir">{exemplo.aFrente}</span>
+          <div className="grid grid-cols-3 pt-2 text-sm leading-snug text-metal-300">
+            <span data-example className="pr-2">{exemplo.atras}</span>
+            <span data-example className="pr-2">{exemplo.aFrente}</span>
           </div>
         </div>
       </div>
@@ -129,7 +131,7 @@ export function DegrauAFrente({ perspectiva, disposicao = 'empilhada', children,
           temLista && 'md:col-start-1 md:row-start-3',
         )}
       >
-        <span key={exemplo.id} className="block motion-safe:animate-surgir">
+        <span data-example className="block">
           {exemplo.frase}
         </span>
       </figcaption>

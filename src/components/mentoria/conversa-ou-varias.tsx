@@ -1,6 +1,7 @@
-import { useId, type ReactNode } from 'react'
+import { useId, useRef, type ReactNode } from 'react'
 import { Flag } from 'lucide-react'
-import { useRevelarAoRolar } from '@/hooks/use-revelar-ao-rolar'
+import { dashFlow } from '@/lib/animations'
+import { useEntranceMotion } from '@/hooks/use-entrance-motion'
 import { frequenciaAberta } from '@/data/mentoria-guias'
 
 interface ConversaOuVariasProps {
@@ -27,15 +28,19 @@ function TracoAberto() {
   const idBase = useId().replace(/:/g, '')
   const idMascara = `${idBase}-mascara`
   const idDegrade = `${idBase}-degrade`
-  const { ref, revelado } = useRevelarAoRolar<SVGSVGElement>()
+  const tracoRef = useRef<SVGSVGElement>(null)
+
+  useEntranceMotion(
+    () => dashFlow('[data-dash]', { scrollTrigger: { trigger: tracoRef.current, start: 'top 85%', once: true } }),
+    { scope: tracoRef },
+  )
 
   return (
     <svg
-      ref={ref}
-      data-revelado={revelado}
+      ref={tracoRef}
       viewBox="0 0 160 24"
       aria-hidden="true"
-      className="group h-6 w-40 text-metal-500"
+      className="h-6 w-40 text-metal-500"
       fill="none"
     >
       <defs>
@@ -61,7 +66,7 @@ function TracoAberto() {
         strokeWidth="2"
         strokeDasharray="4 4"
         mask={`url(#${idMascara})`}
-        className="motion-safe:group-data-[revelado=true]:animate-fluir"
+        data-dash
       />
     </svg>
   )

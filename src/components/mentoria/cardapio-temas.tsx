@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { FadeUp } from '@/components/ui/fade-up'
 import { cardapioTemas } from '@/data/mentoria-roteiro'
 
 interface CardapioTemasProps {
@@ -49,17 +50,14 @@ export function CardapioTemas({ titulo, children }: CardapioTemasProps) {
 
       <div id="cardapio-temas-perguntas" aria-live="polite" className="mt-4">
         {temaSelecionado ? (
-          <div
-            key={temaSelecionado.id}
-            className="rounded-md border border-metal-700/60 bg-metal-950/50 p-4 motion-safe:animate-surgir"
-          >
+          <FadeUp key={temaSelecionado.id} className="rounded-md border border-metal-700/60 bg-metal-950/50 p-4">
             <p className="text-sm font-semibold !text-cyan-accent">{temaSelecionado.titulo}</p>
             <ul className="grid list-disc gap-1 pl-5 pt-2 text-sm text-metal-300">
               {temaSelecionado.perguntas.map((pergunta) => (
                 <li key={pergunta}>{pergunta}</li>
               ))}
             </ul>
-          </div>
+          </FadeUp>
         ) : (
           <p className="text-sm text-metal-300">Escolha um tema para ver perguntas que ajudam a começar a conversa.</p>
         )}

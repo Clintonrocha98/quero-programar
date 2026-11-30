@@ -10,6 +10,10 @@ import {
 } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { gsap } from '@/lib/gsap'
+import { fadeUp } from '@/lib/animations'
+import { useEntranceMotion } from '@/hooks/use-entrance-motion'
+import { useStateMotion } from '@/hooks/use-state-motion'
 import type { Papel } from '@/data/mentoria-guias'
 
 type IdMomento = 'antes' | 'durante' | 'depois'
@@ -31,7 +35,7 @@ const rotulosMomento: Record<IdMomento, string> = {
   depois: 'Depois',
 }
 
-const progressoPorIndice = ['0%', '50%', '100%']
+const progressoPorIndice = [0, 0.5, 1]
 
 const corDoTom: Record<Papel, string> = {
   mentor: 'var(--steel-blue-light)',
@@ -45,6 +49,7 @@ export function MomentoSessao({ children }: MomentoSessaoProps) {
 export function MomentosSessao({ rotulo, tom = 'mentor', children }: MomentosSessaoProps) {
   const [indiceAtivo, setIndiceAtivo] = useState(0)
   const abasRef = useRef<(HTMLButtonElement | null)[]>([])
+  const raizRef = useRef<HTMLDivElement>(null)
 
   const momentos = Children.toArray(children).filter(
     (filho): filho is ReactElement<MomentoSessaoProps> => isValidElement(filho) && filho.type === MomentoSessao,
@@ -76,14 +81,27 @@ export function MomentosSessao({ rotulo, tom = 'mentor', children }: MomentosSes
     ativar(destino)
   }
 
+  useStateMotion(
+    (instant) => {
+      gsap.to('[data-progress]', {
+        scaleX: progressoPorIndice[indiceAtivo],
+        duration: instant ? 0 : 0.3,
+        ease: 'power2.out',
+      })
+    },
+    { scope: raizRef, dependencies: [indiceAtivo] },
+  )
+
+  useEntranceMotion(() => fadeUp('[role="tabpanel"]:not([hidden]) [data-panel]'), {
+    scope: raizRef,
+    dependencies: [indiceAtivo],
+  })
+
   return (
-    <div className="not-prose my-6 rounded-lg border border-metal-700 bg-metal-900/40" style={estiloTom}>
+    <div ref={raizRef} className="not-prose my-6 rounded-lg border border-metal-700 bg-metal-900/40" style={estiloTom}>
       <div className="relative px-4 pt-5 sm:px-6">
         <div aria-hidden="true" className="absolute left-10 right-10 top-[2.375rem] h-0.5 bg-metal-700 sm:left-12 sm:right-12">
-          <div
-            className="h-full transition-[width] duration-300 ease-out motion-reduce:transition-none"
-            style={{ width: progressoPorIndice[indiceAtivo], backgroundColor: 'var(--tom-lista)' }}
-          />
+          <div data-progress className="h-full w-full origin-left" style={{ backgroundColor: 'var(--tom-lista)' }} />
         </div>
 
         <div
@@ -149,7 +167,7 @@ export function MomentosSessao({ rotulo, tom = 'mentor', children }: MomentosSes
             hidden={!ativo}
             className="rounded-b-lg px-4 pb-4 pt-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-steel-blue-light sm:px-6"
           >
-            <div className="mentoria-lista space-y-4 motion-safe:animate-surgir" data-layout="linhas">
+            <div data-panel className="mentoria-lista space-y-4" data-layout="linhas">
               {momento.props.children}
             </div>
           </div>

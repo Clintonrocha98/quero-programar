@@ -1,4 +1,7 @@
+import { useRef } from 'react'
 import { cn } from '@/lib/utils'
+import { gsap } from '@/lib/gsap'
+import { useStateMotion } from '@/hooks/use-state-motion'
 import { ajudaRoteiro, type DuracaoSessao } from '@/data/mentoria-roteiro'
 import type { BlocoComFaixa } from '@/lib/mentoria-roteiro'
 
@@ -9,11 +12,22 @@ interface BarraTempoRoteiroProps {
 }
 
 export function BarraTempoRoteiro({ faixas, duracao, marcados }: BarraTempoRoteiroProps) {
+  const barraRef = useRef<HTMLDivElement>(null)
+
+  useStateMotion(
+    (instant) => {
+      barraRef.current?.querySelectorAll<HTMLElement>('[data-minutes]').forEach((bloco) => {
+        gsap.to(bloco, { flexGrow: Number(bloco.dataset.minutes), duration: instant ? 0 : 0.3, ease: 'power2.out' })
+      })
+    },
+    { scope: barraRef, dependencies: [duracao] },
+  )
+
   return (
     <div className="space-y-2">
       <p className="text-sm leading-relaxed text-metal-300">{ajudaRoteiro.marcar}</p>
       <div aria-hidden="true" className="space-y-1">
-        <div className="flex h-6 gap-0.5 overflow-hidden rounded-md">
+        <div ref={barraRef} className="flex h-6 gap-0.5 overflow-hidden rounded-md">
           {faixas.map(({ bloco }) => {
             const minutos = bloco.minutos[duracao]
             const marcado = !!marcados[bloco.id]
@@ -21,10 +35,10 @@ export function BarraTempoRoteiro({ faixas, duracao, marcados }: BarraTempoRotei
             return (
               <div
                 key={bloco.id}
-                style={{ flexGrow: minutos }}
+                data-minutes={minutos}
                 className={cn(
                   'flex min-w-0 basis-0 items-center justify-center text-[11px] font-semibold tabular-nums',
-                  'transition-[flex-grow,background-color,color] duration-300 ease-out motion-reduce:transition-none',
+                  'transition-[background-color,color] duration-300 ease-out motion-reduce:transition-none',
                   marcado ? 'bg-steel-blue-light text-metal-950' : 'bg-metal-700 text-metal-200',
                 )}
               >

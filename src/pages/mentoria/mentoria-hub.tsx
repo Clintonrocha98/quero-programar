@@ -8,6 +8,8 @@ import { DegrauAFrente } from '@/components/mentoria/degrau-a-frente'
 import { estiloPapel } from '@/components/mentoria/papel'
 import type { Papel } from '@/data/mentoria-guias'
 import { cn } from '@/lib/utils'
+import { FadeUp } from '@/components/ui/fade-up'
+import { useHoverMotion } from '@/hooks/use-hover-motion'
 
 const criteriosAutoavaliacao = [
   { id: 'etapa', label: 'Você já passou pela etapa que a outra pessoa vive agora.' },
@@ -64,6 +66,10 @@ const ferramentas: CardTrilha[] = [
 
 export default function MentoriaHubPage() {
   const [marcados, setMarcados] = useState<Record<string, boolean>>({})
+  const movimentoTrilha = useHoverMotion([
+    { target: '[data-hover-icon]', hover: { scale: 1.05 }, duration: 0.3 },
+    { target: '[data-hover-arrow]', hover: { x: 4 }, duration: 0.15 },
+  ])
 
   const totalMarcados = criteriosAutoavaliacao.filter((criterio) => marcados[criterio.id]).length
   const prontoParaMentorar = totalMarcados === criteriosAutoavaliacao.length
@@ -104,15 +110,16 @@ export default function MentoriaHubPage() {
           <Card
             key={href}
             className={cn(
-              'h-full border-t-2 hover:border-metal-500 hover:shadow-lg hover:shadow-metal-900/50 transition-all duration-300',
+              'h-full border-t-2 hover:border-metal-500 hover:shadow-lg hover:shadow-metal-900/50 transition-[border-color,box-shadow] duration-300',
               bordaTopo,
             )}
           >
-            <Link to={href} className="flex h-full flex-col p-6 hover:no-underline group">
+            <Link to={href} className="flex h-full flex-col p-6 hover:no-underline group" {...movimentoTrilha}>
               <div className="flex items-center gap-4 mb-4">
                 <div
+                  data-hover-icon
                   className={cn(
-                    'p-3 rounded-lg shadow-sm group-hover:scale-105 transition-transform duration-300',
+                    'p-3 rounded-lg shadow-sm',
                     estiloPapel[papel].texto,
                     estiloPapel[papel].fundo,
                   )}
@@ -128,7 +135,7 @@ export default function MentoriaHubPage() {
               </p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-steel-blue-light">
                 Começar
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <ArrowRight data-hover-arrow className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>
           </Card>
@@ -186,7 +193,7 @@ export default function MentoriaHubPage() {
 
             <div aria-live="polite">
               {prontoParaMentorar ? (
-                <div className="flex items-start gap-3 rounded-lg border border-emerald-accent/30 bg-emerald-accent/10 p-4 motion-safe:animate-surgir">
+                <FadeUp className="flex items-start gap-3 rounded-lg border border-emerald-accent/30 bg-emerald-accent/10 p-4">
                   <Sparkles className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-accent" aria-hidden="true" />
                   <p className="text-metal-200">
                     Você já pode ajudar alguém. Que tal começar hoje?{' '}
@@ -198,7 +205,7 @@ export default function MentoriaHubPage() {
                     </Link>{' '}
                     e conte para quem está começando que você está disponível.
                   </p>
-                </div>
+                </FadeUp>
               ) : (
                 <p className="text-sm text-metal-300">
                   {totalMarcados} de {criteriosAutoavaliacao.length} marcados
@@ -213,7 +220,7 @@ export default function MentoriaHubPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {ferramentas.map(({ href, titulo, descricao, Icone }) => (
-          <Card key={href} className="h-full hover:border-metal-500 transition-all duration-300">
+          <Card key={href} className="h-full hover:border-metal-500 transition-[border-color] duration-300">
             <Link to={href} className="flex h-full items-start gap-3 p-4 hover:no-underline group">
               <div className="text-cyan-accent bg-cyan-accent/10 p-2 rounded-lg">
                 <Icone className="w-5 h-5" aria-hidden="true" />

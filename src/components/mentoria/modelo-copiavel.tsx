@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, Copy } from 'lucide-react'
+import { ToggleIcon } from '@/components/ui/toggle-icon'
 import { cn } from '@/lib/utils'
 import { useClipboard } from '@/hooks/use-clipboard'
 import type { ModeloMensagem } from '@/data/mentoria-modelos'
@@ -129,7 +130,7 @@ export function ModeloCopiavel({ modelo, abertoInicialmente = false, hidden = fa
             onClick={() => setAberto((anterior) => !anterior)}
             className="inline-flex items-center gap-1 rounded text-sm font-medium text-steel-blue-light transition-colors hover:text-cyan-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel-blue-light"
           >
-            <ChevronDown className={cn('h-4 w-4 transition-transform', aberto && 'rotate-180')} aria-hidden="true" />
+            <ToggleIcon icon={ChevronDown} open={aberto} degrees={180} className="h-4 w-4" />
             {aberto ? 'Mostrar menos' : 'Ver mensagem inteira'}
           </button>
         </div>
