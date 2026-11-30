@@ -1,6 +1,6 @@
 # Estrutura do frontend
 
-O site é uma SPA React 18 + Vite + TypeScript, com conteúdo em MDX e estilo em Tailwind. Não há backend: todo o estado vive no navegador.
+O site é uma SPA React 18 + Vite + TypeScript, com conteúdo em dado TS e TSX e estilo em Tailwind. Não há backend: todo o estado vive no navegador.
 
 O código segue a arquitetura por feature. Uma **feature** é uma seção do site: um item de topo da navegação (`data/navigation.ts`). Todo o código de uma feature mora em `src/features/<slug>/`.
 
@@ -10,8 +10,8 @@ O código segue a arquitetura por feature. Uma **feature** é uma seção do sit
 | --- | --- | --- |
 | `app/` | o shell: rotas (`App.tsx`), header, footer, layout, sidebar, `useSeo` | features (só `pages/`) e compartilhado |
 | `features/<slug>/` | o código de uma seção: páginas, componentes, dados, regras | a própria feature e compartilhado |
-| `components/`, `hooks/`, `lib/`, `types/` | o compartilhado: o que duas ou mais features usam, ou o que um MDX de `data/content/` usa | só compartilhado |
-| `data/` | os registros centrais: `content/` (MDX e `index.ts`), `navigation.ts`, `seo.json`, `icons.ts` | só compartilhado (veja a exceção abaixo) |
+| `components/`, `hooks/`, `lib/`, `types/` | o compartilhado: o que duas ou mais features usam | só compartilhado |
+| `data/` | os registros centrais: `recursos.ts`, `tecnologias.ts`, `4noobs.ts`, `navigation.ts`, `seo.json`, `icons.ts` | só compartilhado |
 
 ```
 src/
@@ -31,7 +31,8 @@ src/
 ├── lib/                     utils (cn), gsap, animations
 ├── types/
 └── data/
-    ├── content/<secao>/     MDX, registrado em content/index.ts
+    ├── recursos.ts          catálogo de recursos
+    ├── tecnologias.ts, 4noobs.ts   registros lidos também pelo script de SEO
     └── navigation.ts, seo.json, icons.ts
 ```
 
@@ -72,8 +73,6 @@ app ──▶ features ──▶ compartilhado
 - `app/` importa de uma feature só os arquivos de `pages/`.
 - Importe pelo alias `@/` (`@/features/mentoria/lib/mentoria-roteiro`). O import relativo fica só entre arquivos da mesma pasta (`./papel`).
 
-**Exceção até a remoção do MDX (#7):** o MDX de `data/content/<secao>/` é conteúdo de uma feature e pode importar os componentes dela. Ele mora fora da feature porque o script de SEO lê `src/data/content` (`scripts/lib/rotas-seo.mjs`). Hoje só `data/content/mentoria/` usa a exceção. Quando a #7 trocar o MDX por TSX e dado TS, o conteúdo entra na feature e a exceção sai daqui.
-
 ## Registrar uma feature nova
 
 Na mesma mudança:
@@ -81,6 +80,6 @@ Na mesma mudança:
 1. Crie `src/features/<slug>/pages/` com a página.
 2. Registre a rota em `src/app/App.tsx`. Página pesada entra com `lazy()`.
 3. Adicione o item em `src/data/navigation.ts`.
-4. Adicione a entrada de SEO (veja `.ai/rules/conteudo-mdx.md`).
+4. Adicione a entrada de SEO (veja `.ai/rules/conteudo.md`).
 
-Os detalhes ficam em `.ai/rules/frontend.md` (React e visual) e `.ai/rules/conteudo-mdx.md` (conteúdo e SEO).
+Os detalhes ficam em `.ai/rules/frontend.md` (React e visual) e `.ai/rules/conteudo.md` (conteúdo e SEO).

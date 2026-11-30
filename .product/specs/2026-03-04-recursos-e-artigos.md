@@ -19,8 +19,8 @@ Parte do que ajuda quem começa não é de uma tecnologia específica: roadmaps,
 
 ## O que não faz
 
-- Não agrega feed nem busca conteúdo em runtime. A lista é curada à mão em MDX.
+- Não agrega feed nem busca conteúdo em runtime. A lista é curada à mão em dado TS.
 
 ## Onde está
 
-`src/data/content/pages/resources.mdx`, `src/data/content/pages/artigos.mdx`, `src/features/recursos/pages/resources.tsx`, `src/features/artigos/pages/articles.tsx`.
+`src/data/recursos.ts`, `src/features/recursos/data/recursos-secoes.ts`, `src/features/artigos/data/artigos-secoes.ts`, `src/features/recursos/pages/resources.tsx`, `src/features/artigos/pages/articles.tsx`.

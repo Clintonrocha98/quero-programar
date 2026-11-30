@@ -1,4 +1,5 @@
-import { fourNoobsData, technologies } from '@/data/content'
+import { categorias4Noobs, ehCategoria4Noobs } from '@/data/4noobs'
+import { ehTecnologia, tecnologias } from '@/data/tecnologias'
 import seoData from '@/data/seo.json'
 
 export interface SeoMeta {
@@ -48,21 +49,21 @@ export function resolverSeo(pathname: string): SeoMeta {
   }
 
   const idTecnologia = extrairId(rota, '/tecnologias/')
-  const tecnologia = idTecnologia ? technologies[idTecnologia] : undefined
-  if (tecnologia) {
+  if (idTecnologia && ehTecnologia(idTecnologia)) {
+    const tecnologia = tecnologias[idTecnologia]
     return {
-      titulo: tecnologia.meta.title,
-      descricao: tecnologia.meta.description,
+      titulo: tecnologia.titulo,
+      descricao: tecnologia.descricao,
       secao: 'Tecnologias',
     }
   }
 
   const idCategoria = extrairId(rota, '/he4rt/4noobs/')
-  const categoria = idCategoria ? fourNoobsData[idCategoria] : undefined
-  if (categoria) {
+  if (idCategoria && ehCategoria4Noobs(idCategoria)) {
+    const categoria = categorias4Noobs[idCategoria]
     return {
-      titulo: `${categoria.meta.title} 4Noobs`,
-      descricao: categoria.meta.description,
+      titulo: `${categoria.titulo} 4Noobs`,
+      descricao: categoria.descricao,
       secao: 'He4rt 4Noobs',
     }
   }
