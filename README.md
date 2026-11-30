@@ -41,20 +41,25 @@ Este projeto utiliza uma arquitetura moderna focada em performance e experiênci
 
 ## Arquitetura do Projeto
 
+O código é organizado por feature: cada seção do site mora em `src/features/<slug>/`.
+
 ```text
 src/
+├── app/                  # Shell: rotas (App.tsx), header, footer, layout, sidebar
+├── features/             # Uma pasta por seção (curriculo/, mentoria/, tecnologias/...)
+│   └── <slug>/           # pages/, components/, data/, lib/... da seção
 ├── components/
 │   ├── ui/               # Componentes base reutilizáveis (Card, Tag, Skeleton...)
-│   └── ...               # Componentes de negócio (ResourceCard, TechnologyCard...)
-├── data/
-│   └── content/
-│       ├── technologies/ # Arquivos MDX de tecnologias
-│       └── pages/        # Arquivos MDX de páginas soltas
-├── pages/                # Componentes de página e rotas
-├── lib/                  # Utilitários (cn, formatação)
-├── types/                # Definições de tipos globais
-└── App.tsx               # Configuração de rotas principal
+│   └── ...               # Componentes compartilhados (ResourceCard, TechnologyCard...)
+├── hooks/                # Hooks compartilhados (motion, clipboard)
+├── lib/                  # Utilitários (cn, gsap, animações)
+├── types/                # Tipos compartilhados
+└── data/
+    ├── content/          # Arquivos MDX, registrados em index.ts
+    └── navigation.ts     # Navegação lateral (e seo.json, icons.ts)
 ```
+
+As regras de onde cada arquivo fica estão em [`.ai/guidelines/presentation/01-estrutura.md`](.ai/guidelines/presentation/01-estrutura.md).
 
 ## Design System "Grafite"
 
@@ -86,7 +91,7 @@ Os metadados vêm de duas fontes:
 - `src/data/seo.json` define título, descrição e seção das rotas fixas.
 - O `frontmatter` dos arquivos MDX define os metadados das rotas de tecnologia e de 4Noobs.
 
-O componente `useSeo` (`src/hooks/use-seo.ts`) atualiza o título e as meta tags durante a navegação no cliente. O prerender atende o crawler. O hook atende o usuário.
+O componente `useSeo` (`src/app/hooks/use-seo.ts`) atualiza o título e as meta tags durante a navegação no cliente. O prerender atende o crawler. O hook atende o usuário.
 
 ### Como adicionar uma página ao SEO
 

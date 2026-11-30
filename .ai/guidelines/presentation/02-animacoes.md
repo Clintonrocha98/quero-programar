@@ -29,7 +29,7 @@ Os hooks do projeto (`useEntranceMotion`, `useStateMotion`, `useHoverMotion`) j�
 
 Diagrama animado, explicação passo a passo, cenário de escolha e resultado.
 
-- A cena é um dado em `src/data/` (nós, conexões, passos, escolhas). O componente lê o dado e monta a timeline. Uma cena nova é um dado novo, não um componente novo.
+- A cena é um dado em `data/` da feature (`src/features/<slug>/data/`) (nós, conexões, passos, escolhas). O componente lê o dado e monta a timeline. Uma cena nova é um dado novo, não um componente novo.
 - Cada passo é um label da timeline. Avançar e voltar movem a timeline até o label; não recalcule o estado à mão.
 - Uma escolha leva a outro estado da cena. Cada transição entre estados tem a timeline dela.
 - A cena abre num ponto fixo e pausada quando a URL pede (ex.: `?passo=3`). Sem isso, ninguém fotografa um frame para conferir.

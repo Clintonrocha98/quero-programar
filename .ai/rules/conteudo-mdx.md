@@ -23,7 +23,7 @@ src/data/content/
 
 - O nome do arquivo é kebab-case e igual ao `id` do frontmatter. O `id` vira o segmento da URL.
 - O frontmatter é um `export const frontmatter = { ... }` no topo, com os campos do tipo `*Meta` da seção em `index.ts` (`TechnologyMeta` tem `id`, `title`, `description`, `icon`, `color`). Não invente campo que o tipo não declara.
-- Importe os componentes por `@/components/...` logo abaixo do frontmatter. Use os componentes de conteúdo (`ContentSection`, `ResourceCard`, `ResourceGroup`, `Callout`, `CodeBlock`, `QuoteBlock`); não escreva HTML cru nem estilo inline no MDX.
+- Importe os componentes por `@/components/...` logo abaixo do frontmatter. O MDX de uma seção que é feature também importa os componentes dela (`@/features/mentoria/components/...`), pela exceção de `.ai/guidelines/presentation/01-estrutura.md`. Use os componentes de conteúdo (`ContentSection`, `ResourceCard`, `ResourceGroup`, `Callout`, `CodeBlock`, `QuoteBlock`); não escreva HTML cru nem estilo inline no MDX.
 - Registre o arquivo em `src/data/content/index.ts` na mesma mudança. Um MDX que não está no índice não aparece no site.
 
 ## Texto
@@ -39,5 +39,5 @@ O build gera um HTML por rota com as meta tags (`scripts/gerar-html.mjs`) e uma 
 - Rota fixa: uma entrada em `src/data/seo.json` com `titulo`, `descricao` e `secao`. Uma rota fixa nova sem entrada aqui sai sem meta tags.
 
 - `descricao` tem uma frase ou duas e diz o que a pessoa encontra na página.
-- Uma mudança de rota (nova, renomeada, removida) muda, na mesma edição, `App.tsx`, `src/data/navigation.ts` e a fonte de SEO dela.
+- Uma mudança de rota (nova, renomeada, removida) muda, na mesma edição, `src/app/App.tsx`, `src/data/navigation.ts` e a fonte de SEO dela.
 - Depois de mexer em SEO, rode `pnpm build` e confira o HTML gerado em `dist/<rota>.html`.

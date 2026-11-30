@@ -7,17 +7,17 @@
 ## Tech Stack
 
 - **SPA** React 18 + TypeScript, build com Vite 5 (`package.json`).
-- **Roteamento:** React Router v7. As rotas ficam em `src/App.tsx`.
+- **Roteamento:** React Router v7. As rotas ficam em `src/app/App.tsx`.
 - **Estilo:** Tailwind CSS 3 com o tema "Dark Metallic" (`tailwind.config.js`).
 - **Conteúdo:** MDX em `src/data/content/<secao>/`, registrado em `src/data/content/index.ts`.
-- **PDF do currículo:** `@react-pdf/renderer`, gerado no navegador (`src/lib/curriculo-pdf.ts`).
+- **PDF do currículo:** `@react-pdf/renderer`, gerado no navegador (`src/features/curriculo/lib/curriculo-pdf.ts`).
 - **Hospedagem:** Cloudflare Pages, em `https://quero-programar.pages.dev` (`scripts/lib/rotas-seo.mjs`).
 - **Gerenciador de pacotes:** pnpm.
 
 ## Key Constraints
 
 - **Site estático, sem backend.** Não há servidor, banco de dados nem login. Uma feature que precisa de servidor viola a `STRATEGY.md`.
-- **Dados do usuário ficam no navegador.** O rascunho do currículo fica no `localStorage`, na chave `qp:curriculo-rascunho:v1` (`src/lib/curriculo-storage.ts`). Para mudar o formato, troque a versão da chave. Não quebre rascunhos salvos.
+- **Dados do usuário ficam no navegador.** O rascunho do currículo fica no `localStorage`, na chave `qp:curriculo-rascunho:v1` (`src/features/curriculo/lib/curriculo-storage.ts`). Para mudar o formato, troque a versão da chave. Não quebre rascunhos salvos.
 - **SEO no build.** `pnpm build` roda `build:seo`, que gera as meta tags e a imagem Open Graph de cada rota (`scripts/gerar-html.mjs`, `scripts/gerar-og.mjs`). Toda rota nova precisa entrar na lista de rotas do SEO.
 - **Analytics só por pageview.** O Cloudflare Web Analytics não registra eventos customizados. Uma métrica de clique ou de exportação exige instrumentação nova.
 - **Conteúdo em pt-BR**, escrito para quem está começando.
