@@ -56,6 +56,7 @@ function montarCartao(rota) {
       backgroundColor: COR.fundo,
       backgroundImage: `radial-gradient(circle at 12% 0%, rgba(74,111,165,0.28), rgba(10,10,15,0) 58%)`,
       padding: 56,
+      boxSizing: 'border-box',
       fontFamily: 'Inter',
     },
     [
@@ -70,6 +71,7 @@ function montarCartao(rota) {
           border: `1px solid ${COR.borda}`,
           borderRadius: 24,
           padding: 64,
+          boxSizing: 'border-box',
         },
         [
           caixa({ display: 'flex', flexDirection: 'column' }, [
