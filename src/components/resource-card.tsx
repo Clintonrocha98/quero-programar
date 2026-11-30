@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils"
-import { ExternalLink, Github } from "lucide-react"
+import { ExternalLink } from "lucide-react"
+import { GithubIcon } from "@/components/brand-icons"
 import { Tag } from "@/components/ui/tag"
 import { useHoverMotion } from "@/hooks/use-hover-motion"
 import { recursos } from "@/data/recursos"
@@ -68,7 +69,7 @@ export function ResourceCard({ recurso, titulo, porque }: UsoRecurso) {
 
       {autor && (
         <div className="relative mt-4 pt-4 border-t border-metal-700/50 flex items-center gap-2 text-xs text-metal-400">
-          <Github className="w-4 h-4 text-metal-500" />
+          <GithubIcon className="w-4 h-4 text-metal-500" />
           <span>Criado por <span className="text-metal-300 font-medium">{autor}</span></span>
         </div>
       )}

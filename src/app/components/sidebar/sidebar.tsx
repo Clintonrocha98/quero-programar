@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Github, Linkedin, MessageSquare } from 'lucide-react'
+import { MessageSquare } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from '@/components/brand-icons'
 import { navigationConfig } from '@/data/navigation'
 import { useSidebar } from '@/app/hooks/use-sidebar'
 import { useActiveRoute } from '@/app/hooks/use-active-route'
@@ -57,11 +58,11 @@ export function Sidebar({ className, showLogo = false }: SidebarProps) {
             <a href="https://github.com/clintonrocha98" target="_blank" rel="noopener noreferrer" className="text-metal-200 hover:text-metal-100">Clinton Rocha</a>
           </span>
           <a href="https://github.com/clintonrocha98" target="_blank" rel="noopener noreferrer" className={linkExterno}>
-            <Github className="h-4 w-4" />
+            <GithubIcon className="h-4 w-4" />
             <span className="sr-only">GitHub</span>
           </a>
           <a href="https://www.linkedin.com/in/clintonrocha" target="_blank" rel="noopener noreferrer" className={linkExterno}>
-            <Linkedin className="h-4 w-4" />
+            <LinkedinIcon className="h-4 w-4" />
             <span className="sr-only">LinkedIn</span>
           </a>
         </div>
