@@ -10,14 +10,7 @@ export interface InlinePhoneProps {
   autoDimensionar?: boolean
 }
 
-export function InlinePhone({
-  valor,
-  onChange,
-  rotulo,
-  placeholder,
-  className,
-  autoDimensionar,
-}: InlinePhoneProps) {
+export function InlinePhone({ valor, onChange, rotulo, placeholder, className, autoDimensionar }: InlinePhoneProps) {
   return (
     <InlineText
       valor={valor}

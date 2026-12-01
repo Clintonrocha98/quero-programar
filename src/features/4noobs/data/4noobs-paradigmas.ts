@@ -6,9 +6,7 @@ export const secoesParadigmas: Secao[] = [
     intro: 'Aprenda as ideias que moldam a forma de se escrever e arquitetar softwares e linguagens.',
     blocos: [
       {
-        recursos: [
-          'poo4noobs',
-        ],
+        recursos: ['poo4noobs'],
       },
     ],
   },

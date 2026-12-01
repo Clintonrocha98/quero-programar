@@ -43,7 +43,12 @@ export function DegrauAFrente({ perspectiva, disposicao = 'empilhada', children,
     { scope: figuraRef },
   )
 
-  useEntranceMotion(() => fadeUp('[data-example]'), { scope: figuraRef, dependencies: [exemplo.id] })
+  useEntranceMotion(
+    () => {
+      fadeUp('[data-example]')
+    },
+    { scope: figuraRef, dependencies: [exemplo.id] },
+  )
 
   return (
     <figure
@@ -70,13 +75,23 @@ export function DegrauAFrente({ perspectiva, disposicao = 'empilhada', children,
             </div>
             <div className="flex flex-col justify-end">
               <Marcador rotulo={rotulos.aFrente} cor="bg-steel-blue-light" />
-              <div data-step className="h-[5.6rem] origin-bottom border-t-2 border-steel-blue-light bg-metal-800 sm:h-28" />
+              <div
+                data-step
+                className="h-[5.6rem] origin-bottom border-t-2 border-steel-blue-light bg-metal-800 sm:h-28"
+              />
             </div>
-            <div data-step className="h-32 origin-bottom border-x-2 border-t-2 border-dashed border-metal-600 sm:h-40" />
+            <div
+              data-step
+              className="h-32 origin-bottom border-x-2 border-t-2 border-dashed border-metal-600 sm:h-40"
+            />
           </div>
           <div className="grid grid-cols-3 pt-2 text-sm leading-snug text-metal-300">
-            <span data-example className="pr-2">{exemplo.atras}</span>
-            <span data-example className="pr-2">{exemplo.aFrente}</span>
+            <span data-example className="pr-2">
+              {exemplo.atras}
+            </span>
+            <span data-example className="pr-2">
+              {exemplo.aFrente}
+            </span>
           </div>
         </div>
       </div>

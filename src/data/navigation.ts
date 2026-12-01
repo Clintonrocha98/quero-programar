@@ -6,19 +6,19 @@ export const navigationConfig: NavigationConfig = {
       id: 'inicio',
       label: 'O Começo',
       icon: 'Home',
-      href: '/'
+      href: '/',
     },
     {
       id: 'plano-estudos',
       label: 'Plano de Estudos',
       icon: 'Map',
-      href: '/plano-de-estudos'
+      href: '/plano-de-estudos',
     },
     {
       id: 'guia-curriculo',
       label: 'Modelo de Currículo',
       icon: 'Briefcase',
-      href: '/guia/curriculo'
+      href: '/guia/curriculo',
     },
     {
       id: 'mentoria',
@@ -31,7 +31,7 @@ export const navigationConfig: NavigationConfig = {
         { id: 'mentoria-como-ser-mentorado', label: 'Como ser mentorado', href: '/mentoria/como-ser-mentorado' },
         { id: 'mentoria-roteiro', label: 'Roteiro da sessão', href: '/mentoria/roteiro' },
         { id: 'mentoria-modelos', label: 'Modelos de mensagem', href: '/mentoria/modelos' },
-      ]
+      ],
     },
     {
       id: 'tecnologias',
@@ -47,7 +47,7 @@ export const navigationConfig: NavigationConfig = {
         { id: 'java', label: 'Java', href: '/tecnologias/java' },
         { id: 'go', label: 'Go', href: '/tecnologias/go' },
         { id: 'php', label: 'PHP', href: '/tecnologias/php' },
-      ]
+      ],
     },
     {
       id: 'comunidade-he4rt',
@@ -64,33 +64,37 @@ export const navigationConfig: NavigationConfig = {
             { id: '4noobs-frameworks', label: 'Frameworks', href: '/he4rt/4noobs/frameworks' },
             { id: '4noobs-ferramentas', label: 'Ferramentas', href: '/he4rt/4noobs/ferramentas' },
             { id: '4noobs-banco-de-dados', label: 'Bancos de Dados', href: '/he4rt/4noobs/banco-de-dados' },
-            { id: '4noobs-sistemas-operacionais', label: 'Sistemas Operacionais', href: '/he4rt/4noobs/sistemas-operacionais' },
+            {
+              id: '4noobs-sistemas-operacionais',
+              label: 'Sistemas Operacionais',
+              href: '/he4rt/4noobs/sistemas-operacionais',
+            },
             { id: '4noobs-design', label: 'Design', href: '/he4rt/4noobs/design' },
             { id: '4noobs-paradigmas', label: 'Paradigmas', href: '/he4rt/4noobs/paradigmas' },
             { id: '4noobs-diversos', label: 'Diversos', href: '/he4rt/4noobs/diversos' },
             { id: '4noobs-certificacoes', label: 'Certificações', href: '/he4rt/4noobs/certificacoes' },
-          ]
-        }
-      ]
+          ],
+        },
+      ],
     },
     {
       id: 'recursos',
       label: 'Recursos',
       icon: 'BookOpen',
-      href: '/recursos'
+      href: '/recursos',
     },
     {
       id: 'artigos',
       label: 'Artigos',
       icon: 'FileText',
-      href: '/artigos'
+      href: '/artigos',
     },
     {
       id: 'como-debugar',
       label: 'Como Debugar',
       icon: 'Bug',
-      href: '/como-debugar'
-    }
+      href: '/como-debugar',
+    },
   ],
-  defaultExpanded: []
+  defaultExpanded: [],
 }

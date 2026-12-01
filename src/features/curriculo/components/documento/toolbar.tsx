@@ -22,9 +22,7 @@ export function CurriculoToolbar() {
   }
 
   function handleRestaurarModelo() {
-    const confirmado = window.confirm(
-      'Restaurar o currículo modelo? Suas alterações atuais serão substituídas.',
-    )
+    const confirmado = window.confirm('Restaurar o currículo modelo? Suas alterações atuais serão substituídas.')
     if (confirmado) {
       dispatch({ type: 'restaurarModelo' })
     }
@@ -35,7 +33,7 @@ export function CurriculoToolbar() {
       <button
         type="button"
         disabled={gerando}
-        onClick={handleBaixarPdf}
+        onClick={() => void handleBaixarPdf()}
         className="inline-flex items-center gap-2 rounded-md border border-steel-blue/30 bg-steel-blue/20 px-4 py-2 text-sm font-medium text-steel-blue-light transition-colors hover:bg-steel-blue/30 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {gerando ? (
@@ -51,11 +49,7 @@ export function CurriculoToolbar() {
         )}
       </button>
 
-      {erroPdf ? (
-        <span className="text-xs text-rose-400">
-          Não foi possível gerar o PDF. Tente novamente.
-        </span>
-      ) : null}
+      {erroPdf ? <span className="text-xs text-rose-400">Não foi possível gerar o PDF. Tente novamente.</span> : null}
 
       <button
         type="button"

@@ -11,8 +11,8 @@ export default function FourNoobsPage() {
           4Noobs
         </h1>
         <p className="text-lg text-metal-300 max-w-3xl leading-relaxed">
-          Repositórios criados pela comunidade He4rt Developers para ajudar iniciantes a 
-          entenderem linguagens de programação, frameworks e ferramentas essenciais para o mercado de trabalho.
+          Repositórios criados pela comunidade He4rt Developers para ajudar iniciantes a entenderem linguagens de
+          programação, frameworks e ferramentas essenciais para o mercado de trabalho.
         </p>
       </div>
 

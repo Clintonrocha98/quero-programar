@@ -10,11 +10,7 @@ interface CurriculoProviderProps {
 }
 
 export function CurriculoProvider({ children }: CurriculoProviderProps) {
-  const [state, dispatch] = useReducer(
-    curriculoReducer,
-    undefined,
-    () => carregarRascunho() ?? estadoDoModelo(),
-  )
+  const [state, dispatch] = useReducer(curriculoReducer, undefined, () => carregarRascunho() ?? estadoDoModelo())
   const [rascunhoSalvo, setRascunhoSalvo] = useState(false)
 
   useEffect(() => {

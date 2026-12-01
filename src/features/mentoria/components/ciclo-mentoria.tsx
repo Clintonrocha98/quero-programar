@@ -77,16 +77,12 @@ function Etapas({ destino }: Pick<CicloMentoriaProps, 'destino'>) {
                 <span className="flex h-7 w-7 items-center justify-center rounded-full border border-steel-blue-light/60 bg-metal-900 text-sm font-semibold tabular-nums text-metal-100">
                   {indice + 1}
                 </span>
-                {etapaQueRepete && (
-                  <Repeat data-repeat aria-hidden="true" className="h-4 w-4 text-cyan-accent" />
-                )}
+                {etapaQueRepete && <Repeat data-repeat aria-hidden="true" className="h-4 w-4 text-cyan-accent" />}
               </span>
               <span className="flex min-w-0 flex-col gap-1 font-normal">
                 <span className="font-semibold text-metal-100">{grupo.titulo}</span>
                 <span className="text-sm leading-relaxed text-metal-300">{grupo.descricao}</span>
-                {etapaQueRepete && (
-                  <span className="text-sm leading-relaxed text-metal-300">{frequenciaAberta}</span>
-                )}
+                {etapaQueRepete && <span className="text-sm leading-relaxed text-metal-300">{frequenciaAberta}</span>}
                 <span className="text-xs text-metal-300">{contarModelos(quantidade)}</span>
               </span>
             </Link>

@@ -6,12 +6,12 @@ export const secoesTypescript: Secao[] = [
     nivel: 'beginner',
     blocos: [
       {
-        recursos: [
-          'typescript-documentacao-oficial',
-          'w3schools-typescript',
-        ],
+        recursos: ['typescript-documentacao-oficial', 'w3schools-typescript'],
       },
-      { dica: 'warning', texto: 'Antes de aprender TypeScript, tenha uma boa base de JavaScript. TypeScript é uma extensão do JS!' },
+      {
+        dica: 'warning',
+        texto: 'Antes de aprender TypeScript, tenha uma boa base de JavaScript. TypeScript é uma extensão do JS!',
+      },
     ],
   },
   {
@@ -19,12 +19,13 @@ export const secoesTypescript: Secao[] = [
     nivel: 'intermediate',
     blocos: [
       {
-        recursos: [
-          'roadmap-typescript',
-          'typescript-tutorial-geeksforgeeks',
-        ],
+        recursos: ['roadmap-typescript', 'typescript-tutorial-geeksforgeeks'],
       },
-      { dica: 'insight', texto: 'TypeScript é quase obrigatório em projetos React modernos. Se você quer trabalhar com frontend, invista tempo aqui!' },
+      {
+        dica: 'insight',
+        texto:
+          'TypeScript é quase obrigatório em projetos React modernos. Se você quer trabalhar com frontend, invista tempo aqui!',
+      },
     ],
   },
 ]

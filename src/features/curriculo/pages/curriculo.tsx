@@ -8,15 +8,13 @@ export default function CurriculoPage() {
   return (
     <CurriculoProvider>
       <div className="space-y-8">
-        <Breadcrumb
-          items={[{ label: 'Guia', href: '/guia' }, { label: 'Modelo de Currículo' }]}
-        />
+        <Breadcrumb items={[{ label: 'Guia', href: '/guia' }, { label: 'Modelo de Currículo' }]} />
 
         <div className="space-y-4">
           <h1 className="text-4xl font-bold tracking-tight text-metal-100">Modelo de Currículo</h1>
           <p className="text-lg text-metal-300 max-w-3xl leading-relaxed">
-            Edite o modelo direto no documento abaixo, as alterações ficam salvas
-            automaticamente no seu navegador e você pode baixar o resultado em PDF.
+            Edite o modelo direto no documento abaixo, as alterações ficam salvas automaticamente no seu navegador e
+            você pode baixar o resultado em PDF.
           </p>
         </div>
 

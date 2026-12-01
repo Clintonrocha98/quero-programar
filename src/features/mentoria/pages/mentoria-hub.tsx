@@ -89,8 +89,8 @@ export default function MentoriaHubPage() {
           Você não precisa ser sênior para mentorar. Basta já ter passado pela etapa que outra pessoa vive agora.
         </p>
         <p className="text-lg text-metal-300 max-w-3xl leading-relaxed">
-          A permissão para mentorar é por tema, não por cargo. Ninguém está pronto para tudo, mas você já
-          está pronto para alguém.
+          A permissão para mentorar é por tema, não por cargo. Ninguém está pronto para tudo, mas você já está pronto
+          para alguém.
         </p>
       </div>
 
@@ -118,11 +118,7 @@ export default function MentoriaHubPage() {
               <div className="flex items-center gap-4 mb-4">
                 <div
                   data-hover-icon
-                  className={cn(
-                    'p-3 rounded-lg shadow-sm',
-                    estiloPapel[papel].texto,
-                    estiloPapel[papel].fundo,
-                  )}
+                  className={cn('p-3 rounded-lg shadow-sm', estiloPapel[papel].texto, estiloPapel[papel].fundo)}
                 >
                   <Icone className="w-7 h-7" aria-hidden="true" />
                 </div>

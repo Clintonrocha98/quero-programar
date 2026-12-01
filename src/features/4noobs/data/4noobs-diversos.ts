@@ -6,11 +6,7 @@ export const secoesDiversos: Secao[] = [
     intro: 'Materiais sobre outras disciplinas fundamentais que completam o conhecimento de quem programa.',
     blocos: [
       {
-        recursos: [
-          'qa4noobs',
-          'devops4noobs',
-          'acessibilidade4noobs',
-        ],
+        recursos: ['qa4noobs', 'devops4noobs', 'acessibilidade4noobs'],
       },
     ],
   },

@@ -24,10 +24,7 @@ export function InlineSelect<T extends string>({
 }: InlineSelectProps<T>) {
   return (
     <span className="relative inline-block align-baseline">
-      <span
-        aria-hidden="true"
-        className={cn(classesCampo, className, 'invisible whitespace-pre block')}
-      >
+      <span aria-hidden="true" className={cn(classesCampo, className, 'invisible whitespace-pre block')}>
         {valor || placeholder || ' '}
       </span>
       <select

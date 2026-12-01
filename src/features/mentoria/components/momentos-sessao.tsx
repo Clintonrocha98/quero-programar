@@ -92,15 +92,23 @@ export function MomentosSessao({ rotulo, tom = 'mentor', children }: MomentosSes
     { scope: raizRef, dependencies: [indiceAtivo] },
   )
 
-  useEntranceMotion(() => fadeUp('[role="tabpanel"]:not([hidden]) [data-panel]'), {
-    scope: raizRef,
-    dependencies: [indiceAtivo],
-  })
+  useEntranceMotion(
+    () => {
+      fadeUp('[role="tabpanel"]:not([hidden]) [data-panel]')
+    },
+    {
+      scope: raizRef,
+      dependencies: [indiceAtivo],
+    },
+  )
 
   return (
     <div ref={raizRef} className="not-prose my-6 rounded-lg border border-metal-700 bg-metal-900/40" style={estiloTom}>
       <div className="relative px-4 pt-5 sm:px-6">
-        <div aria-hidden="true" className="absolute left-10 right-10 top-[2.375rem] h-0.5 bg-metal-700 sm:left-12 sm:right-12">
+        <div
+          aria-hidden="true"
+          className="absolute left-10 right-10 top-[2.375rem] h-0.5 bg-metal-700 sm:left-12 sm:right-12"
+        >
           <div data-progress className="h-full w-full origin-left" style={{ backgroundColor: 'var(--tom-lista)' }} />
         </div>
 
@@ -144,7 +152,11 @@ export function MomentosSessao({ rotulo, tom = 'mentor', children }: MomentosSes
                     ehSessao ? 'h-7 w-14 rounded-md' : 'h-7 w-7 rounded-full',
                     alcancado ? 'bg-metal-900' : 'border-metal-600 bg-metal-900',
                   )}
-                  style={alcancado ? { borderColor: 'var(--tom-lista)', backgroundColor: ativo ? 'var(--tom-lista)' : undefined } : undefined}
+                  style={
+                    alcancado
+                      ? { borderColor: 'var(--tom-lista)', backgroundColor: ativo ? 'var(--tom-lista)' : undefined }
+                      : undefined
+                  }
                 />
                 {rotulosMomento[id]}
               </button>

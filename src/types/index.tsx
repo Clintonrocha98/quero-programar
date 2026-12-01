@@ -12,7 +12,6 @@ export interface ResourceSectionProps {
   resources: ResourceProps[]
 }
 
-
 export interface Technology {
   id: string
   name: string

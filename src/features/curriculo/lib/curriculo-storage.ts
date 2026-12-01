@@ -7,16 +7,18 @@ interface PayloadRascunho {
   state: CurriculoBuilderState
 }
 
+type PayloadLido = { versao?: unknown; state?: { data?: { header?: unknown } } } | null
+
 export function carregarRascunho(): CurriculoBuilderState | null {
   try {
     const bruto = localStorage.getItem(CHAVE)
     if (!bruto) return null
 
-    const payload = JSON.parse(bruto) as PayloadRascunho
+    const payload = JSON.parse(bruto) as PayloadLido
 
     if (payload?.versao !== 1 || !payload.state?.data?.header) return null
 
-    return payload.state
+    return payload.state as CurriculoBuilderState
   } catch {
     return null
   }

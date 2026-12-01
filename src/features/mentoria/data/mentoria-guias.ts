@@ -8,7 +8,7 @@ export interface ExemploPassoAFrente {
   frase: string
 }
 
-export const exemplosPassoAFrente: ExemploPassoAFrente[] = [
+export const exemplosPassoAFrente: [ExemploPassoAFrente, ...ExemploPassoAFrente[]] = [
   {
     id: 'estagio',
     tema: 'Primeiro estágio',

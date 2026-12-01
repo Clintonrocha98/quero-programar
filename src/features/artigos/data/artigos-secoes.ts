@@ -19,7 +19,11 @@ export const secoesArtigos: Secao[] = [
           'matheus-fidelis',
         ],
       },
-      { dica: 'tip', texto: 'Seguir desenvolvedores ativos é uma ótima forma de se manter atualizado e aprender com a experiência deles!' },
+      {
+        dica: 'tip',
+        texto:
+          'Seguir desenvolvedores ativos é uma ótima forma de se manter atualizado e aprender com a experiência deles!',
+      },
     ],
   },
   {
@@ -38,7 +42,11 @@ export const secoesArtigos: Secao[] = [
           'cupid-for-joyful-coding',
         ],
       },
-      { dica: 'insight', texto: 'Ler artigos técnicos regularmente é uma das melhores formas de evoluir como desenvolvedor. Reserve um tempo toda semana para isso!' },
+      {
+        dica: 'insight',
+        texto:
+          'Ler artigos técnicos regularmente é uma das melhores formas de evoluir como desenvolvedor. Reserve um tempo toda semana para isso!',
+      },
     ],
   },
 ]

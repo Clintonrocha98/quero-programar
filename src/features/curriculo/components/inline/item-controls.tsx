@@ -12,13 +12,7 @@ export interface ItemControlsProps {
 const classesBotao =
   'rounded p-0.5 text-neutral-300 hover:bg-neutral-100 hover:text-neutral-700 disabled:pointer-events-none disabled:opacity-30'
 
-export function ItemControls({
-  aoRemover,
-  aoSubir,
-  aoDescer,
-  rotuloItem,
-  className,
-}: ItemControlsProps) {
+export function ItemControls({ aoRemover, aoSubir, aoDescer, rotuloItem, className }: ItemControlsProps) {
   return (
     <span data-reveal className={cn('flex gap-0.5 font-sans', className)}>
       <button

@@ -79,9 +79,7 @@ export function CurriculoPdfDocument({ data, opcionaisAtivos }: CurriculoPdfDocu
                   <View key={exp.id} minPresenceAhead={40}>
                     <Text style={styles.tituloItem}>{tituloExperiencia(exp)}</Text>
 
-                    {tecnologias !== '' && (
-                      <Text style={styles.linhaTecnologias}>{tecnologias}</Text>
-                    )}
+                    {tecnologias !== '' && <Text style={styles.linhaTecnologias}>{tecnologias}</Text>}
 
                     {blocosVisiveis(exp).map((bloco, blocoIndex) => [
                       bloco.contexto.trim() !== '' ? (
@@ -90,10 +88,7 @@ export function CurriculoPdfDocument({ data, opcionaisAtivos }: CurriculoPdfDocu
                         </Text>
                       ) : null,
                       ...bloco.realizacoes.map((realizacao, realizacaoIndex) => (
-                        <Text
-                          key={`${exp.id}-realizacao-${blocoIndex}-${realizacaoIndex}`}
-                          style={styles.bulletTexto}
-                        >
+                        <Text key={`${exp.id}-realizacao-${blocoIndex}-${realizacaoIndex}`} style={styles.bulletTexto}>
                           {`• ${realizacao}`}
                         </Text>
                       )),
@@ -144,10 +139,7 @@ export function CurriculoPdfDocument({ data, opcionaisAtivos }: CurriculoPdfDocu
                     {projeto.destaques
                       .filter((destaque) => destaque.trim() !== '')
                       .map((destaque, destaqueIndex) => (
-                        <Text
-                          key={`${projeto.id}-destaque-${destaqueIndex}`}
-                          style={styles.bulletTexto}
-                        >
+                        <Text key={`${projeto.id}-destaque-${destaqueIndex}`} style={styles.bulletTexto}>
                           {`• ${destaque}`}
                         </Text>
                       ))}
@@ -170,9 +162,7 @@ export function CurriculoPdfDocument({ data, opcionaisAtivos }: CurriculoPdfDocu
                   <View key={item.id} wrap={false}>
                     <Text style={styles.tituloItem}>
                       {juntarPartes([item.instituicao, item.curso, item.nivel])}
-                      {periodo !== '' && (
-                        <Text style={styles.textoNormal}>{` - ${periodo}`}</Text>
-                      )}
+                      {periodo !== '' && <Text style={styles.textoNormal}>{` - ${periodo}`}</Text>}
                     </Text>
                   </View>
                 )

@@ -64,8 +64,7 @@ export function BulletList({
     if (destino < 0 || destino >= itens.length) return
 
     const novosItens = [...itens]
-    const [item] = novosItens.splice(indice, 1)
-    novosItens.splice(destino, 0, item)
+    novosItens.splice(destino, 0, ...novosItens.splice(indice, 1))
     onChange(novosItens)
   }
 
@@ -93,8 +92,7 @@ export function BulletList({
 
   const totalPreenchidos = itens.filter((item) => item.trim() !== '').length
   const foraDaFaixa =
-    (minItens !== undefined && totalPreenchidos < minItens) ||
-    (maxItens !== undefined && totalPreenchidos > maxItens)
+    (minItens !== undefined && totalPreenchidos < minItens) || (maxItens !== undefined && totalPreenchidos > maxItens)
 
   return (
     <div>
@@ -134,9 +132,7 @@ export function BulletList({
         {textoAdicionar}
       </button>
 
-      {foraDaFaixa && (
-        <p className="font-sans text-[10px] text-amber-600">{mensagemFaixa(minItens, maxItens)}</p>
-      )}
+      {foraDaFaixa && <p className="font-sans text-[10px] text-amber-600">{mensagemFaixa(minItens, maxItens)}</p>}
     </div>
   )
 }

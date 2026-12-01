@@ -9,9 +9,7 @@ export function SecaoResumo() {
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between gap-2">
-        <p className="font-sans text-[10px] uppercase tracking-wide text-neutral-400">
-          Resumo profissional
-        </p>
+        <p className="font-sans text-[10px] uppercase tracking-wide text-neutral-400">Resumo profissional</p>
         <DicaButton tipo="resumo" />
       </div>
       <InlineTextarea

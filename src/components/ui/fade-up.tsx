@@ -5,7 +5,12 @@ import { useEntranceMotion } from '@/hooks/use-entrance-motion'
 export function FadeUp(props: HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLDivElement>(null)
 
-  useEntranceMotion(() => fadeUp(ref.current), { scope: ref })
+  useEntranceMotion(
+    () => {
+      fadeUp(ref.current)
+    },
+    { scope: ref },
+  )
 
   return <div ref={ref} {...props} />
 }

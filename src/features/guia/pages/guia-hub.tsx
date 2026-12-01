@@ -15,8 +15,8 @@ export default function GuiaHubPage() {
           Guia
         </h1>
         <p className="text-lg text-metal-300 max-w-3xl leading-relaxed">
-          Conteúdo prático e ferramentas para quem está se preparando para buscar as primeiras vagas
-          como desenvolvedor: currículo, dicas e recursos de carreira.
+          Conteúdo prático e ferramentas para quem está se preparando para buscar as primeiras vagas como desenvolvedor:
+          currículo, dicas e recursos de carreira.
         </p>
       </div>
 
@@ -32,8 +32,7 @@ export default function GuiaHubPage() {
               </h2>
             </div>
             <p className="text-metal-400 group-hover:text-metal-300 transition-colors font-normal">
-              Preencha um currículo com estrutura aprovada por recrutadores direto no navegador e
-              baixe em PDF.
+              Preencha um currículo com estrutura aprovada por recrutadores direto no navegador e baixe em PDF.
             </p>
           </Link>
         </Card>
@@ -45,9 +44,7 @@ export default function GuiaHubPage() {
                 <div className="text-metal-400 bg-metal-800/50 p-3 rounded-lg shadow-sm">
                   <Lightbulb className="w-6 h-6" />
                 </div>
-                <h2 className="text-xl font-bold text-metal-100 m-0">
-                  Dicas para a busca de vagas
-                </h2>
+                <h2 className="text-xl font-bold text-metal-100 m-0">Dicas para a busca de vagas</h2>
               </div>
               <Tag size="sm">Em breve</Tag>
             </div>

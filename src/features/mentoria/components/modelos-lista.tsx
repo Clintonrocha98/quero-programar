@@ -46,7 +46,9 @@ export function ModelosLista() {
                 className={cn(
                   'inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel-blue-light',
-                  ativo ? 'bg-metal-800 text-metal-100 shadow-sm' : 'text-metal-300 hover:bg-metal-800/60 hover:text-metal-100',
+                  ativo
+                    ? 'bg-metal-800 text-metal-100 shadow-sm'
+                    : 'text-metal-300 hover:bg-metal-800/60 hover:text-metal-100',
                 )}
               >
                 <span aria-hidden="true" className="flex -space-x-0.5">
@@ -72,12 +74,7 @@ export function ModelosLista() {
         const grupoSemVisiveis = !modelosDoGrupo.some((modelo) => passaNoFiltro(modelo.quemEnvia, filtro))
 
         return (
-          <section
-            key={grupo.id}
-            hidden={grupoSemVisiveis}
-            aria-labelledby={`grupo-${grupo.id}`}
-            className="space-y-4"
-          >
+          <section key={grupo.id} hidden={grupoSemVisiveis} aria-labelledby={`grupo-${grupo.id}`} className="space-y-4">
             <div className="space-y-1">
               <h3 id={`grupo-${grupo.id}`} className="scroll-mt-24 text-xl font-bold text-metal-100">
                 {grupo.titulo}

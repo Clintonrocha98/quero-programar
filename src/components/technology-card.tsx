@@ -1,13 +1,13 @@
-import { Link } from "react-router-dom";
-import { Technology } from "@/types";
-import { Card } from "@/components/ui/card";
-import { getTechnologyIcon } from "@/components/technology-icon";
-import { cn } from "@/lib/utils";
+import { Link } from 'react-router-dom'
+import { Technology } from '@/types'
+import { Card } from '@/components/ui/card'
+import { getTechnologyIcon } from '@/components/technology-icon'
+import { cn } from '@/lib/utils'
 
 export default function TechnologyCard({ language }: { language: Technology }) {
   return (
     <Card className="flex h-full flex-col hover:border-metal-500">
-      <div className={cn("h-1 w-full shrink-0", language.color)} />
+      <div className={cn('h-1 w-full shrink-0', language.color)} />
       <Link to={language.url} className="group flex flex-1 gap-5 p-6 hover:no-underline">
         <span className="shrink-0">{getTechnologyIcon(language.id || language.name)}</span>
         <div className="min-w-0">

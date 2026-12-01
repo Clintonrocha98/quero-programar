@@ -1,6 +1,6 @@
-import { Menu, Code } from "lucide-react"
-import { useSidebar } from "@/app/hooks/use-sidebar"
-import { Link } from "react-router-dom"
+import { Menu, Code } from 'lucide-react'
+import { useSidebar } from '@/app/hooks/use-sidebar'
+import { Link } from 'react-router-dom'
 
 export default function Header() {
   const { toggleSidebar } = useSidebar()

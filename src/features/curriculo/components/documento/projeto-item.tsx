@@ -28,15 +28,9 @@ export function ProjetoItem({ projeto, indice, total }: ProjetoItemProps) {
     <div className="group/proj relative space-y-1.5" {...revelarControles}>
       <ItemControls
         aoRemover={() => dispatch({ type: 'removerProjeto', id: projeto.id })}
-        aoSubir={
-          indice > 0
-            ? () => dispatch({ type: 'moverProjeto', id: projeto.id, direcao: 'cima' })
-            : undefined
-        }
+        aoSubir={indice > 0 ? () => dispatch({ type: 'moverProjeto', id: projeto.id, direcao: 'cima' }) : undefined}
         aoDescer={
-          indice < total - 1
-            ? () => dispatch({ type: 'moverProjeto', id: projeto.id, direcao: 'baixo' })
-            : undefined
+          indice < total - 1 ? () => dispatch({ type: 'moverProjeto', id: projeto.id, direcao: 'baixo' }) : undefined
         }
         rotuloItem="projeto"
         className="absolute right-0 top-0 rounded bg-white/90 opacity-0"
@@ -45,9 +39,7 @@ export function ProjetoItem({ projeto, indice, total }: ProjetoItemProps) {
       <div className="flex flex-wrap items-baseline gap-x-1 font-bold text-sm">
         <InlineText
           valor={projeto.nome}
-          onChange={(valor) =>
-            dispatch({ type: 'atualizarProjeto', id: projeto.id, patch: { nome: valor } })
-          }
+          onChange={(valor) => dispatch({ type: 'atualizarProjeto', id: projeto.id, patch: { nome: valor } })}
           rotulo="Nome do projeto"
           placeholder="Nome do projeto"
           autoDimensionar
@@ -66,9 +58,7 @@ export function ProjetoItem({ projeto, indice, total }: ProjetoItemProps) {
         <span className="text-neutral-400">-</span>
         <InlineText
           valor={projeto.link}
-          onChange={(valor) =>
-            dispatch({ type: 'atualizarProjeto', id: projeto.id, patch: { link: valor } })
-          }
+          onChange={(valor) => dispatch({ type: 'atualizarProjeto', id: projeto.id, patch: { link: valor } })}
           rotulo="Link do projeto"
           placeholder="URL do repositório/demo"
           autoDimensionar
@@ -80,9 +70,7 @@ export function ProjetoItem({ projeto, indice, total }: ProjetoItemProps) {
         <span className="font-semibold">Stack:</span>
         <InlineTags
           tags={projeto.stack}
-          onChange={(stack) =>
-            dispatch({ type: 'atualizarProjeto', id: projeto.id, patch: { stack } })
-          }
+          onChange={(stack) => dispatch({ type: 'atualizarProjeto', id: projeto.id, patch: { stack } })}
           rotulo="Stack do projeto"
           placeholder="Nova tecnologia"
           ordenavel={false}
@@ -91,9 +79,7 @@ export function ProjetoItem({ projeto, indice, total }: ProjetoItemProps) {
 
       <InlineTextarea
         valor={projeto.descricao}
-        onChange={(valor) =>
-          dispatch({ type: 'atualizarProjeto', id: projeto.id, patch: { descricao: valor } })
-        }
+        onChange={(valor) => dispatch({ type: 'atualizarProjeto', id: projeto.id, patch: { descricao: valor } })}
         rotulo="Descrição do projeto"
         placeholder="O que o projeto faz, em 1–3 linhas."
         className="text-sm leading-relaxed"
@@ -101,17 +87,13 @@ export function ProjetoItem({ projeto, indice, total }: ProjetoItemProps) {
       />
 
       <div className="flex items-center justify-between gap-2">
-        <p className="font-sans text-[10px] uppercase tracking-wide text-neutral-400">
-          Destaques
-        </p>
+        <p className="font-sans text-[10px] uppercase tracking-wide text-neutral-400">Destaques</p>
         <DicaButton tipo="destaques" />
       </div>
 
       <BulletList
         itens={projeto.destaques}
-        onChange={(destaques) =>
-          dispatch({ type: 'atualizarProjeto', id: projeto.id, patch: { destaques } })
-        }
+        onChange={(destaques) => dispatch({ type: 'atualizarProjeto', id: projeto.id, patch: { destaques } })}
         rotuloItem="destaque"
         textoAdicionar="adicionar destaque"
         maxPorItem={LIMITES.realizacaoMax}

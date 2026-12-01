@@ -21,22 +21,20 @@ export function BlocoItem({ experiencia, blocoIndex }: BlocoItemProps) {
   const bloco = experiencia.blocos[blocoIndex]
   const podeRemover = experiencia.blocos.length > 1
 
+  if (!bloco) return null
+
   return (
     <div className="group/bloco relative space-y-1" {...revelarControles}>
       {podeRemover && (
         <ItemControls
-          aoRemover={() =>
-            dispatch({ type: 'removerBloco', experienciaId: experiencia.id, blocoIndex })
-          }
+          aoRemover={() => dispatch({ type: 'removerBloco', experienciaId: experiencia.id, blocoIndex })}
           rotuloItem="bloco"
           className="absolute right-0 top-6 rounded bg-white/90 opacity-0"
         />
       )}
 
       <div className="flex items-center justify-between gap-2">
-        <p className="font-sans text-[10px] uppercase tracking-wide text-neutral-400">
-          Atuação e realizações
-        </p>
+        <p className="font-sans text-[10px] uppercase tracking-wide text-neutral-400">Atuação e realizações</p>
         <DicaButton tipo="atuacao" />
       </div>
 

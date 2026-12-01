@@ -1,4 +1,4 @@
-import { PlanoDeEstudosConteudo } from "@/features/plano-de-estudos/components/plano-de-estudos-conteudo"
+import { PlanoDeEstudosConteudo } from '@/features/plano-de-estudos/components/plano-de-estudos-conteudo'
 
 export default function StudyPlanPage() {
   return (

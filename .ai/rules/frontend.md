@@ -16,6 +16,7 @@ Toda mudança de UI mantém o layout parado. Nada pisca, pula, corta ou refaz o 
 - Reuse o kit antes de escrever um componente: `components/ui` (`Card`, `Tag`, `Skeleton`, `Breadcrumb`, `QuoteBlock`), `app/components/layout` e os componentes de conteúdo (`ContentSection`, `ResourceCard`, `Callout`, `CodeBlock`).
 - Junte classes com `cn()` de `@/lib/utils`, nunca com template string.
 - Ícones vêm de `lucide-react`. Um ícone referenciado por string (navegação) passa pelo mapa em `src/data/icons.ts`.
+- O Lucide 1.x não tem ícone de marca. Ícone de marca (GitHub, LinkedIn) vem de `@/components/brand-icons`, com o `path` do Bootstrap Icons (MIT).
 
 ## Sistema visual ("Dark Metallic")
 

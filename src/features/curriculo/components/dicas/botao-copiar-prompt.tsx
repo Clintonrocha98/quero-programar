@@ -16,7 +16,7 @@ export function BotaoCopiarPrompt({ texto, className, rotulo = 'Copiar prompt' }
   return (
     <button
       type="button"
-      onClick={() => copiar(texto)}
+      onClick={() => void copiar(texto)}
       aria-label={rotuloExibido}
       className={cn('inline-flex items-center gap-1.5 transition-colors', className)}
     >

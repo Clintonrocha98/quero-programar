@@ -23,9 +23,7 @@ export function ExperienciaItem({ experiencia }: ExperienciaItemProps) {
   const { dispatch, avisos } = useCurriculo()
 
   const prefixo = `experiencias.${experiencia.id}.`
-  const avisosItem = avisos.filter(
-    (aviso) => aviso.campo.startsWith(prefixo) && !aviso.campo.includes('.blocos.'),
-  )
+  const avisosItem = avisos.filter((aviso) => aviso.campo.startsWith(prefixo) && !aviso.campo.includes('.blocos.'))
   const avisoPeriodo = avisosItem.some((aviso) => aviso.campo.startsWith(`${prefixo}data`))
 
   return (
@@ -84,9 +82,7 @@ export function ExperienciaItem({ experiencia }: ExperienciaItemProps) {
           dataInicio={experiencia.data_inicio}
           dataFim={experiencia.data_fim}
           atual={experiencia.atual}
-          onChange={(valores) =>
-            dispatch({ type: 'atualizarExperiencia', id: experiencia.id, patch: valores })
-          }
+          onChange={(valores) => dispatch({ type: 'atualizarExperiencia', id: experiencia.id, patch: valores })}
           textoExibido={periodoExperiencia(experiencia)}
           aviso={avisoPeriodo}
         />

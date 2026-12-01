@@ -28,7 +28,10 @@ function varsFor(motion: HoverMotion, state: MotionState): gsap.TweenVars {
   return rest
 }
 
-export function useHoverMotion(motions: HoverMotion[], { focusWithin = false, anyPointer = false }: HoverMotionOptions = {}) {
+export function useHoverMotion(
+  motions: HoverMotion[],
+  { focusWithin = false, anyPointer = false }: HoverMotionOptions = {},
+) {
   const { contextSafe } = useGSAP()
 
   const animate = contextSafe((trigger: HTMLElement, state: MotionState) => {
@@ -67,7 +70,7 @@ export function useHoverMotion(motions: HoverMotion[], { focusWithin = false, an
     onFocus: (event: FocusEvent<HTMLElement>) => animate(event.currentTarget, 'hover'),
     onBlur: (event: FocusEvent<HTMLElement>) => {
       const trigger = event.currentTarget
-      const focusStaysInside = trigger.contains(event.relatedTarget as Node | null)
+      const focusStaysInside = trigger.contains(event.relatedTarget)
       if (!focusStaysInside && !trigger.matches(':hover')) animate(trigger, 'rest')
     },
   }
