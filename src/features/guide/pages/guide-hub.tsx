@@ -4,8 +4,8 @@ import { Card } from '@/components/ui/card'
 import { Tag } from '@/components/ui/tag'
 import { useHoverMotion } from '@/hooks/use-hover-motion'
 
-export default function GuiaHubPage() {
-  const movimentoCard = useHoverMotion([{ target: '[data-hover-icon]', hover: { scale: 1.05 }, duration: 0.3 }])
+export default function GuideHubPage() {
+  const cardMotion = useHoverMotion([{ target: '[data-hover-icon]', hover: { scale: 1.05 }, duration: 0.3 }])
 
   return (
     <div className="space-y-8">
@@ -22,7 +22,7 @@ export default function GuiaHubPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card className="h-full hover:border-metal-500 hover:shadow-lg hover:shadow-metal-900/50 transition-[border-color,box-shadow] duration-300">
-          <Link to="/guia/curriculo" className="block h-full p-6 hover:no-underline group" {...movimentoCard}>
+          <Link to="/guia/curriculo" className="block h-full p-6 hover:no-underline group" {...cardMotion}>
             <div className="flex items-center gap-4 mb-4">
               <div data-hover-icon className="text-steel-blue-light bg-steel-blue/10 p-3 rounded-lg shadow-sm">
                 <FileText className="w-6 h-6" />

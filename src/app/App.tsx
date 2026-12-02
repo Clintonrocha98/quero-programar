@@ -15,7 +15,7 @@ import TechnologyDetailsPage from '@/features/tecnologias/pages/technology-detai
 import DebugGuidePage from '@/features/debugging/pages/debug-guide'
 import FourNoobsPage from '@/features/4noobs/pages/4noobs-list'
 import FourNoobsCategoryPage from '@/features/4noobs/pages/4noobs-details'
-import GuiaHubPage from '@/features/guia/pages/guia-hub'
+import GuideHubPage from '@/features/guide/pages/guide-hub'
 import MentoringHubPage from '@/features/mentoring/pages/mentoring-hub'
 import MentoringPage from '@/features/mentoring/pages/mentoring-page'
 import SystemDesignOverview from '@/features/system-design/pages/system-design-overview'
@@ -76,7 +76,7 @@ function Rotas() {
         <Route path="/como-debugar" element={<DebugGuidePage />} />
         <Route path="/he4rt/4noobs" element={<FourNoobsPage />} />
         <Route path="/he4rt/4noobs/:categoryId" element={<FourNoobsCategoryPage />} />
-        <Route path="/guia" element={<GuiaHubPage />} />
+        <Route path="/guia" element={<GuideHubPage />} />
         <Route
           path="/guia/curriculo"
           element={
