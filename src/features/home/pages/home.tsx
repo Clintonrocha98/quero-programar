@@ -8,33 +8,33 @@ import { caretBlink, fadeUp, typewriter } from '@/lib/animations'
 import { useEntranceMotion } from '@/hooks/use-entrance-motion'
 import { useHoverMotion } from '@/hooks/use-hover-motion'
 
-const garantias = [
+const guarantees = [
   'gratuito, sempre',
   'sem trilha obrigatória',
   'sem conta, sem cadastro',
   'curadoria de quem já passou por isso',
 ]
 
-const perguntasDaComunidade = [
-  { pergunta: 'onde eu aprendo javascript?', href: '/tecnologias/javascript' },
-  { pergunta: 'como eu monto meu currículo?', href: '/guia/curriculo' },
-  { pergunta: 'alguém pode me mentorar?', href: '/mentoria' },
-  { pergunta: 'meu código não funciona, e agora?', href: '/como-debugar' },
-  { pergunta: 'tem material da he4rt?', href: '/he4rt/4noobs' },
+const communityQuestions = [
+  { question: 'onde eu aprendo javascript?', href: '/tecnologias/javascript' },
+  { question: 'como eu monto meu currículo?', href: '/guia/curriculo' },
+  { question: 'alguém pode me mentorar?', href: '/mentoria' },
+  { question: 'meu código não funciona, e agora?', href: '/como-debugar' },
+  { question: 'tem material da he4rt?', href: '/he4rt/4noobs' },
 ]
 
-const painel = 'rounded-xl border border-metal-700 bg-metal-900'
+const panel = 'rounded-xl border border-metal-700 bg-metal-900'
 
-const comando = 'por onde eu começo?'
+const command = 'por onde eu começo?'
 
 export default function HomePage() {
   const terminalRef = useRef<HTMLElement>(null)
-  const movimentoBotao = useHoverMotion([{ press: { scale: 0.97 }, duration: 0.15 }])
-  const movimentoPergunta = useHoverMotion([{ target: '[data-hover-arrow]', hover: { x: 2 }, duration: 0.15 }])
+  const buttonMotion = useHoverMotion([{ press: { scale: 0.97 }, duration: 0.15 }])
+  const questionMotion = useHoverMotion([{ target: '[data-hover-arrow]', hover: { x: 2 }, duration: 0.15 }])
 
   useEntranceMotion(
     () => {
-      typewriter('[data-command]', comando.length, { delay: 0.3 })
+      typewriter('[data-command]', command.length, { delay: 0.3 })
       caretBlink('[data-caret]')
       fadeUp('[data-reply]', { delay: 1.6, duration: 0.42, ease: 'expo.out' })
     },
@@ -43,7 +43,7 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <section ref={terminalRef} className={painel}>
+      <section ref={terminalRef} className={panel}>
         <div className="flex items-center gap-2 border-b border-metal-700 px-4 py-3" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-metal-700" />
           <span className="h-2.5 w-2.5 rounded-full bg-metal-700" />
@@ -56,7 +56,7 @@ export default function HomePage() {
             <p className="font-mono text-lg md:text-2xl">
               <span className="text-steel-blue-light">$ </span>
               <span data-command className="inline-block whitespace-nowrap align-bottom">
-                {comando}
+                {command}
               </span>
               <span
                 data-caret
@@ -76,7 +76,7 @@ export default function HomePage() {
               <Link
                 to="/plano-de-estudos"
                 className="inline-flex rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground transition-[filter] hover:text-primary-foreground hover:no-underline hover:brightness-110"
-                {...movimentoBotao}
+                {...buttonMotion}
               >
                 Abrir o Plano de Estudos
               </Link>
@@ -84,9 +84,9 @@ export default function HomePage() {
           </div>
 
           <ul data-reply className="hidden space-y-1 font-mono text-[13px] text-metal-400 lg:block">
-            {garantias.map((garantia) => (
-              <li key={garantia}>
-                <span className="text-steel-blue-light">✓</span> {garantia}
+            {guarantees.map((guarantee) => (
+              <li key={guarantee}>
+                <span className="text-steel-blue-light">✓</span> {guarantee}
               </li>
             ))}
           </ul>
@@ -94,7 +94,7 @@ export default function HomePage() {
       </section>
 
       <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
-        <section className={cn(painel, 'p-6')}>
+        <section className={cn(panel, 'p-6')}>
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="m-0 text-lg font-semibold text-metal-100">Escolha uma tecnologia</h2>
             <Link
@@ -119,19 +119,19 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className={cn(painel, 'p-6')}>
+        <section className={cn(panel, 'p-6')}>
           <h2 className="m-0 text-lg font-semibold text-metal-100">Outras perguntas de toda semana</h2>
           <ul className="mt-3">
-            {perguntasDaComunidade.map(({ pergunta, href }) => (
+            {communityQuestions.map(({ question, href }) => (
               <li key={href}>
                 <Link
                   to={href}
                   className="group flex items-center justify-between gap-3 border-b border-dashed border-metal-700 py-2.5 font-mono text-[13px] text-metal-400 hover:text-metal-100 hover:no-underline"
-                  {...movimentoPergunta}
+                  {...questionMotion}
                 >
                   <span>
                     <span className="text-steel-blue-light">$ </span>
-                    {pergunta}
+                    {question}
                   </span>
                   <ChevronRight data-hover-arrow className="h-4 w-4 shrink-0 group-hover:text-primary" />
                 </Link>
