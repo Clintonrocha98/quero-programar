@@ -1,6 +1,6 @@
 import { BookOpen } from 'lucide-react'
 import TechnologyCard from '@/components/technology-card'
-import { categorias4Noobs } from '@/data/4noobs'
+import { fourNoobsCategories } from '@/data/4noobs'
 
 export default function FourNoobsPage() {
   return (
@@ -17,14 +17,14 @@ export default function FourNoobsPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {Object.entries(categorias4Noobs).map(([id, categoria]) => (
+        {Object.entries(fourNoobsCategories).map(([id, category]) => (
           <TechnologyCard
             key={id}
             language={{
               id,
-              name: categoria.titulo,
-              description: categoria.descricao,
-              color: categoria.cor,
+              name: category.title,
+              description: category.description,
+              color: category.color,
               url: `/he4rt/4noobs/${id}`,
             }}
           />

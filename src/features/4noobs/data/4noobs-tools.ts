@@ -1,6 +1,6 @@
 import type { Section } from '@/types/content'
 
-export const secoesFerramentas: Section[] = [
+export const toolSections: Section[] = [
   {
     title: 'Ferramentas',
     intro: 'O dia a dia de todo programador exige domínio de diversas ferramentas que facilitam o trabalho.',

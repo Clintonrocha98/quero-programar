@@ -1,4 +1,4 @@
-import { categorias4Noobs, ehCategoria4Noobs } from '@/data/4noobs'
+import { fourNoobsCategories, isFourNoobsCategory } from '@/data/4noobs'
 import { ehTecnologia, tecnologias } from '@/data/tecnologias'
 import { isSystemDesignTopic, systemDesignTopics } from '@/data/system-design'
 import seoData from '@/data/seo.json'
@@ -60,11 +60,11 @@ export function resolverSeo(pathname: string): SeoMeta {
   }
 
   const idCategoria = extrairId(rota, '/he4rt/4noobs/')
-  if (idCategoria && ehCategoria4Noobs(idCategoria)) {
-    const categoria = categorias4Noobs[idCategoria]
+  if (idCategoria && isFourNoobsCategory(idCategoria)) {
+    const categoria = fourNoobsCategories[idCategoria]
     return {
-      titulo: `${categoria.titulo} 4Noobs`,
-      descricao: categoria.descricao,
+      titulo: `${categoria.title} 4Noobs`,
+      descricao: categoria.description,
       secao: 'He4rt 4Noobs',
     }
   }

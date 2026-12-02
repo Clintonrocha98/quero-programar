@@ -1,6 +1,6 @@
 import type { Section } from '@/types/content'
 
-export const secoesFrameworks: Section[] = [
+export const frameworkSections: Section[] = [
   {
     title: 'Frameworks e Bibliotecas',
     intro: 'Domine as ferramentas que aceleram o desenvolvimento e são padrão no mercado de trabalho.',

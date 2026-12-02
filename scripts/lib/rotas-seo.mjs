@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { categorias4Noobs } from '../../src/data/4noobs.ts'
+import { fourNoobsCategories } from '../../src/data/4noobs.ts'
 import { systemDesignTopics } from '../../src/data/system-design.ts'
 import { tecnologias } from '../../src/data/tecnologias.ts'
 
@@ -49,10 +49,10 @@ export function listarRotas() {
     secao: 'Tecnologias',
   }))
 
-  const rotasCategorias = Object.entries(categorias4Noobs).map(([id, categoria]) => ({
+  const rotasCategorias = Object.entries(fourNoobsCategories).map(([id, categoria]) => ({
     caminho: `/he4rt/4noobs/${id}`,
-    titulo: `${categoria.titulo} 4Noobs`,
-    descricao: categoria.descricao,
+    titulo: `${categoria.title} 4Noobs`,
+    descricao: categoria.description,
     secao: 'He4rt 4Noobs',
   }))
 

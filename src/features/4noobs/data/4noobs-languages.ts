@@ -1,6 +1,6 @@
 import type { Section } from '@/types/content'
 
-export const secoesLinguagens: Section[] = [
+export const languageSections: Section[] = [
   {
     title: 'Linguagens de Programação',
     intro: 'Aprenda as bases da programação com estes cursos completos de diversas linguagens.',

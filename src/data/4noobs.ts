@@ -1,60 +1,60 @@
-// scripts/lib/rotas-seo.mjs importa este arquivo no Node, sem o alias @/. Use só dado e `import type`.
-interface Categoria4Noobs {
-  titulo: string
-  descricao: string
-  cor: string
+// scripts/lib/rotas-seo.mjs imports this file in Node, without the @/ alias. Use only data and `import type`.
+interface FourNoobsCategory {
+  title: string
+  description: string
+  color: string
 }
 
-export const categorias4Noobs = {
+export const fourNoobsCategories = {
   linguagens: {
-    titulo: 'Linguagens',
-    descricao: 'Repositórios de linguagens de programação desenvolvidos pela comunidade.',
-    cor: 'bg-blue-500',
+    title: 'Linguagens',
+    description: 'Repositórios de linguagens de programação desenvolvidos pela comunidade.',
+    color: 'bg-blue-500',
   },
   frameworks: {
-    titulo: 'Frameworks e Bibliotecas',
-    descricao: 'Repositórios sobre frameworks e bibliotecas criados pela comunidade.',
-    cor: 'bg-green-500',
+    title: 'Frameworks e Bibliotecas',
+    description: 'Repositórios sobre frameworks e bibliotecas criados pela comunidade.',
+    color: 'bg-green-500',
   },
   ferramentas: {
-    titulo: 'Ferramentas',
-    descricao: 'Repositórios sobre ferramentas do dia a dia criados pela comunidade.',
-    cor: 'bg-orange-500',
+    title: 'Ferramentas',
+    description: 'Repositórios sobre ferramentas do dia a dia criados pela comunidade.',
+    color: 'bg-orange-500',
   },
   'banco-de-dados': {
-    titulo: 'Bancos de Dados',
-    descricao: 'Repositórios de bancos de dados da comunidade para você aprender como modelar informações.',
-    cor: 'bg-indigo-500',
+    title: 'Bancos de Dados',
+    description: 'Repositórios de bancos de dados da comunidade para você aprender como modelar informações.',
+    color: 'bg-indigo-500',
   },
   'sistemas-operacionais': {
-    titulo: 'Sistemas Operacionais',
-    descricao: 'Repositórios com tutoriais e dicas sobre sistemas operacionais mantidos pela comunidade.',
-    cor: 'bg-stone-500',
+    title: 'Sistemas Operacionais',
+    description: 'Repositórios com tutoriais e dicas sobre sistemas operacionais mantidos pela comunidade.',
+    color: 'bg-stone-500',
   },
   design: {
-    titulo: 'Design',
-    descricao: 'Repositórios voltados para a área de design focados no desenvolvedor.',
-    cor: 'bg-pink-500',
+    title: 'Design',
+    description: 'Repositórios voltados para a área de design focados no desenvolvedor.',
+    color: 'bg-pink-500',
   },
   paradigmas: {
-    titulo: 'Paradigmas',
-    descricao: 'Repositórios sobre conceitos bases e paradigmas de programação.',
-    cor: 'bg-purple-500',
+    title: 'Paradigmas',
+    description: 'Repositórios sobre conceitos bases e paradigmas de programação.',
+    color: 'bg-purple-500',
   },
   diversos: {
-    titulo: 'Diversos',
-    descricao: 'Repositórios de temas diversos que compõem a cultura do desenvolvimento.',
-    cor: 'bg-yellow-500',
+    title: 'Diversos',
+    description: 'Repositórios de temas diversos que compõem a cultura do desenvolvimento.',
+    color: 'bg-yellow-500',
   },
   certificacoes: {
-    titulo: 'Certificações',
-    descricao: 'Repositórios com estudos preparatórios para as principais certificações.',
-    cor: 'bg-cyan-500',
+    title: 'Certificações',
+    description: 'Repositórios com estudos preparatórios para as principais certificações.',
+    color: 'bg-cyan-500',
   },
-} satisfies Record<string, Categoria4Noobs>
+} satisfies Record<string, FourNoobsCategory>
 
-export type IdCategoria4Noobs = keyof typeof categorias4Noobs
+export type FourNoobsCategoryId = keyof typeof fourNoobsCategories
 
-export function ehCategoria4Noobs(id: string): id is IdCategoria4Noobs {
-  return Object.prototype.hasOwnProperty.call(categorias4Noobs, id)
+export function isFourNoobsCategory(id: string): id is FourNoobsCategoryId {
+  return Object.prototype.hasOwnProperty.call(fourNoobsCategories, id)
 }

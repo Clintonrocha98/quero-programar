@@ -1,6 +1,6 @@
 import type { Section } from '@/types/content'
 
-export const secoesDiversos: Section[] = [
+export const miscSections: Section[] = [
   {
     title: 'Diversos',
     intro: 'Materiais sobre outras disciplinas fundamentais que completam o conhecimento de quem programa.',
