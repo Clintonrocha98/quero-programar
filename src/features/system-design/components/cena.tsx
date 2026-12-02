@@ -1,7 +1,13 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { BaseEntidade, CONTORNO, FormaEntidade, Pilula } from '@/features/system-design/components/formas-isometricas'
+import {
+  BaseEntidade,
+  CONTORNO,
+  FONTE_PILULA,
+  FormaEntidade,
+  Pilula,
+} from '@/features/system-design/components/formas-isometricas'
 import { MetricasCena } from '@/features/system-design/components/metricas-cena'
 import { useCenaMotion } from '@/features/system-design/hooks/use-cena-motion'
 import { usePassoCena } from '@/features/system-design/hooks/use-passo-cena'
@@ -19,6 +25,34 @@ import type { Cena as DadosCena, TipoTrecho } from '@/features/system-design/typ
 
 const LARGURA_GRADE = 2 * projetar([1, 0]).x
 const ALTURA_GRADE = UNIDADE
+const MENOR_FONTE_DA_PILULA_NA_TELA = 11.5
+const FOLGA_DA_BORDA = 8
+
+/**
+ * Numa tela estreita a cena encolhe e a pílula cresce na mesma medida, para o texto
+ * não ficar menor que MENOR_FONTE_DA_PILULA_NA_TELA. Uma pílula maior pode passar da
+ * borda da cena: ela anda para dentro na horizontal.
+ */
+function ajustarPilulas(svg: SVGSVGElement) {
+  const { width, height } = svg.viewBox.baseVal
+  const quadro = svg.getBoundingClientRect()
+
+  if (!width || !height) {
+    return
+  }
+
+  const escalaDaCena = Math.min(quadro.width / width, quadro.height / height)
+  const escalaDaPilula = Math.max(1, MENOR_FONTE_DA_PILULA_NA_TELA / (FONTE_PILULA * escalaDaCena))
+  svg.style.setProperty('--escala-pilula', String(escalaDaPilula))
+
+  svg.querySelectorAll<SVGGElement>('[data-scene-pilula] > g').forEach((pilula) => {
+    pilula.style.translate = ''
+    const caixa = pilula.getBoundingClientRect()
+    const paraDireita = Math.max(0, quadro.left + FOLGA_DA_BORDA - caixa.left)
+    const paraEsquerda = Math.max(0, caixa.right + FOLGA_DA_BORDA - quadro.right)
+    pilula.style.translate = `${(paraDireita - paraEsquerda) / escalaDaCena}px`
+  })
+}
 
 const corDoTrecho: Record<TipoTrecho, { texto: string; fundo: string; legenda: string }> = {
   requisicao: { texto: 'text-amber-accent', fundo: 'bg-amber-accent', legenda: 'requisição' },
@@ -32,6 +66,7 @@ interface CenaProps {
 
 export function Cena({ cena, aoTerminar }: CenaProps) {
   const ref = useRef<HTMLElement>(null)
+  const svgRef = useRef<SVGSVGElement>(null)
   const total = cena.passos.length
   const { indice, avancar, voltar } = usePassoCena(total)
 
@@ -57,6 +92,18 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
   useEffect(() => {
     if (ehUltimo) aoTerminar()
   }, [ehUltimo, aoTerminar])
+
+  useEffect(() => {
+    const svg = svgRef.current
+
+    if (!svg) {
+      return
+    }
+
+    const observador = new ResizeObserver(() => ajustarPilulas(svg))
+    observador.observe(svg)
+    return () => observador.disconnect()
+  }, [])
 
   const usarTeclado = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === ' ' && event.target === event.currentTarget) {
@@ -85,7 +132,7 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
       aria-label="Cena passo a passo. Use as setas do teclado para mudar de passo e Espaço para pausar."
       className="relative h-full w-full scroll-mt-20 overflow-hidden rounded-xl border border-metal-700 bg-metal-900 outline-none focus-visible:ring-2 focus-visible:ring-steel-blue"
     >
-      <svg viewBox={viewBoxDaCena(cena)} className="h-full w-full" role="img" aria-label={passo.titulo}>
+      <svg ref={svgRef} viewBox={viewBoxDaCena(cena)} className="h-full w-full" role="img" aria-label={passo.titulo}>
         <defs>
           <pattern id="grade-isometrica" width={LARGURA_GRADE} height={ALTURA_GRADE} patternUnits="userSpaceOnUse">
             <path

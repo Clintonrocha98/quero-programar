@@ -158,7 +158,7 @@ export function PainelTopico({ slug, conteudo }: PainelTopicoProps) {
             onClick={() => setAtiva(aba.id)}
             onKeyDown={(evento) => navegarPorTeclado(evento, posicao)}
             className={cn(
-              'whitespace-nowrap rounded-md px-2.5 py-1.5 transition-colors',
+              'whitespace-nowrap rounded-md px-2 py-1.5 transition-colors',
               ativa === aba.id ? 'bg-metal-800 text-metal-100' : 'text-metal-400 hover:text-metal-100',
             )}
           >

@@ -2,10 +2,12 @@ import type { ReactNode } from 'react'
 import { Box, Cog, Globe, Shuffle, type LucideIcon } from 'lucide-react'
 import { UNIDADE, projetar } from '@/features/system-design/lib/system-design-cena'
 import type { TipoEntidade } from '@/features/system-design/types/system-design'
+import { cn } from '@/lib/utils'
 
 export const CONTORNO = '#0b0e12'
 const ESPESSURA = 2.2
 const ESCALA_FACE = 40
+export const FONTE_PILULA = 12.5
 
 interface Cores {
   topo: string
@@ -309,7 +311,12 @@ export function Pilula({ x, y, texto, destaque = false }: { x: number; y: number
   const largura = texto.length * 7.4 + 22
 
   return (
-    <g>
+    <g
+      className={cn(
+        '[scale:var(--escala-pilula,1)] [transform-box:fill-box]',
+        destaque ? 'origin-bottom' : 'origin-top',
+      )}
+    >
       <rect
         x={x - largura / 2}
         y={y - 13}
@@ -320,7 +327,14 @@ export function Pilula({ x, y, texto, destaque = false }: { x: number; y: number
         stroke={CONTORNO}
         strokeWidth={2}
       />
-      <text x={x} y={y + 4.5} textAnchor="middle" fill={CONTORNO} className="font-mono text-[12.5px] font-semibold">
+      <text
+        x={x}
+        y={y + 4.5}
+        textAnchor="middle"
+        fill={CONTORNO}
+        fontSize={FONTE_PILULA}
+        className="font-mono font-semibold"
+      >
         {texto}
       </text>
     </g>

@@ -85,7 +85,7 @@ export default function SystemDesignTopico() {
           </div>
         </header>
 
-        <div className="flex min-h-0 flex-1 flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="flex min-h-0 flex-1 flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_440px]">
           <div className="contents lg:flex lg:min-h-0 lg:flex-col lg:gap-3">
             <div className="h-[40%] min-h-0 shrink-0 lg:h-auto lg:flex-1 lg:shrink">
               <Cena key={slug} cena={cena} aoTerminar={() => marcarTopicoLido(slug)} />
