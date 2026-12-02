@@ -64,11 +64,11 @@ export const dadosRequisicao: DadosTopico = {
   ],
   cena: definirCena({
     entidades: {
-      navegador: { rotulo: 'Navegador', tipo: 'cliente', x: 70, y: 220 },
-      dns: { rotulo: 'DNS', tipo: 'dns', x: 70, y: 80 },
-      balanceador: { rotulo: 'Load balancer', tipo: 'balanceador', x: 215, y: 220 },
-      servidor: { rotulo: 'Servidor', tipo: 'servidor', x: 360, y: 220 },
-      banco: { rotulo: 'Banco', tipo: 'banco', x: 360, y: 80 },
+      navegador: { rotulo: 'Navegador', tipo: 'cliente', g: [0, 4.5] },
+      dns: { rotulo: 'DNS', tipo: 'dns', g: [0, 0.8] },
+      balanceador: { rotulo: 'Load balancer', tipo: 'balanceador', g: [3.5, 4.5] },
+      servidor: { rotulo: 'Servidor', tipo: 'servidor', g: [3.5, 1] },
+      banco: { rotulo: 'Banco', tipo: 'banco', g: [3.5, -2.5] },
     },
     conexoes: {
       'navegador-dns': { de: 'navegador', para: 'dns' },
@@ -177,7 +177,7 @@ export const dadosRequisicao: DadosTopico = {
           'balanceador-servidor',
           'servidor-banco',
         ],
-        fluxos: [{ rota: ['servidor', 'balanceador', 'navegador'] }],
+        fluxos: [{ rota: ['servidor', 'balanceador', 'navegador'], resposta: true }],
         metricas: [
           { rotulo: 'DNS', valor: '30 ms' },
           { rotulo: 'Conexão', valor: '60 ms' },

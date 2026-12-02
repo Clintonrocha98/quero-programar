@@ -76,11 +76,11 @@ export const dadosSincrono: DadosTopico = {
   ],
   cena: definirCena({
     entidades: {
-      cliente: { rotulo: 'Navegador', tipo: 'cliente', x: 60, y: 160 },
-      pedidos: { rotulo: 'API de pedidos', tipo: 'servidor', x: 210, y: 160 },
-      pagamento: { rotulo: 'Pagamento', tipo: 'servico', x: 400, y: 50 },
-      estoque: { rotulo: 'Estoque', tipo: 'servico', x: 400, y: 160 },
-      email: { rotulo: 'E-mail', tipo: 'servico', x: 400, y: 250 },
+      cliente: { rotulo: 'Navegador', tipo: 'cliente', g: [0, 3.5] },
+      pedidos: { rotulo: 'API de pedidos', tipo: 'servidor', g: [3.5, 3.5] },
+      pagamento: { rotulo: 'Pagamento', tipo: 'servico', g: [3.5, 0] },
+      estoque: { rotulo: 'Estoque', tipo: 'servico', g: [7, 3.5] },
+      email: { rotulo: 'E-mail', tipo: 'servico', g: [3.5, 7] },
     },
     conexoes: {
       'cliente-pedidos': { de: 'cliente', para: 'pedidos' },

@@ -3,7 +3,13 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useCenaMotion } from '@/features/system-design/hooks/use-cena-motion'
 import { usePassoCena } from '@/features/system-design/hooks/use-passo-cena'
-import { conexoesAtivas, mudancasDoPasso, setasDoPasso } from '@/features/system-design/lib/system-design-cena'
+import {
+  conexoesAtivas,
+  mudancasDoPasso,
+  projetar,
+  setasDoPasso,
+  viewBoxDaCena,
+} from '@/features/system-design/lib/system-design-cena'
 import type { Cena as DadosCena, TipoEntidade } from '@/features/system-design/types/system-design'
 
 const LARGURA_NO = 96
@@ -69,10 +75,12 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
     >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="space-y-4">
-          <svg viewBox="0 0 480 300" className="h-auto w-full" role="img" aria-label={passo.titulo}>
+          <svg viewBox={viewBoxDaCena(cena)} className="h-auto w-full" role="img" aria-label={passo.titulo}>
             {Object.entries(cena.conexoes).map(([id, conexao]) => {
-              const de = cena.entidades[conexao.de]
-              const para = cena.entidades[conexao.para]
+              const entidadeDe = cena.entidades[conexao.de]
+              const entidadePara = cena.entidades[conexao.para]
+              const de = entidadeDe && projetar(entidadeDe.g)
+              const para = entidadePara && projetar(entidadePara.g)
 
               return (
                 de &&
@@ -115,12 +123,13 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
 
             {Object.entries(cena.entidades).map(([id, entidade]) => {
               const rotulo = passo.rotulos?.[id]
+              const { x, y } = projetar(entidade.g)
 
               return (
                 <g key={id} data-scene-item={id}>
                   <rect
-                    x={entidade.x - LARGURA_NO / 2}
-                    y={entidade.y - ALTURA_NO / 2}
+                    x={x - LARGURA_NO / 2}
+                    y={y - ALTURA_NO / 2}
                     width={LARGURA_NO}
                     height={ALTURA_NO}
                     rx={8}
@@ -128,8 +137,8 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
                     className={cn('fill-metal-850', bordaPorTipo[entidade.tipo])}
                   />
                   <text
-                    x={entidade.x}
-                    y={entidade.y}
+                    x={x}
+                    y={y}
                     textAnchor="middle"
                     dominantBaseline="central"
                     className="fill-metal-100 text-[13px] font-medium"
@@ -138,8 +147,8 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
                   </text>
                   {rotulo && (
                     <text
-                      x={entidade.x}
-                      y={entidade.y + ALTURA_NO / 2 + 15}
+                      x={x}
+                      y={y + ALTURA_NO / 2 + 15}
                       textAnchor="middle"
                       strokeWidth={4}
                       paintOrder="stroke"

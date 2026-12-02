@@ -1,6 +1,7 @@
 import { useRef, type RefObject } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from '@/lib/gsap'
+import { projetar } from '@/features/system-design/lib/system-design-cena'
 import type { Cena } from '@/features/system-design/types/system-design'
 
 interface CenaMotionConfig {
@@ -49,7 +50,7 @@ function animarFluxos(cena: Cena, indice: number) {
   const fluxos = cena.passos[indice]?.fluxos ?? []
 
   fluxos.forEach((fluxo, posicao) => {
-    const ida = fluxo.rota.flatMap((id) => cena.entidades[id] ?? [])
+    const ida = fluxo.rota.flatMap((id) => cena.entidades[id] ?? []).map((entidade) => projetar(entidade.g))
     const [inicio, ...resto] = fluxo.idaEVolta ? [...ida, ...ida.slice(0, -1).reverse()] : ida
 
     if (!inicio) {

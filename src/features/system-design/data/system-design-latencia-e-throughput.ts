@@ -58,10 +58,10 @@ export const dadosLatencia: DadosTopico = {
   ],
   cena: definirCena({
     entidades: {
-      usuarios: { rotulo: 'Usuários', tipo: 'cliente', x: 60, y: 210 },
-      espera: { rotulo: 'Espera', tipo: 'fila', x: 155, y: 75 },
-      servidor: { rotulo: 'Servidor', tipo: 'servidor', x: 250, y: 210 },
-      banco: { rotulo: 'Banco', tipo: 'banco', x: 420, y: 210 },
+      usuarios: { rotulo: 'Usuários', tipo: 'cliente', g: [0, 4] },
+      espera: { rotulo: 'Espera', tipo: 'fila', g: [3.5, 0.5] },
+      servidor: { rotulo: 'Servidor', tipo: 'servidor', g: [3.5, 4] },
+      banco: { rotulo: 'Banco', tipo: 'banco', g: [7, 4] },
     },
     conexoes: {
       'usuarios-servidor': { de: 'usuarios', para: 'servidor' },

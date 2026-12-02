@@ -1,4 +1,4 @@
-import type { Cena, Conexao, Entidade, Passo } from '@/features/system-design/types/system-design'
+import type { Cena, Conexao, Entidade, Fluxo, Passo, TipoTrecho } from '@/features/system-design/types/system-design'
 
 interface DefinicaoCena<E extends string, C extends string> {
   entidades: Record<E, Entidade>
@@ -34,6 +34,67 @@ export function mudancasDoPasso(cena: Cena, indice: number): MudancaPasso[] {
   ]
 }
 
+export const UNIDADE = 56
+
+const COSSENO_ISOMETRICO = 0.866
+
+export function projetar(g: [number, number], altura = 0): { x: number; y: number } {
+  const [gx, gy] = g
+
+  return {
+    x: (gx - gy) * COSSENO_ISOMETRICO * UNIDADE,
+    y: (gx + gy) * 0.5 * UNIDADE - altura * UNIDADE,
+  }
+}
+
+const MARGEM_LATERAL = 120
+const MARGEM_SUPERIOR = 180
+const MARGEM_INFERIOR = 100
+
+export function viewBoxDaCena(cena: Cena): string {
+  const pontos = Object.values(cena.entidades).map((entidade) => projetar(entidade.g))
+  const xs = pontos.map((ponto) => ponto.x)
+  const ys = pontos.map((ponto) => ponto.y)
+  const minX = Math.min(...xs) - MARGEM_LATERAL
+  const minY = Math.min(...ys) - MARGEM_SUPERIOR
+  const largura = Math.max(...xs) + MARGEM_LATERAL - minX
+  const altura = Math.max(...ys) + MARGEM_INFERIOR - minY
+
+  return `${minX} ${minY} ${largura} ${altura}`
+}
+
+export interface Trecho<E extends string = string> {
+  de: E
+  para: E
+  tipo: TipoTrecho
+}
+
+export function trechosDoFluxo<E extends string>(fluxo: Fluxo<E>): Trecho<E>[] {
+  const ida = fluxo.rota.slice(1).map((para, posicao) => [fluxo.rota[posicao] ?? para, para] as const)
+  const vistos = new Set<string>()
+
+  const trechos = ida.map(([de, para]): Trecho<E> => {
+    const ehResposta = fluxo.resposta === true || vistos.has(`${para}>${de}`)
+    vistos.add(`${de}>${para}`)
+
+    return { de, para, tipo: ehResposta ? 'resposta' : 'requisicao' }
+  })
+
+  if (!fluxo.idaEVolta) {
+    return trechos
+  }
+
+  const volta = [...trechos].reverse().map(({ de, para }): Trecho<E> => ({ de: para, para: de, tipo: 'resposta' }))
+
+  return [...trechos, ...volta]
+}
+
+export function partesDaMetrica(valor: string): { numero: number; sufixo: string } | null {
+  const partes = /^(\d+)(.*)$/.exec(valor)
+
+  return partes ? { numero: Number(partes[1]), sufixo: partes[2] ?? '' } : null
+}
+
 export interface Seta {
   chave: string
   x: number
@@ -44,12 +105,14 @@ export interface Seta {
 const AFASTAMENTO_SETA = 7
 
 function setaEntre(de: Entidade, para: Entidade, chave: string): Seta {
-  const angulo = Math.atan2(para.y - de.y, para.x - de.x)
+  const origem = projetar(de.g)
+  const destino = projetar(para.g)
+  const angulo = Math.atan2(destino.y - origem.y, destino.x - origem.x)
 
   return {
     chave,
-    x: (de.x + para.x) / 2 + Math.sin(angulo) * AFASTAMENTO_SETA,
-    y: (de.y + para.y) / 2 - Math.cos(angulo) * AFASTAMENTO_SETA,
+    x: (origem.x + destino.x) / 2 + Math.sin(angulo) * AFASTAMENTO_SETA,
+    y: (origem.y + destino.y) / 2 - Math.cos(angulo) * AFASTAMENTO_SETA,
     angulo: (angulo * 180) / Math.PI,
   }
 }
@@ -59,20 +122,15 @@ export function setasDoPasso(cena: Cena, indice: number): Seta[] {
   const setas = new Map<string, Seta>()
 
   for (const fluxo of cena.passos[indice]?.fluxos ?? []) {
-    fluxo.rota.slice(1).forEach((para, posicao) => {
-      const de = fluxo.rota[posicao] ?? para
-      const trechos = fluxo.idaEVolta ? [[de, para] as const, [para, de] as const] : [[de, para] as const]
+    for (const { de, para } of trechosDoFluxo(fluxo)) {
+      const chave = `${de}>${para}`
+      const entidadeOrigem = cena.entidades[de]
+      const entidadeDestino = cena.entidades[para]
 
-      for (const [origem, destino] of trechos) {
-        const chave = `${origem}>${destino}`
-        const entidadeOrigem = cena.entidades[origem]
-        const entidadeDestino = cena.entidades[destino]
-
-        if (entidadeOrigem && entidadeDestino && !setas.has(chave)) {
-          setas.set(chave, setaEntre(entidadeOrigem, entidadeDestino, chave))
-        }
+      if (entidadeOrigem && entidadeDestino && !setas.has(chave)) {
+        setas.set(chave, setaEntre(entidadeOrigem, entidadeDestino, chave))
       }
-    })
+    }
   }
 
   return [...setas.values()]

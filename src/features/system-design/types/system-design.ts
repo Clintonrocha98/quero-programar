@@ -6,8 +6,7 @@ export type TipoEntidade = 'cliente' | 'dns' | 'balanceador' | 'servidor' | 'ser
 export interface Entidade {
   rotulo: string
   tipo: TipoEntidade
-  x: number
-  y: number
+  g: [number, number]
 }
 
 export interface Conexao<E extends string = string> {
@@ -18,7 +17,10 @@ export interface Conexao<E extends string = string> {
 export interface Fluxo<E extends string = string> {
   rota: [E, E, ...E[]]
   idaEVolta?: boolean
+  resposta?: true
 }
+
+export type TipoTrecho = 'requisicao' | 'resposta'
 
 export interface Metrica {
   rotulo: string

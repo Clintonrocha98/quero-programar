@@ -102,12 +102,12 @@ export const dadosAssincrono: DadosTopico = {
   ],
   cena: definirCena({
     entidades: {
-      cliente: { rotulo: 'Navegador', tipo: 'cliente', x: 56, y: 225 },
-      api: { rotulo: 'API', tipo: 'servidor', x: 184, y: 225 },
-      pagamento: { rotulo: 'Pagamento', tipo: 'servico', x: 184, y: 80 },
-      fila: { rotulo: 'Fila', tipo: 'fila', x: 312, y: 225 },
-      worker: { rotulo: 'Worker', tipo: 'worker', x: 430, y: 150 },
-      email: { rotulo: 'E-mail', tipo: 'servico', x: 430, y: 45 },
+      cliente: { rotulo: 'Navegador', tipo: 'cliente', g: [0, 4] },
+      api: { rotulo: 'API', tipo: 'servidor', g: [3.5, 4] },
+      pagamento: { rotulo: 'Pagamento', tipo: 'servico', g: [3.5, 0.5] },
+      fila: { rotulo: 'Fila', tipo: 'fila', g: [7, 4] },
+      worker: { rotulo: 'Worker', tipo: 'worker', g: [7, 0.5] },
+      email: { rotulo: 'E-mail', tipo: 'servico', g: [10.5, 0.5] },
     },
     conexoes: {
       'cliente-api': { de: 'cliente', para: 'api' },
@@ -146,7 +146,7 @@ export const dadosAssincrono: DadosTopico = {
         texto:
           'A API responde sem esperar o e-mail. A compra levou 325 ms, mesmo que o serviço de e-mail esteja lento ou fora do ar.',
         visiveis: ['cliente', 'api', 'pagamento', 'fila', 'cliente-api', 'api-pagamento', 'api-fila'],
-        fluxos: [{ rota: ['api', 'cliente'] }],
+        fluxos: [{ rota: ['api', 'cliente'], resposta: true }],
         rotulos: { fila: '1 mensagem', cliente: 'compra confirmada' },
         metricas: [{ rotulo: 'Resposta', valor: '325 ms' }],
       },
