@@ -90,7 +90,7 @@ export function trechosDoFluxo<E extends string>(fluxo: Fluxo<E>): Trecho<E>[] {
 }
 
 export function partesDaMetrica(valor: string): { numero: number; sufixo: string } | null {
-  const partes = /^(\d+)(?![.,]\d)(.*)$/.exec(valor)
+  const partes = /^(\d+)(?!\d|[.,]\d)(.*)$/.exec(valor)
 
   return partes ? { numero: Number(partes[1]), sufixo: partes[2] ?? '' } : null
 }
