@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from 'react'
+import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { ResourceCard } from '@/components/resource-card'
@@ -92,6 +92,50 @@ export function PainelTopico({ slug, conteudo }: PainelTopicoProps) {
     )
   })()
 
+  const paineis: Record<IdAba, ReactNode> = {
+    passo: <AbaPasso slug={slug} conteudo={conteudo} />,
+    codigo: (
+      <div className={prosa}>
+        <Codigo />
+      </div>
+    ),
+    'mundo-real': (
+      <div className={prosa}>
+        <MundoReal />
+      </div>
+    ),
+    'trade-offs': (
+      <div className={prosa}>
+        <TradeOffs />
+      </div>
+    ),
+    quiz: <Questionario key={slug} perguntas={questionario} />,
+    aprofundar: (
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 gap-4">
+          {recursos.map((uso) => (
+            <ResourceCard key={uso.recurso} {...uso} />
+          ))}
+        </div>
+        {proximo && (
+          <nav aria-label="Próximo tópico" className="border-t border-metal-800 pt-4">
+            <Link
+              to={`/system-design/${proximo}`}
+              className="group flex flex-col gap-1 rounded-lg border border-metal-700 bg-metal-900/50 p-4 transition-colors hover:border-metal-500 hover:no-underline"
+            >
+              <span className="font-mono text-xs text-metal-400">Próximo</span>
+              <span className="inline-flex items-center gap-1 font-semibold text-metal-100 transition-colors group-hover:text-steel-blue-light">
+                {topicosSystemDesign[proximo].titulo}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="text-sm text-metal-300">{topicosSystemDesign[proximo].descricao}</span>
+            </Link>
+          </nav>
+        )}
+      </div>
+    ),
+  }
+
   return (
     <aside
       aria-label="Painel do tópico"
@@ -123,54 +167,18 @@ export function PainelTopico({ slug, conteudo }: PainelTopicoProps) {
         ))}
       </div>
 
-      <div
-        role="tabpanel"
-        id={`painel-${ativa}`}
-        aria-labelledby={`aba-${ativa}`}
-        className="min-h-0 flex-1 overflow-y-auto p-5"
-      >
-        {ativa === 'passo' && <AbaPasso slug={slug} conteudo={conteudo} />}
-        {ativa === 'codigo' && (
-          <div className={prosa}>
-            <Codigo />
-          </div>
-        )}
-        {ativa === 'mundo-real' && (
-          <div className={prosa}>
-            <MundoReal />
-          </div>
-        )}
-        {ativa === 'trade-offs' && (
-          <div className={prosa}>
-            <TradeOffs />
-          </div>
-        )}
-        {ativa === 'quiz' && <Questionario key={slug} perguntas={questionario} />}
-        {ativa === 'aprofundar' && (
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-4">
-              {recursos.map((uso) => (
-                <ResourceCard key={uso.recurso} {...uso} />
-              ))}
-            </div>
-            {proximo && (
-              <nav aria-label="Próximo tópico" className="border-t border-metal-800 pt-4">
-                <Link
-                  to={`/system-design/${proximo}`}
-                  className="group flex flex-col gap-1 rounded-lg border border-metal-700 bg-metal-900/50 p-4 transition-colors hover:border-metal-500 hover:no-underline"
-                >
-                  <span className="font-mono text-xs text-metal-400">Próximo</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-metal-100 transition-colors group-hover:text-steel-blue-light">
-                    {topicosSystemDesign[proximo].titulo}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span className="text-sm text-metal-300">{topicosSystemDesign[proximo].descricao}</span>
-                </Link>
-              </nav>
-            )}
-          </div>
-        )}
-      </div>
+      {abas.map((aba) => (
+        <div
+          key={aba.id}
+          role="tabpanel"
+          id={`painel-${aba.id}`}
+          aria-labelledby={`aba-${aba.id}`}
+          hidden={ativa !== aba.id}
+          className="min-h-0 flex-1 overflow-y-auto p-5"
+        >
+          {paineis[aba.id]}
+        </div>
+      ))}
 
       <div className="hidden shrink-0 gap-2 border-t border-metal-700 p-3 lg:flex">
         <button
