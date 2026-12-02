@@ -48,7 +48,7 @@ type ArcError<
   ? [NextStage<S, A>] extends [never]
     ? S extends 'start'
       ? 'the first step must be a context'
-      : `passo ${N['length']}: '${A}' não pode vir depois de '${S extends 'end' ? 'summary' : S}'`
+      : `step ${N['length']}: '${A}' cannot come after '${S extends 'end' ? 'summary' : S}'`
     : ArcError<R, NextStage<S, A>, [...N, unknown]>
   : S extends 'end'
     ? never
