@@ -1,33 +1,19 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { BaseEntidade, CONTORNO, FormaEntidade, Pilula } from '@/features/system-design/components/formas-isometricas'
 import { useCenaMotion } from '@/features/system-design/hooks/use-cena-motion'
 import { usePassoCena } from '@/features/system-design/hooks/use-passo-cena'
 import {
+  UNIDADE,
   conexoesAtivas,
-  mudancasDoPasso,
+  encaixesPorTipo,
   projetar,
   setasDoPasso,
   viewBoxDaCena,
 } from '@/features/system-design/lib/system-design-cena'
-import type { Cena as DadosCena, TipoEntidade } from '@/features/system-design/types/system-design'
+import type { Cena as DadosCena } from '@/features/system-design/types/system-design'
 
-const LARGURA_NO = 96
-const ALTURA_NO = 40
-
-const bordaPorTipo: Record<TipoEntidade, string> = {
-  cliente: 'stroke-steel-blue-light',
-  dns: 'stroke-cyan-accent',
-  balanceador: 'stroke-amber-accent',
-  servidor: 'stroke-metal-400',
-  servico: 'stroke-metal-400',
-  banco: 'stroke-emerald-accent',
-  fila: 'stroke-amber-accent',
-  worker: 'stroke-steel-blue-light',
-}
-
-const botaoPasso =
-  'inline-flex items-center gap-1 rounded-md border border-metal-700 px-3 py-1.5 text-sm text-metal-200 transition-colors hover:border-metal-500 hover:text-metal-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-metal-700'
+const LARGURA_GRADE = 2 * projetar([1, 0]).x
+const ALTURA_GRADE = UNIDADE
 
 interface CenaProps {
   cena: DadosCena
@@ -44,8 +30,9 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
   const passo = cena.passos[indice] ?? cena.passos[0]
   const ativas = conexoesAtivas(cena, indice)
   const setas = setasDoPasso(cena, indice)
-  const mudancas = mudancasDoPasso(cena, indice)
-  const ehPrimeiro = indice === 0
+  const entidadesDeTrasParaFrente = Object.entries(cena.entidades).sort(
+    ([, a], [, b]) => a.g[0] + a.g[1] - (b.g[0] + b.g[1]),
+  )
   const ehUltimo = indice === total - 1
 
   useEffect(() => {
@@ -71,146 +58,95 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
       tabIndex={0}
       onKeyDown={navegarPeloTeclado}
       aria-label="Cena passo a passo. Use as setas do teclado para mudar de passo."
-      className="scroll-mt-20 rounded-xl border border-metal-700 bg-metal-900 p-4 outline-none focus-visible:ring-2 focus-visible:ring-steel-blue sm:p-6"
+      className="h-full w-full scroll-mt-20 overflow-hidden rounded-xl border border-metal-700 bg-metal-900 outline-none focus-visible:ring-2 focus-visible:ring-steel-blue"
     >
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <div className="space-y-4">
-          <svg viewBox={viewBoxDaCena(cena)} className="h-auto w-full" role="img" aria-label={passo.titulo}>
-            {Object.entries(cena.conexoes).map(([id, conexao]) => {
-              const entidadeDe = cena.entidades[conexao.de]
-              const entidadePara = cena.entidades[conexao.para]
-              const de = entidadeDe && projetar(entidadeDe.g)
-              const para = entidadePara && projetar(entidadePara.g)
+      <svg viewBox={viewBoxDaCena(cena)} className="h-full w-full" role="img" aria-label={passo.titulo}>
+        <defs>
+          <pattern id="grade-isometrica" width={LARGURA_GRADE} height={ALTURA_GRADE} patternUnits="userSpaceOnUse">
+            <path
+              d={`M 0 0 L ${LARGURA_GRADE} ${ALTURA_GRADE} M 0 ${ALTURA_GRADE} L ${LARGURA_GRADE} 0`}
+              stroke="#252d39"
+              strokeWidth={1}
+            />
+          </pattern>
+        </defs>
+        <rect x={-4000} y={-4000} width={8000} height={8000} fill="url(#grade-isometrica)" />
 
-              return (
-                de &&
-                para && (
-                  <g key={id} data-scene-item={id}>
-                    <line
-                      x1={de.x}
-                      y1={de.y}
-                      x2={para.x}
-                      y2={para.y}
-                      strokeWidth={2}
-                      className={cn(
-                        'transition-[stroke] duration-300',
-                        ativas.has(id) ? 'stroke-steel-blue-light' : 'stroke-metal-600',
-                      )}
-                    />
-                  </g>
-                )
-              )
-            })}
+        {Object.entries(cena.conexoes).map(([id, conexao]) => {
+          const entidadeDe = cena.entidades[conexao.de]
+          const entidadePara = cena.entidades[conexao.para]
+          const de = entidadeDe && projetar(entidadeDe.g)
+          const para = entidadePara && projetar(entidadePara.g)
+          const ativa = ativas.has(id)
 
-            {setas.map((seta) => (
-              <polygon
-                key={seta.chave}
-                points="-5,-4 5,0 -5,4"
-                transform={`translate(${seta.x} ${seta.y}) rotate(${seta.angulo})`}
-                className="fill-steel-blue-light"
-              />
-            ))}
+          return (
+            de &&
+            para && (
+              <g key={id} data-scene-item={id}>
+                <path
+                  data-scene-traco={id}
+                  d={`M ${de.x} ${de.y} L ${para.x} ${para.y}`}
+                  fill="none"
+                  stroke={ativa ? '#e8e3d8' : '#3a4556'}
+                  strokeWidth={ativa ? 3 : 2}
+                  strokeDasharray={ativa ? undefined : '6 6'}
+                  strokeLinecap="round"
+                  className="transition-[stroke] duration-300"
+                />
+              </g>
+            )
+          )
+        })}
 
-            {(passo.fluxos ?? []).map((_, posicao) => (
-              <circle
-                key={`${passo.id}-${posicao}`}
-                data-scene-packet={posicao}
-                r={6}
-                opacity={0}
-                className="fill-cyan-accent"
-              />
-            ))}
+        {entidadesDeTrasParaFrente.map(([id, entidade]) => {
+          const rotulo = passo.rotulos?.[id]
+          const encaixe = encaixesPorTipo[entidade.tipo]
+          const { x, y } = projetar(entidade.g)
 
-            {Object.entries(cena.entidades).map(([id, entidade]) => {
-              const rotulo = passo.rotulos?.[id]
-              const { x, y } = projetar(entidade.g)
-
-              return (
-                <g key={id} data-scene-item={id}>
-                  <rect
-                    x={x - LARGURA_NO / 2}
-                    y={y - ALTURA_NO / 2}
-                    width={LARGURA_NO}
-                    height={ALTURA_NO}
-                    rx={8}
-                    strokeWidth={1.5}
-                    className={cn('fill-metal-850', bordaPorTipo[entidade.tipo])}
-                  />
-                  <text
-                    x={x}
-                    y={y}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    className="fill-metal-100 text-[13px] font-medium"
-                  >
-                    {entidade.rotulo}
-                  </text>
-                  {rotulo && (
-                    <text
-                      x={x}
-                      y={y + ALTURA_NO / 2 + 15}
-                      textAnchor="middle"
-                      strokeWidth={4}
-                      paintOrder="stroke"
-                      className="fill-cyan-accent stroke-metal-900 font-mono text-[11px]"
-                    >
-                      {rotulo}
-                    </text>
-                  )}
+          return (
+            <g key={id} data-scene-item={id}>
+              <g transform={`translate(${x} ${y})`}>
+                <BaseEntidade />
+                <g data-scene-no={id}>
+                  <FormaEntidade tipo={entidade.tipo} />
                 </g>
-              )
-            })}
-          </svg>
+                <g data-scene-pilula={id}>
+                  <Pilula x={0} y={encaixe.base} texto={entidade.rotulo} />
+                </g>
+                {rotulo && (
+                  <g data-scene-pilula={id}>
+                    <Pilula x={0} y={encaixe.topo} texto={rotulo} destaque />
+                  </g>
+                )}
+              </g>
+            </g>
+          )
+        })}
 
-          <div className="flex items-center justify-between gap-3">
-            <button type="button" className={botaoPasso} disabled={ehPrimeiro} onClick={voltar}>
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-              Voltar
-            </button>
-            <span className="font-mono text-xs text-metal-400 tabular-nums">
-              passo {indice + 1}/{total}
-            </span>
-            <button type="button" className={botaoPasso} disabled={ehUltimo} onClick={avancar}>
-              Avançar
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
+        {setas.map((seta) => (
+          <polygon
+            key={seta.chave}
+            points="-6,-5 6,0 -6,5"
+            transform={`translate(${seta.x} ${seta.y}) rotate(${seta.angulo})`}
+            fill="#e8e3d8"
+            stroke={CONTORNO}
+            strokeWidth={1.5}
+            strokeLinejoin="round"
+          />
+        ))}
 
-        <div className="space-y-4" aria-live="polite">
-          <h3 className="text-xl font-semibold text-metal-100">{passo.titulo}</h3>
-          <p className="leading-relaxed text-metal-300">{passo.texto}</p>
-
-          {mudancas.length > 0 && (
-            <ul className="flex flex-wrap gap-2 font-mono text-xs" aria-label="O que mudou na cena">
-              {mudancas.map((mudanca) => (
-                <li
-                  key={`${mudanca.sinal}${mudanca.rotulo}`}
-                  className={cn(
-                    'rounded border px-2 py-0.5',
-                    mudanca.sinal === '+'
-                      ? 'border-emerald-accent/30 text-emerald-accent'
-                      : 'border-rose-accent/30 text-rose-accent',
-                  )}
-                >
-                  {mudanca.sinal} {mudanca.rotulo}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {passo.metricas && passo.metricas.length > 0 && (
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border border-metal-700 bg-metal-950 p-3 font-mono text-sm">
-              {passo.metricas.map((metrica) => (
-                <div key={metrica.rotulo} className="flex flex-col">
-                  <dt className="text-xs text-metal-400">{metrica.rotulo}</dt>
-                  <dd className="text-metal-100 tabular-nums">{metrica.valor}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </div>
-      </div>
+        {(passo.fluxos ?? []).map((_, posicao) => (
+          <circle
+            key={`${passo.id}-${posicao}`}
+            data-scene-packet={posicao}
+            r={7}
+            opacity={0}
+            fill="#fbbf24"
+            stroke={CONTORNO}
+            strokeWidth={2}
+          />
+        ))}
+      </svg>
     </section>
   )
 }

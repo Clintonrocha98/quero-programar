@@ -1,4 +1,12 @@
-import type { Cena, Conexao, Entidade, Fluxo, Passo, TipoTrecho } from '@/features/system-design/types/system-design'
+import type {
+  Cena,
+  Conexao,
+  Entidade,
+  Fluxo,
+  Passo,
+  TipoEntidade,
+  TipoTrecho,
+} from '@/features/system-design/types/system-design'
 
 interface DefinicaoCena<E extends string, C extends string> {
   entidades: Record<E, Entidade>
@@ -45,6 +53,18 @@ export function projetar(g: [number, number], altura = 0): { x: number; y: numbe
     x: (gx - gy) * COSSENO_ISOMETRICO * UNIDADE,
     y: (gx + gy) * 0.5 * UNIDADE - altura * UNIDADE,
   }
+}
+
+/** `base` é o `y` da pílula do rótulo, embaixo da forma. `topo` é o da pílula do passo, em cima. */
+export const encaixesPorTipo: Record<TipoEntidade, { base: number; topo: number }> = {
+  cliente: { base: 70, topo: -72 },
+  dns: { base: 56, topo: -78 },
+  balanceador: { base: 62, topo: -60 },
+  servidor: { base: 60, topo: -96 },
+  servico: { base: 58, topo: -80 },
+  banco: { base: 48, topo: -106 },
+  fila: { base: 63, topo: -66 },
+  worker: { base: 58, topo: -80 },
 }
 
 const MARGEM_LATERAL = 120
