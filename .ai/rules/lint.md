@@ -18,7 +18,7 @@ O ESLint roda com `strictTypeChecked` e `stylisticTypeChecked`, e o `tsconfig.js
 
 ## Regras de arquitetura
 
-- As fronteiras de `.ai/guidelines/presentation/01-estrutura.md` e o import de `gsap` são patterns de `no-restricted-imports`, montados por `restringirImports`. O flat config não junta as opções de uma regra entre blocos: cada bloco passa a lista inteira.
+- As fronteiras de `.ai/guidelines/presentation/01-estrutura.md` e o import de `gsap` são patterns de `no-restricted-imports`, montados por `restrictImports`. O flat config não junta as opções de uma regra entre blocos: cada bloco passa a lista inteira.
 - Uma regra nova de import escrita em `.ai/` vira um pattern aqui na mesma mudança, com `regex` ancorado. O `group` segue a sintaxe do gitignore: `gsap` casaria também `@/lib/gsap`.
 
 ## Armadilhas ao corrigir um erro
