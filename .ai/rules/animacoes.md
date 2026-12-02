@@ -20,7 +20,7 @@ A ferramenta e o processo ficam em `.ai/guidelines/presentation/02-animacoes.md`
 
 - Liste as propriedades da transição CSS. Não use `transition-all`, `transition-transform` nem `transition-opacity`.
 - Não declare `keyframes` nem `animation` no `tailwind.config.js`.
-- As exceções são o feedback de carregamento (`animate-spin`, `animate-pulse` no `Skeleton`) e o arraste do dnd-kit (`transform` e `transition` em `src/features/curriculo/components/inline/inline-tags.tsx`), que a própria lib controla.
+- As exceções são o feedback de carregamento (`animate-spin`, `animate-pulse` no `Skeleton`) e o arraste do dnd-kit (`transform` e `transition` em `src/features/resume/components/inline/inline-tags.tsx`), que a própria lib controla.
 
 ## GSAP entra por `@/lib`
 

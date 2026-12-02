@@ -23,7 +23,7 @@ import SystemDesignTopic from '@/features/system-design/pages/system-design-topi
 import SystemDesignSidebar from '@/features/system-design/pages/system-design-sidebar'
 import { useSeo } from '@/app/hooks/use-seo'
 
-const CurriculoPage = lazy(() => import('@/features/curriculo/pages/curriculo'))
+const CurriculoPage = lazy(() => import('@/features/resume/pages/resume'))
 
 function LayoutQueroProgramar() {
   const { pathname } = useLocation()

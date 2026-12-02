@@ -30,7 +30,7 @@ interface ModeloCopiavelProps {
 }
 
 export function ModeloCopiavel({ modelo, abertoInicialmente = false, hidden = false }: ModeloCopiavelProps) {
-  const { copiado, erro, copiar } = useClipboard()
+  const { copied, error, copy } = useClipboard()
   const [aberto, setAberto] = useState(abertoInicialmente)
   const [abertoInicialmenteAnterior, setAbertoInicialmenteAnterior] = useState(abertoInicialmente)
   const [cortado, setCortado] = useState(false)
@@ -91,12 +91,12 @@ export function ModeloCopiavel({ modelo, abertoInicialmente = false, hidden = fa
         </div>
         <button
           type="button"
-          onClick={() => void copiar(modelo.texto)}
+          onClick={() => void copy(modelo.texto)}
           aria-label={`Copiar modelo: ${modelo.titulo}`}
           className="inline-flex w-fit flex-shrink-0 items-center gap-2 rounded-lg bg-steel-blue px-3 py-1.5 text-sm font-semibold text-metal-100 transition-colors hover:bg-steel-blue-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent"
         >
-          {copiado ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-          <span aria-live="polite">{copiado ? 'Copiado!' : erro ? 'Não foi possível copiar' : 'Copiar'}</span>
+          {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+          <span aria-live="polite">{copied ? 'Copiado!' : error ? 'Não foi possível copiar' : 'Copiar'}</span>
         </button>
       </header>
 

@@ -60,7 +60,7 @@ export function CodeBlock({
   maxHeight,
   ...props
 }: CodeBlockProps) {
-  const { copiado: copied, copiar } = useClipboard()
+  const { copied: copied, copy } = useClipboard()
 
   const style = maxHeight ? { maxHeight: typeof maxHeight === 'number' ? `${maxHeight}px` : maxHeight } : undefined
 
@@ -87,7 +87,7 @@ export function CodeBlock({
           <span className="text-xs font-medium uppercase text-metal-500">{language}</span>
           <button
             type="button"
-            onClick={() => void copiar(code)}
+            onClick={() => void copy(code)}
             className="rounded-md p-1.5 text-metal-400 transition-colors hover:bg-metal-800 hover:text-metal-200"
             aria-label={copied ? 'Copiado' : 'Copiar código'}
           >

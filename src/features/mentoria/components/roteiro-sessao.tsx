@@ -26,7 +26,7 @@ export function RoteiroSessao() {
   const [duracao, setDuracao] = useState<DuracaoSessao>(60)
   const [marcados, setMarcados] = useState<Record<string, boolean>>({})
   const [expandidos, setExpandidos] = useState<Record<string, boolean>>({})
-  const { copiado, erro, copiar } = useClipboard()
+  const { copied, error, copy } = useClipboard()
 
   const roteiro = roteiros.find((item) => item.id === roteiroId) ?? roteiros[0]
   const faixas = calcularFaixas(roteiro.blocos, duracao)
@@ -178,15 +178,15 @@ export function RoteiroSessao() {
           <p className="text-sm leading-relaxed text-metal-300 sm:max-w-xs sm:text-right">{ajudaRoteiro.copiar}</p>
           <button
             type="button"
-            onClick={() => void copiar(montarTextoRoteiro(roteiro, duracao))}
+            onClick={() => void copy(montarTextoRoteiro(roteiro, duracao))}
             className="inline-flex w-fit flex-shrink-0 items-center gap-2 rounded-lg bg-steel-blue px-4 py-2 text-sm font-semibold text-metal-100 transition-colors hover:bg-steel-blue-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent"
           >
-            {copiado ? (
+            {copied ? (
               <Check className="h-4 w-4" aria-hidden="true" />
             ) : (
               <Copy className="h-4 w-4" aria-hidden="true" />
             )}
-            <span aria-live="polite">{copiado ? 'Copiado!' : erro ? 'Não foi possível copiar' : 'Copiar roteiro'}</span>
+            <span aria-live="polite">{copied ? 'Copiado!' : error ? 'Não foi possível copiar' : 'Copiar roteiro'}</span>
           </button>
         </div>
       </div>
