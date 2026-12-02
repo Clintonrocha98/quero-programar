@@ -109,6 +109,40 @@ export function trechosDoFluxo<E extends string>(fluxo: Fluxo<E>): Trecho<E>[] {
   return [...trechos, ...volta]
 }
 
+export interface TrechoDoPasso extends Trecho {
+  chave: string
+  fluxo: number
+}
+
+export function trechosDoPasso(passo: Passo | undefined): TrechoDoPasso[] {
+  return (passo?.fluxos ?? []).flatMap((fluxo, posicao) =>
+    trechosDoFluxo(fluxo).map((trecho, ordem) => ({ ...trecho, fluxo: posicao, chave: `${posicao}-${ordem}` })),
+  )
+}
+
+export interface RotuloDePasso {
+  chave: string
+  entidade: string
+  texto: string
+}
+
+/** Uma pílula por par de entidade e texto: passos com o mesmo texto mostram a mesma pílula, sem piscar. */
+export function rotulosDaCena(cena: Cena): RotuloDePasso[] {
+  const rotulos = new Map<string, RotuloDePasso>()
+
+  for (const passo of cena.passos) {
+    for (const [entidade, texto] of Object.entries(passo.rotulos ?? {})) {
+      const par = `${entidade}\n${texto ?? ''}`
+
+      if (texto && !rotulos.has(par)) {
+        rotulos.set(par, { chave: `${entidade}-${rotulos.size}`, entidade, texto })
+      }
+    }
+  }
+
+  return [...rotulos.values()]
+}
+
 export function partesDaMetrica(valor: string): { numero: number; sufixo: string } | null {
   const partes = /^(\d+)(?!\d|[.,]\d)(.*)$/.exec(valor)
 

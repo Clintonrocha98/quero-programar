@@ -1,5 +1,8 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
+import { Pause, Play } from 'lucide-react'
+import { cn } from '@/lib/utils'
 import { BaseEntidade, CONTORNO, FormaEntidade, Pilula } from '@/features/system-design/components/formas-isometricas'
+import { MetricasCena } from '@/features/system-design/components/metricas-cena'
 import { useCenaMotion } from '@/features/system-design/hooks/use-cena-motion'
 import { usePassoCena } from '@/features/system-design/hooks/use-passo-cena'
 import {
@@ -7,13 +10,20 @@ import {
   conexoesAtivas,
   encaixesPorTipo,
   projetar,
+  rotulosDaCena,
   setasDoPasso,
+  trechosDoPasso,
   viewBoxDaCena,
 } from '@/features/system-design/lib/system-design-cena'
-import type { Cena as DadosCena } from '@/features/system-design/types/system-design'
+import type { Cena as DadosCena, TipoTrecho } from '@/features/system-design/types/system-design'
 
 const LARGURA_GRADE = 2 * projetar([1, 0]).x
 const ALTURA_GRADE = UNIDADE
+
+const corDoTrecho: Record<TipoTrecho, { texto: string; fundo: string; legenda: string }> = {
+  requisicao: { texto: 'text-amber-accent', fundo: 'bg-amber-accent', legenda: 'requisição' },
+  resposta: { texto: 'text-emerald-accent', fundo: 'bg-emerald-accent', legenda: 'resposta' },
+}
 
 interface CenaProps {
   cena: DadosCena
@@ -25,11 +35,20 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
   const total = cena.passos.length
   const { indice, avancar, voltar } = usePassoCena(total)
 
-  const { marcarSalto } = useCenaMotion(cena, indice, { scope: ref })
+  const { marcarSalto, pausado, alternarPausa } = useCenaMotion(cena, indice, { scope: ref })
 
   const passo = cena.passos[indice] ?? cena.passos[0]
   const ativas = conexoesAtivas(cena, indice)
   const setas = setasDoPasso(cena, indice)
+  const rotulos = rotulosDaCena(cena)
+  const trechos = trechosDoPasso(passo).flatMap((trecho) => {
+    const de = cena.entidades[trecho.de]
+    const para = cena.entidades[trecho.para]
+    return de && para ? [{ ...trecho, origem: projetar(de.g), destino: projetar(para.g) }] : []
+  })
+  const metricas = passo.metricas ?? []
+  const rotuloPausa = pausado ? 'Retomar' : 'Pausar'
+  const IconePausa = pausado ? Play : Pause
   const entidadesDeTrasParaFrente = Object.entries(cena.entidades).sort(
     ([, a], [, b]) => a.g[0] + a.g[1] - (b.g[0] + b.g[1]),
   )
@@ -39,7 +58,13 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
     if (ehUltimo) aoTerminar()
   }, [ehUltimo, aoTerminar])
 
-  const navegarPeloTeclado = (event: KeyboardEvent<HTMLElement>) => {
+  const usarTeclado = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === ' ' && event.target === event.currentTarget) {
+      event.preventDefault()
+      alternarPausa()
+      return
+    }
+
     const mover = event.key === 'ArrowRight' ? avancar : event.key === 'ArrowLeft' ? voltar : null
 
     if (!mover) {
@@ -56,9 +81,9 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
       id="cena"
       ref={ref}
       tabIndex={0}
-      onKeyDown={navegarPeloTeclado}
-      aria-label="Cena passo a passo. Use as setas do teclado para mudar de passo."
-      className="h-full w-full scroll-mt-20 overflow-hidden rounded-xl border border-metal-700 bg-metal-900 outline-none focus-visible:ring-2 focus-visible:ring-steel-blue"
+      onKeyDown={usarTeclado}
+      aria-label="Cena passo a passo. Use as setas do teclado para mudar de passo e Espaço para pausar."
+      className="relative h-full w-full scroll-mt-20 overflow-hidden rounded-xl border border-metal-700 bg-metal-900 outline-none focus-visible:ring-2 focus-visible:ring-steel-blue"
     >
       <svg viewBox={viewBoxDaCena(cena)} className="h-full w-full" role="img" aria-label={passo.titulo}>
         <defs>
@@ -99,8 +124,6 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
         })}
 
         {entidadesDeTrasParaFrente.map(([id, entidade]) => {
-          const rotulo = passo.rotulos?.[id]
-          const encaixe = encaixesPorTipo[entidade.tipo]
           const { x, y } = projetar(entidade.g)
 
           return (
@@ -110,14 +133,6 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
                 <g data-scene-no={id}>
                   <FormaEntidade tipo={entidade.tipo} />
                 </g>
-                <g data-scene-pilula={id}>
-                  <Pilula x={0} y={encaixe.base} texto={entidade.rotulo} />
-                </g>
-                {rotulo && (
-                  <g data-scene-pilula={id}>
-                    <Pilula x={0} y={encaixe.topo} texto={rotulo} destaque />
-                  </g>
-                )}
               </g>
             </g>
           )
@@ -126,6 +141,7 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
         {setas.map((seta) => (
           <polygon
             key={seta.chave}
+            data-scene-seta={seta.chave}
             points="-6,-5 6,0 -6,5"
             transform={`translate(${seta.x} ${seta.y}) rotate(${seta.angulo})`}
             fill="#e8e3d8"
@@ -135,18 +151,95 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
           />
         ))}
 
-        {(passo.fluxos ?? []).map((_, posicao) => (
-          <circle
-            key={`${passo.id}-${posicao}`}
-            data-scene-packet={posicao}
-            r={7}
-            opacity={0}
-            fill="#fbbf24"
-            stroke={CONTORNO}
-            strokeWidth={2}
-          />
-        ))}
+        <g key={passo.id}>
+          {trechos.map((trecho) => (
+            <path
+              key={trecho.chave}
+              data-scene-trecho={trecho.chave}
+              d={`M ${trecho.origem.x} ${trecho.origem.y} L ${trecho.destino.x} ${trecho.destino.y}`}
+              fill="none"
+            />
+          ))}
+          {trechos.map((trecho) => (
+            <circle
+              key={trecho.chave}
+              data-scene-eco={trecho.chave}
+              cx={trecho.destino.x}
+              cy={trecho.destino.y}
+              r={24}
+              opacity={0}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              vectorEffect="non-scaling-stroke"
+              className={corDoTrecho[trecho.tipo].texto}
+            />
+          ))}
+          {trechos.map((trecho) => (
+            <circle
+              key={trecho.chave}
+              data-scene-packet={trecho.chave}
+              data-tipo={trecho.tipo}
+              data-trecho={`${trecho.de}>${trecho.para}`}
+              r={7}
+              opacity={0}
+              fill="currentColor"
+              stroke={CONTORNO}
+              strokeWidth={2}
+              className={corDoTrecho[trecho.tipo].texto}
+            />
+          ))}
+        </g>
+
+        {entidadesDeTrasParaFrente.map(([id, entidade]) => {
+          const encaixe = encaixesPorTipo[entidade.tipo]
+          const { x, y } = projetar(entidade.g)
+
+          return (
+            <g key={id} data-scene-pilulas={id}>
+              <g transform={`translate(${x} ${y})`}>
+                <g data-scene-pilula={id}>
+                  <Pilula x={0} y={encaixe.base} texto={entidade.rotulo} />
+                </g>
+                {rotulos
+                  .filter((rotulo) => rotulo.entidade === id)
+                  .map((rotulo) => (
+                    <g key={rotulo.chave} data-scene-pilula={id} data-scene-rotulo={rotulo.chave}>
+                      <Pilula x={0} y={encaixe.topo} texto={rotulo.texto} destaque />
+                    </g>
+                  ))}
+              </g>
+            </g>
+          )
+        })}
       </svg>
+
+      <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-3">
+        <div className="min-w-0 lg:hidden">
+          <MetricasCena metricas={metricas} compacto />
+        </div>
+        <div className="hidden min-w-0 lg:block">
+          <MetricasCena metricas={metricas} />
+        </div>
+        <button
+          type="button"
+          onClick={alternarPausa}
+          aria-label={rotuloPausa}
+          className="pointer-events-auto ml-auto inline-flex flex-shrink-0 items-center justify-center gap-1.5 rounded-lg border border-metal-700 bg-metal-900/90 p-2 text-sm text-metal-200 transition-colors hover:border-metal-500 hover:text-metal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel-blue lg:w-28 lg:px-3 lg:py-1.5"
+        >
+          <IconePausa className="h-4 w-4" aria-hidden="true" />
+          <span className="hidden lg:inline">{rotuloPausa}</span>
+        </button>
+      </div>
+
+      <ul className="pointer-events-none absolute bottom-3 left-3 hidden items-center gap-4 font-mono text-xs text-metal-400 lg:flex">
+        {Object.values(corDoTrecho).map((cor) => (
+          <li key={cor.legenda} className="flex items-center gap-1.5">
+            <span className={cn('h-2.5 w-2.5 rounded-full', cor.fundo)} aria-hidden="true" />
+            {cor.legenda}
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
