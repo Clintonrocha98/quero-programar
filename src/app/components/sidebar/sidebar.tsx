@@ -14,7 +14,7 @@ interface SidebarProps {
   showLogo?: boolean
 }
 
-const linkExterno = 'text-metal-400 hover:text-metal-100'
+const externalLink = 'text-metal-400 hover:text-metal-100'
 
 export function Sidebar({ className, showLogo = false }: SidebarProps) {
   const { expandItem } = useSidebar()
@@ -49,7 +49,7 @@ export function Sidebar({ className, showLogo = false }: SidebarProps) {
           <span className="flex-1">
             Membro da <span className="text-metal-200">He4rt Developers</span>
           </span>
-          <a href="https://discord.gg/xJNRcM4h" target="_blank" rel="noopener noreferrer" className={linkExterno}>
+          <a href="https://discord.gg/xJNRcM4h" target="_blank" rel="noopener noreferrer" className={externalLink}>
             <MessageSquare className="h-4 w-4" />
             <span className="sr-only">Discord He4rt</span>
           </a>
@@ -66,7 +66,12 @@ export function Sidebar({ className, showLogo = false }: SidebarProps) {
               Clinton Rocha
             </a>
           </span>
-          <a href="https://github.com/clintonrocha98" target="_blank" rel="noopener noreferrer" className={linkExterno}>
+          <a
+            href="https://github.com/clintonrocha98"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={externalLink}
+          >
             <GithubIcon className="h-4 w-4" />
             <span className="sr-only">GitHub</span>
           </a>
@@ -74,7 +79,7 @@ export function Sidebar({ className, showLogo = false }: SidebarProps) {
             href="https://www.linkedin.com/in/clintonrocha"
             target="_blank"
             rel="noopener noreferrer"
-            className={linkExterno}
+            className={externalLink}
           >
             <LinkedinIcon className="h-4 w-4" />
             <span className="sr-only">LinkedIn</span>

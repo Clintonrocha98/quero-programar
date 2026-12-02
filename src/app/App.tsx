@@ -23,19 +23,19 @@ import SystemDesignTopic from '@/features/system-design/pages/system-design-topi
 import SystemDesignSidebar from '@/features/system-design/pages/system-design-sidebar'
 import { useSeo } from '@/app/hooks/use-seo'
 
-const CurriculoPage = lazy(() => import('@/features/resume/pages/resume'))
+const ResumePage = lazy(() => import('@/features/resume/pages/resume'))
 
-function LayoutQueroProgramar() {
+function QueroProgramarLayout() {
   const { pathname } = useLocation()
 
-  const ehHome = pathname === '/'
-  const ehCurriculo = pathname === '/guia/curriculo'
-  const ehMentoria = pathname === '/mentoria' || pathname.startsWith('/mentoria/')
-  const ehSystemDesign = pathname === '/system-design'
-  const largura = ehCurriculo ? 'ampla' : ehMentoria || ehHome || ehSystemDesign ? 'media' : 'padrao'
+  const isHome = pathname === '/'
+  const isResume = pathname === '/guia/curriculo'
+  const isMentoring = pathname === '/mentoria' || pathname.startsWith('/mentoria/')
+  const isSystemDesign = pathname === '/system-design'
+  const width = isResume ? 'wide' : isMentoring || isHome || isSystemDesign ? 'medium' : 'default'
 
   return (
-    <AppLayout largura={largura} rodape={!ehHome}>
+    <AppLayout width={width} footer={!isHome}>
       <Outlet />
     </AppLayout>
   )
@@ -44,7 +44,7 @@ function LayoutQueroProgramar() {
 function LayoutSystemDesign() {
   return (
     <div className="bg-metal-950">
-      <SidebarDrawer ocultoAPartirDe="xl">
+      <SidebarDrawer hiddenFrom="xl">
         <SystemDesignSidebar />
       </SidebarDrawer>
 
@@ -61,12 +61,12 @@ function LayoutSystemDesign() {
   )
 }
 
-function Rotas() {
+function AppRoutes() {
   useSeo()
 
   return (
     <Routes>
-      <Route element={<LayoutQueroProgramar />}>
+      <Route element={<QueroProgramarLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/tecnologias" element={<TechnologiesPage />} />
         <Route path="/plano-de-estudos" element={<StudyPlanPage />} />
@@ -88,7 +88,7 @@ function Rotas() {
                 </div>
               }
             >
-              <CurriculoPage />
+              <ResumePage />
             </Suspense>
           }
         />
@@ -109,7 +109,7 @@ function App() {
     <BrowserRouter>
       <SidebarProvider>
         <Header />
-        <Rotas />
+        <AppRoutes />
       </SidebarProvider>
     </BrowserRouter>
   )

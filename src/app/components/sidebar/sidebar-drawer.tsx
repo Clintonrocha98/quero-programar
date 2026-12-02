@@ -8,12 +8,12 @@ import { useStateMotion } from '@/hooks/use-state-motion'
 
 interface SidebarDrawerProps {
   children?: ReactNode
-  ocultoAPartirDe?: 'lg' | 'xl'
+  hiddenFrom?: 'lg' | 'xl'
 }
 
-const ocultar = { lg: 'lg:hidden', xl: 'xl:hidden' }
+const hide = { lg: 'lg:hidden', xl: 'xl:hidden' }
 
-export function SidebarDrawer({ children, ocultoAPartirDe = 'lg' }: SidebarDrawerProps) {
+export function SidebarDrawer({ children, hiddenFrom = 'lg' }: SidebarDrawerProps) {
   const { isOpen, closeSidebar } = useSidebar()
   const drawerRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
@@ -61,7 +61,7 @@ export function SidebarDrawer({ children, ocultoAPartirDe = 'lg' }: SidebarDrawe
     }
   }, [isOpen, closeSidebar])
 
-  const fecharAoNavegar = (event: ReactMouseEvent<HTMLDivElement>) => {
+  const closeOnNavigate = (event: ReactMouseEvent<HTMLDivElement>) => {
     if (event.target instanceof Element && event.target.closest('a')) {
       closeSidebar()
     }
@@ -73,7 +73,7 @@ export function SidebarDrawer({ children, ocultoAPartirDe = 'lg' }: SidebarDrawe
         ref={overlayRef}
         className={cn(
           'fixed inset-0 z-40 bg-metal-950/50 backdrop-blur-sm',
-          ocultar[ocultoAPartirDe],
+          hide[hiddenFrom],
           !isOpen && 'pointer-events-none',
         )}
         aria-hidden="true"
@@ -83,7 +83,7 @@ export function SidebarDrawer({ children, ocultoAPartirDe = 'lg' }: SidebarDrawe
         ref={drawerRef}
         className={cn(
           'fixed inset-y-0 left-0 z-50 w-72 bg-metal-950 border-r border-metal-800 shadow-xl',
-          ocultar[ocultoAPartirDe],
+          hide[hiddenFrom],
         )}
         role="dialog"
         aria-modal="true"
@@ -101,7 +101,7 @@ export function SidebarDrawer({ children, ocultoAPartirDe = 'lg' }: SidebarDrawe
           </button>
         </div>
 
-        <div className="overflow-y-auto h-[calc(100vh-4rem)]" onClick={fecharAoNavegar}>
+        <div className="overflow-y-auto h-[calc(100vh-4rem)]" onClick={closeOnNavigate}>
           {children ?? <Sidebar />}
         </div>
       </div>
