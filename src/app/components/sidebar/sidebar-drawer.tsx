@@ -86,6 +86,7 @@ export function SidebarDrawer({ children, emTodaLargura }: SidebarDrawerProps) {
         role="dialog"
         aria-modal="true"
         aria-label="Menu de navegação"
+        inert={!isOpen}
       >
         <div className="flex items-center justify-between h-16 px-4 border-b border-metal-800">
           <span className="font-bold text-lg text-metal-100">Menu</span>
