@@ -1,6 +1,6 @@
 import type { Section } from '@/types/content'
 
-export const secoesRecursos: Section[] = [
+export const resourceSections: Section[] = [
   {
     title: 'Trilhas e Roadmaps',
     intro: 'Guias para entender o que estudar e em qual ordem.',
