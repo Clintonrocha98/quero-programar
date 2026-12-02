@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { categorias4Noobs } from '../../src/data/4noobs.ts'
-import { topicosSystemDesign } from '../../src/data/system-design.ts'
+import { systemDesignTopics } from '../../src/data/system-design.ts'
 import { tecnologias } from '../../src/data/tecnologias.ts'
 
 const RAIZ = new URL('../../', import.meta.url).pathname
@@ -56,10 +56,10 @@ export function listarRotas() {
     secao: 'He4rt 4Noobs',
   }))
 
-  const rotasSystemDesign = Object.entries(topicosSystemDesign).map(([slug, topico]) => ({
+  const rotasSystemDesign = Object.entries(systemDesignTopics).map(([slug, topico]) => ({
     caminho: `/system-design/${slug}`,
-    titulo: topico.titulo,
-    descricao: topico.descricao,
+    titulo: topico.title,
+    descricao: topico.description,
     secao: 'System Design',
   }))
 

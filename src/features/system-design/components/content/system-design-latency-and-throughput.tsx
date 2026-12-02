@@ -1,0 +1,58 @@
+import { TabbedCode } from '@/features/system-design/components/tabbed-code'
+import { percentileExample } from '@/features/system-design/data/system-design-latency-and-throughput'
+
+export function LatencyCode() {
+  return (
+    <>
+      <p>
+        Percentil é a medida que separa as chamadas em ordem: o <strong>p50</strong> (a mediana) é o tempo que metade
+        das chamadas não ultrapassa; o <strong>p99</strong>, o tempo que 99% não ultrapassam. Calcular é ordenar os
+        tempos e pegar a posição certa.
+      </p>
+      <TabbedCode example={percentileExample} />
+      <p>
+        Em produção, a ferramenta de monitoramento faz essa conta por você. O que importa é saber ler: a média junta a
+        maioria rápida com a minoria lenta e esconde a minoria.
+      </p>
+    </>
+  )
+}
+
+export function LatencyRealWorld() {
+  return (
+    <>
+      <p>
+        Cenário ilustrativo. Uma API de pagamentos tem p50 de 80 ms e p99 de 2 s. &ldquo;Só 1% das chamadas é
+        lenta&rdquo;, diz o time.
+      </p>
+      <p>
+        Mas a página de checkout chama essa API 10 vezes. A chance de pelo menos uma das 10 cair no 1% lento é 1 −
+        0,99¹⁰, cerca de 10%. Uma em cada dez compras fica lenta, embora &ldquo;só 1%&rdquo; das chamadas seja.
+      </p>
+      <p>
+        Por isso, times definem metas de latência pelo p99 ou p95, e não pela média. E por isso a cauda importa mais
+        quanto mais chamadas uma tela faz.
+      </p>
+    </>
+  )
+}
+
+export function LatencyTradeOffs() {
+  return (
+    <ul>
+      <li>
+        <strong>Mais threads ou mais servidores</strong> aumentam a vazão, mas todos disputam o mesmo banco. O gargalo
+        muda de lugar, e o próximo limite passa a ser o banco.
+      </li>
+      <li>
+        <strong>Uma fila de espera</strong> absorve um pico curto. Num pico longo, ela só adia o problema e aumenta a
+        latência de todo mundo. Às vezes é melhor recusar logo (HTTP 429, &ldquo;muitas requisições&rdquo;) do que fazer
+        todos esperarem.
+      </li>
+      <li>
+        <strong>Processar em lote</strong> (juntar vários itens numa operação) aumenta a vazão, porque divide o custo
+        fixo. Em troca, cada item espera o lote encher, e a latência dele sobe.
+      </li>
+    </ul>
+  )
+}

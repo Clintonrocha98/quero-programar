@@ -42,19 +42,19 @@ Cinco riscos que nenhum teste de tarefa pega sozinho, e onde cada um é coberto:
 | Arquivo | Responsabilidade | Tarefa |
 | --- | --- | --- |
 | `src/features/system-design/types/system-design.ts` | `Entidade.g`, `Fluxo.resposta` | 1 |
-| `src/features/system-design/lib/system-design-cena.ts` | projeção, trechos com tipo, `viewBox`, setas, partes da métrica | 1 |
+| `src/features/system-design/lib/system-design-scene.ts` | projeção, trechos com tipo, `viewBox`, setas, partes da métrica | 1 |
 | `src/features/system-design/data/system-design-*.ts` (4 cenas) | coordenadas `g`, `resposta: true` | 1 |
-| `src/features/system-design/components/formas-isometricas.tsx` | `Prisma`, `Cilindro`, `Pilula`, `FormaEntidade` | 2 |
-| `src/features/system-design/components/cena.tsx` | só o palco SVG, mais o botão Pausar e as métricas sobrepostas | 2, 3 |
-| `src/features/system-design/hooks/use-cena-motion.ts` | timeline, pacotes, pausa | 3 |
-| `src/features/system-design/components/metricas-cena.tsx` | pílulas de métrica com contagem | 3 |
+| `src/features/system-design/components/isometric-shapes.tsx` | `Prisma`, `Cilindro`, `Pilula`, `FormaEntidade` | 2 |
+| `src/features/system-design/components/scene.tsx` | só o palco SVG, mais o botão Pausar e as métricas sobrepostas | 2, 3 |
+| `src/features/system-design/hooks/use-scene-motion.ts` | timeline, pacotes, pausa | 3 |
+| `src/features/system-design/components/scene-metrics.tsx` | pílulas de métrica com contagem | 3 |
 | `src/app/components/sidebar/sidebar-drawer.tsx` | prop `emTodaLargura` | 4 |
 | `src/app/App.tsx` | `LayoutSystemDesign` sem `AppLayout` | 4 |
-| `src/features/system-design/components/linha-de-passos.tsx` | bolinhas (desktop) e `← N/total →` (celular) | 4 |
-| `src/features/system-design/pages/system-design-topico.tsx` | grade em palco, cabeçalho, botão Módulos | 4, 5 |
-| `src/features/system-design/components/painel-topico.tsx` | abas e rodapé Voltar/Próximo | 5 |
-| `src/features/system-design/components/aba-passo.tsx` | Gancho no passo 1, texto, mudanças, métricas (celular), objetivos | 5 |
-| `src/features/system-design/components/objetivos.tsx` | lista "Você vai aprender" com check | 5 |
+| `src/features/system-design/components/step-timeline.tsx` | bolinhas (desktop) e `← N/total →` (celular) | 4 |
+| `src/features/system-design/pages/system-design-topic.tsx` | grade em palco, cabeçalho, botão Módulos | 4, 5 |
+| `src/features/system-design/components/topic-panel.tsx` | abas e rodapé Voltar/Próximo | 5 |
+| `src/features/system-design/components/step-tab.tsx` | Gancho no passo 1, texto, mudanças, métricas (celular), objetivos | 5 |
+| `src/features/system-design/components/goals.tsx` | lista "Você vai aprender" com check | 5 |
 | `src/features/system-design/components/secao-topico.tsx` | apagar (fica sem uso) | 5 |
 | `src/features/system-design/prototipo-visual/` + rota em `App.tsx` | apagar | 6 |
 | `.product/specs/2026-12-01-system-design-*.md` (anatomia, motor) | marcar as decisões substituídas | 6 |
@@ -65,9 +65,9 @@ Cinco riscos que nenhum teste de tarefa pega sozinho, e onde cada um é coberto:
 
 **Arquivos:**
 - Modificar: `src/features/system-design/types/system-design.ts:6-21`
-- Modificar: `src/features/system-design/lib/system-design-cena.ts`
+- Modificar: `src/features/system-design/lib/system-design-scene.ts`
 - Modificar: as 4 cenas em `src/features/system-design/data/`
-- Modificar: `src/features/system-design/components/cena.tsx` (só para compilar: posição por `projetar`, `viewBox` por `viewBoxDaCena`)
+- Modificar: `src/features/system-design/components/scene.tsx` (só para compilar: posição por `projetar`, `viewBox` por `viewBoxDaCena`)
 - Teste: `docs.local/verificar-cena.mts`
 
 **Interfaces:**
@@ -85,7 +85,7 @@ Cinco riscos que nenhum teste de tarefa pega sozinho, e onde cada um é coberto:
   - `partesDaMetrica(valor: string): { numero: number; sufixo: string } | null`, que só aceita inteiro no início: `/^(\d+)(.*)$/`
   - `mudancasDoPasso`, sem mudança
 
-- [ ] **Passo 1: escrever a verificação que falha.** Crie `docs.local/verificar-cena.mts`, que importa `../src/features/system-design/lib/system-design-cena.ts` e usa `node:assert/strict`:
+- [ ] **Passo 1: escrever a verificação que falha.** Crie `docs.local/verificar-cena.mts`, que importa `../src/features/system-design/lib/system-design-scene.ts` e usa `node:assert/strict`:
 
 ```ts
 const tipos = (rota: string[], extra = {}) =>
@@ -142,8 +142,8 @@ git commit -m "refactor(system-design): posicionar entidades na grade isométric
 ### Task 2 — Formas isométricas e o palco SVG
 
 **Arquivos:**
-- Criar: `src/features/system-design/components/formas-isometricas.tsx`
-- Modificar: `src/features/system-design/components/cena.tsx` (passa a ser só o palco)
+- Criar: `src/features/system-design/components/isometric-shapes.tsx`
+- Modificar: `src/features/system-design/components/scene.tsx` (passa a ser só o palco)
 - Teste: `docs.local/verificar-palco.py` (criado aqui, cresce nas próximas tarefas)
 
 **Interfaces:**
@@ -207,16 +207,16 @@ git commit -m "refactor(system-design): posicionar entidades na grade isométric
 git commit -am "feat(system-design): desenhar a cena com formas isométricas"
 ```
 
-Antes, `git add src/features/system-design/components/formas-isometricas.tsx`.
+Antes, `git add src/features/system-design/components/isometric-shapes.tsx`.
 
 ---
 
 ### Task 3 — Movimento — timeline, pacotes, pausa e métricas
 
 **Arquivos:**
-- Modificar: `src/features/system-design/hooks/use-cena-motion.ts`
-- Criar: `src/features/system-design/components/metricas-cena.tsx`
-- Modificar: `src/features/system-design/components/cena.tsx` (botão Pausar, Espaço, métricas sobrepostas, legenda)
+- Modificar: `src/features/system-design/hooks/use-scene-motion.ts`
+- Criar: `src/features/system-design/components/scene-metrics.tsx`
+- Modificar: `src/features/system-design/components/scene.tsx` (botão Pausar, Espaço, métricas sobrepostas, legenda)
 - Teste: `docs.local/verificar-palco.py` (funções `pacotes`, `pausa`, `reduzido`, `troca_de_topico`)
 
 **Interfaces:**
@@ -277,8 +277,8 @@ git commit -m "feat(system-design): animar passos, pacotes por tipo e pausa da c
 **Arquivos:**
 - Modificar: `src/app/components/sidebar/sidebar-drawer.tsx:9-11,71,80`
 - Modificar: `src/app/App.tsx:44-50`
-- Criar: `src/features/system-design/components/linha-de-passos.tsx`
-- Modificar: `src/features/system-design/pages/system-design-topico.tsx`
+- Criar: `src/features/system-design/components/step-timeline.tsx`
+- Modificar: `src/features/system-design/pages/system-design-topic.tsx`
 - Teste: `verificar-palco.py` (funções `sem_scroll_y`, `drawer_desktop`, `cliques_rapidos`)
 
 **Interfaces:**
@@ -325,10 +325,10 @@ git commit -m "feat(system-design): página do tópico em palco fixo com drawer 
 ### Task 5 — Painel de abas e aba Passo
 
 **Arquivos:**
-- Criar: `src/features/system-design/components/painel-topico.tsx`
-- Criar: `src/features/system-design/components/aba-passo.tsx`
-- Modificar: `src/features/system-design/components/objetivos.tsx`
-- Modificar: `src/features/system-design/pages/system-design-topico.tsx` (troca o placeholder)
+- Criar: `src/features/system-design/components/topic-panel.tsx`
+- Criar: `src/features/system-design/components/step-tab.tsx`
+- Modificar: `src/features/system-design/components/goals.tsx`
+- Modificar: `src/features/system-design/pages/system-design-topic.tsx` (troca o placeholder)
 - Apagar: `src/features/system-design/components/secao-topico.tsx`
 - Teste: `verificar-palco.py` (funções `abas`, `gancho`, `objetivo_leva_ao_passo`, `ultimo_passo`, `metricas_celular`, e `sem_scroll_y` estendida a todas as abas)
 

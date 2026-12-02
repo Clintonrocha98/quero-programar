@@ -62,4 +62,4 @@ As recomendações da issue foram aceitas sem debate, para ver o produto e ajust
 
 ## Onde está
 
-`src/features/system-design/pages/system-design-topico.tsx` (ordem dos blocos), `types/system-design.ts` (`ConteudoTopico`, `ExemploCodigo`, `Pergunta`), `components/codigo-em-abas.tsx`, `components/questionario.tsx`, `components/objetivos.tsx`, `contexts/linguagem-codigo-*`.
+`src/features/system-design/pages/system-design-topic.tsx` (ordem dos blocos), `types/system-design.ts` (`ConteudoTopico`, `ExemploCodigo`, `Pergunta`), `components/codigo-em-abas.tsx`, `components/questionario.tsx`, `components/objetivos.tsx`, `contexts/linguagem-codigo-*`.

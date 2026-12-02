@@ -261,8 +261,8 @@ O autor escolheu A.
 ## Onde está
 
 - `src/features/system-design/types/system-design.ts`: `Passo`, `TipoPasso`, `Balao`, `ConteudoTopico`.
-- `src/features/system-design/lib/system-design-cena.ts`: `definirCena`, `ArcoValido`.
-- `src/features/system-design/components/aba-passo.tsx`: selo, balão e resumo.
+- `src/features/system-design/lib/system-design-scene.ts`: `definirCena`, `ArcoValido`.
+- `src/features/system-design/components/step-tab.tsx`: selo, balão e resumo.
 - `src/features/system-design/data/system-design-*.ts` e `components/paginas/system-design-*.tsx`: os 4 tópicos.
 - `.ai/rules/conteudo.md`: seção "Arco dos passos (system design)", uma receita curta para a IA com a tabela de sequências válidas e o que fazer quando o `tsc` acusar o arco.
 

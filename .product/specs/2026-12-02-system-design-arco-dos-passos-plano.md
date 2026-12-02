@@ -31,12 +31,12 @@
 
 **Arquivos:**
 - Modificar: `src/features/system-design/types/system-design.ts`
-- Modificar: `src/features/system-design/lib/system-design-cena.ts:11-20`
-- Modificar: `src/features/system-design/components/aba-passo.tsx`
-- Modificar: `src/features/system-design/components/linha-de-passos.tsx:7` (`readonly Passo[]`)
-- Modificar: `src/features/system-design/data/system-design-como-uma-requisicao-viaja.ts`
-- Modificar: `src/features/system-design/components/paginas/system-design-como-uma-requisicao-viaja.tsx` (remover `RequisicaoGancho`)
-- Modificar: `src/features/system-design/data/system-design-conteudos.ts` (remover os 4 `Gancho`)
+- Modificar: `src/features/system-design/lib/system-design-scene.ts:11-20`
+- Modificar: `src/features/system-design/components/step-tab.tsx`
+- Modificar: `src/features/system-design/components/step-timeline.tsx:7` (`readonly Passo[]`)
+- Modificar: `src/features/system-design/data/system-design-how-a-request-travels.ts`
+- Modificar: `src/features/system-design/components/content/system-design-how-a-request-travels.tsx` (remover `RequisicaoGancho`)
+- Modificar: `src/features/system-design/data/system-design-contents.ts` (remover os 4 `Gancho`)
 - Remover: `LatenciaGancho`, `SincronoGancho`, `AssincronoGancho` dos TSX (o texto é guardado para a Tarefa 2)
 - Teste: `docs.local/arco-casos.ts` (não commitado)
 

@@ -75,4 +75,4 @@ definirCena({
 
 ## Onde está
 
-`src/features/system-design/components/cena.tsx`, `hooks/use-cena-motion.ts`, `hooks/use-passo-cena.ts`, `lib/system-design-cena.ts` (`definirCena`, mudanças, setas) e as cenas em `data/system-design-<slug>.ts`.
+`src/features/system-design/components/scene.tsx`, `hooks/use-cena-motion.ts`, `hooks/use-passo-cena.ts`, `lib/system-design-cena.ts` (`definirCena`, mudanças, setas) e as cenas em `data/system-design-<slug>.ts`.

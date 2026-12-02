@@ -1,105 +1,105 @@
-// scripts/lib/rotas-seo.mjs importa este arquivo no Node, sem o alias @/. Use só dado e `import type`.
-// A ordem dos módulos e dos tópicos é o caminho de leitura: o "Próximo" segue esta ordem.
+// scripts/lib/rotas-seo.mjs imports this file in Node, without the @/ alias. Use only data and `import type`.
+// The order of modules and topics is the reading path. The "Próximo" link follows this order.
 
-export const modulosSystemDesign = {
-  fundamentos: 'Fundamentos',
-  escala: 'Escala',
-  armazenamento: 'Armazenamento',
-  confiabilidade: 'Confiabilidade',
-  comunicacao: 'Comunicação',
-  arquitetura: 'Arquitetura',
-  seguranca: 'Segurança',
-  entrega: 'Entrega',
-  'sistemas-completos': 'Sistemas completos',
+export const systemDesignModules = {
+  fundamentals: 'Fundamentos',
+  scale: 'Escala',
+  storage: 'Armazenamento',
+  reliability: 'Confiabilidade',
+  communication: 'Comunicação',
+  architecture: 'Arquitetura',
+  security: 'Segurança',
+  delivery: 'Entrega',
+  'complete-systems': 'Sistemas completos',
 } as const
 
-export const niveisSystemDesign = {
-  iniciante: 'Iniciante',
-  intermediario: 'Intermediário',
-  avancado: 'Avançado',
+export const systemDesignLevels = {
+  beginner: 'Iniciante',
+  intermediate: 'Intermediário',
+  advanced: 'Avançado',
 } as const
 
-export type IdModuloSystemDesign = keyof typeof modulosSystemDesign
-export type IdNivelSystemDesign = keyof typeof niveisSystemDesign
+export type SystemDesignModuleId = keyof typeof systemDesignModules
+export type SystemDesignLevelId = keyof typeof systemDesignLevels
 
-export type SlugTopicoSystemDesign = 'como-uma-requisicao-viaja' | 'latencia-e-throughput' | 'sincrono' | 'assincrono'
+export type SystemDesignTopicSlug = 'como-uma-requisicao-viaja' | 'latencia-e-throughput' | 'sincrono' | 'assincrono'
 
-interface TopicoSystemDesign {
-  titulo: string
-  descricao: string
-  modulo: IdModuloSystemDesign
-  nivel: IdNivelSystemDesign
-  antes?: SlugTopicoSystemDesign[]
+interface SystemDesignTopicEntry {
+  title: string
+  description: string
+  module: SystemDesignModuleId
+  level: SystemDesignLevelId
+  prerequisites?: SystemDesignTopicSlug[]
 }
 
-export const topicosSystemDesign: Record<SlugTopicoSystemDesign, TopicoSystemDesign> = {
+export const systemDesignTopics: Record<SystemDesignTopicSlug, SystemDesignTopicEntry> = {
   'como-uma-requisicao-viaja': {
-    titulo: 'Como uma requisição viaja',
-    descricao:
+    title: 'Como uma requisição viaja',
+    description:
       'O caminho de uma chamada, do clique à resposta: DNS, conexão, servidor e banco, com o tempo de cada parada.',
-    modulo: 'fundamentos',
-    nivel: 'iniciante',
+    module: 'fundamentals',
+    level: 'beginner',
   },
   'latencia-e-throughput': {
-    titulo: 'Latência e throughput',
-    descricao:
+    title: 'Latência e throughput',
+    description:
       'Quanto tempo uma chamada leva e quantas o sistema aguenta por segundo. Por que a média engana e o que acontece num pico.',
-    modulo: 'fundamentos',
-    nivel: 'iniciante',
-    antes: ['como-uma-requisicao-viaja'],
+    module: 'fundamentals',
+    level: 'beginner',
+    prerequisites: ['como-uma-requisicao-viaja'],
   },
   sincrono: {
-    titulo: 'Síncrono',
-    descricao:
+    title: 'Síncrono',
+    description:
       'Quando quem chama espera a resposta: como uma cadeia de chamadas soma latências e multiplica as chances de falha.',
-    modulo: 'fundamentos',
-    nivel: 'iniciante',
-    antes: ['latencia-e-throughput'],
+    module: 'fundamentals',
+    level: 'beginner',
+    prerequisites: ['latencia-e-throughput'],
   },
   assincrono: {
-    titulo: 'Assíncrono',
-    descricao:
+    title: 'Assíncrono',
+    description:
       'Responder antes de terminar o trabalho: o que sai do caminho da resposta, como uma fila ajuda e o que isso custa.',
-    modulo: 'fundamentos',
-    nivel: 'iniciante',
-    antes: ['sincrono'],
+    module: 'fundamentals',
+    level: 'beginner',
+    prerequisites: ['sincrono'],
   },
 }
 
-// Ao publicar um tópico, tire-o desta lista e registre-o em topicosSystemDesign.
-export const topicosPlanejadosSystemDesign: { titulo: string; modulo: IdModuloSystemDesign }[] = [
-  { titulo: 'Contas de guardanapo', modulo: 'fundamentos' },
-  { titulo: 'Vertical vs. horizontal', modulo: 'escala' },
-  { titulo: 'Load balancer', modulo: 'escala' },
-  { titulo: 'Serviços stateless', modulo: 'escala' },
-  { titulo: 'Cache', modulo: 'escala' },
-  { titulo: 'CDN', modulo: 'escala' },
-  { titulo: 'SQL vs. NoSQL', modulo: 'armazenamento' },
-  { titulo: 'Índices', modulo: 'armazenamento' },
-  { titulo: 'Replicação', modulo: 'armazenamento' },
-  { titulo: 'Sharding', modulo: 'armazenamento' },
-  { titulo: 'Transações', modulo: 'armazenamento' },
-  { titulo: 'Timeouts e retries com backoff', modulo: 'confiabilidade' },
-  { titulo: 'Observabilidade', modulo: 'confiabilidade' },
-  { titulo: 'Resposta a incidente', modulo: 'confiabilidade' },
-  { titulo: 'Redundância e failover', modulo: 'confiabilidade' },
-  { titulo: 'Rate limiting', modulo: 'confiabilidade' },
-  { titulo: 'Aceitar agora, processar depois', modulo: 'comunicacao' },
-  { titulo: 'Filas', modulo: 'comunicacao' },
-  { titulo: 'Concorrência entre workers', modulo: 'comunicacao' },
-  { titulo: 'Idempotência', modulo: 'comunicacao' },
-  { titulo: 'Falha no meio do processamento', modulo: 'comunicacao' },
-  { titulo: 'Mensagem veneno e DLQ', modulo: 'comunicacao' },
-  { titulo: 'Ordem de eventos', modulo: 'comunicacao' },
-  { titulo: 'Backfill junto com tempo real', modulo: 'comunicacao' },
-  { titulo: 'Isolamento entre tenants', modulo: 'comunicacao' },
-  { titulo: 'Pub/Sub', modulo: 'comunicacao' },
-  { titulo: 'Autenticação', modulo: 'seguranca' },
-  { titulo: 'Autorização', modulo: 'seguranca' },
-  { titulo: 'Ingestão de webhooks', modulo: 'sistemas-completos' },
-  { titulo: 'Encurtador de URL', modulo: 'sistemas-completos' },
+// When you publish a topic, remove it from this list and add it to systemDesignTopics.
+export const plannedSystemDesignTopics: { title: string; module: SystemDesignModuleId }[] = [
+  { title: 'Contas de guardanapo', module: 'fundamentals' },
+  { title: 'Vertical vs. horizontal', module: 'scale' },
+  { title: 'Load balancer', module: 'scale' },
+  { title: 'Serviços stateless', module: 'scale' },
+  { title: 'Cache', module: 'scale' },
+  { title: 'CDN', module: 'scale' },
+  { title: 'SQL vs. NoSQL', module: 'storage' },
+  { title: 'Índices', module: 'storage' },
+  { title: 'Replicação', module: 'storage' },
+  { title: 'Sharding', module: 'storage' },
+  { title: 'Transações', module: 'storage' },
+  { title: 'Timeouts e retries com backoff', module: 'reliability' },
+  { title: 'Observabilidade', module: 'reliability' },
+  { title: 'Resposta a incidente', module: 'reliability' },
+  { title: 'Redundância e failover', module: 'reliability' },
+  { title: 'Rate limiting', module: 'reliability' },
+  { title: 'Aceitar agora, processar depois', module: 'communication' },
+  { title: 'Filas', module: 'communication' },
+  { title: 'Concorrência entre workers', module: 'communication' },
+  { title: 'Idempotência', module: 'communication' },
+  { title: 'Falha no meio do processamento', module: 'communication' },
+  { title: 'Mensagem veneno e DLQ', module: 'communication' },
+  { title: 'Ordem de eventos', module: 'communication' },
+  { title: 'Backfill junto com tempo real', module: 'communication' },
+  { title: 'Isolamento entre tenants', module: 'communication' },
+  { title: 'Pub/Sub', module: 'communication' },
+  { title: 'Autenticação', module: 'security' },
+  { title: 'Autorização', module: 'security' },
+  { title: 'Ingestão de webhooks', module: 'complete-systems' },
+  { title: 'Encurtador de URL', module: 'complete-systems' },
 ]
 
-export function ehTopicoSystemDesign(slug: string): slug is SlugTopicoSystemDesign {
-  return Object.prototype.hasOwnProperty.call(topicosSystemDesign, slug)
+export function isSystemDesignTopic(slug: string): slug is SystemDesignTopicSlug {
+  return Object.prototype.hasOwnProperty.call(systemDesignTopics, slug)
 }

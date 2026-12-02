@@ -18,8 +18,8 @@ import FourNoobsCategoryPage from '@/features/4noobs/pages/4noobs-details'
 import GuiaHubPage from '@/features/guia/pages/guia-hub'
 import MentoriaHubPage from '@/features/mentoria/pages/mentoria-hub'
 import MentoriaPagina from '@/features/mentoria/pages/mentoria-pagina'
-import SystemDesignApresentacao from '@/features/system-design/pages/system-design-apresentacao'
-import SystemDesignTopico from '@/features/system-design/pages/system-design-topico'
+import SystemDesignOverview from '@/features/system-design/pages/system-design-overview'
+import SystemDesignTopic from '@/features/system-design/pages/system-design-topic'
 import SystemDesignSidebar from '@/features/system-design/pages/system-design-sidebar'
 import { useSeo } from '@/app/hooks/use-seo'
 
@@ -94,11 +94,11 @@ function Rotas() {
         />
         <Route path="/mentoria" element={<MentoriaHubPage />} />
         <Route path="/mentoria/:pagina" element={<MentoriaPagina />} />
-        <Route path="/system-design" element={<SystemDesignApresentacao />} />
+        <Route path="/system-design" element={<SystemDesignOverview />} />
         <Route path="*" element={<NotFound />} />
       </Route>
       <Route element={<LayoutSystemDesign />}>
-        <Route path="/system-design/:topico" element={<SystemDesignTopico />} />
+        <Route path="/system-design/:topic" element={<SystemDesignTopic />} />
       </Route>
     </Routes>
   )

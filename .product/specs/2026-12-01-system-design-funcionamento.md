@@ -171,7 +171,7 @@ const rotasSystemDesign = Object.entries(topicosSystemDesign).map(([slug, topico
 
 - Registro: `src/data/system-design.ts` (lido no Node por `scripts/lib/rotas-seo.mjs`).
 - Rotas: dois layout routes em `src/app/App.tsx`. O layout próprio reaproveita o `AppLayout` com a prop `sidebar`, e o drawer mobile recebe a mesma sidebar.
-- Apresentação: `src/features/system-design/pages/system-design-apresentacao.tsx`.
+- Apresentação: `src/features/system-design/pages/system-design-overview.tsx`.
 - Sidebar própria: `pages/system-design-sidebar.tsx` e `lib/system-design-catalogo.ts` (grupos, próximo, primeiro tópico por nível).
 - Progresso: `lib/system-design-progresso.ts` (store no `localStorage`) e `hooks/use-topicos-lidos.ts`. A cena chama `aoTerminar` no último passo.
 - SEO do cliente: `src/app/lib/seo.ts`.

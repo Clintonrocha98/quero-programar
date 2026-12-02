@@ -1,122 +1,122 @@
 import type { ComponentType } from 'react'
 import type { IdRecurso, UsoRecurso } from '@/types/conteudo'
 
-export type TipoEntidade = 'cliente' | 'dns' | 'balanceador' | 'servidor' | 'servico' | 'banco' | 'fila' | 'worker'
+export type EntityKind = 'client' | 'dns' | 'load-balancer' | 'server' | 'service' | 'database' | 'queue' | 'worker'
 
-export interface Entidade {
-  rotulo: string
-  tipo: TipoEntidade
+export interface Entity {
+  label: string
+  kind: EntityKind
   g: [number, number]
 }
 
-export interface Conexao<E extends string = string> {
-  de: E
-  para: E
+export interface Connection<E extends string = string> {
+  from: E
+  to: E
 }
 
-export interface Fluxo<E extends string = string> {
-  rota: [E, E, ...E[]]
-  idaEVolta?: boolean
-  resposta?: true
+export interface Flow<E extends string = string> {
+  route: [E, E, ...E[]]
+  roundTrip?: boolean
+  response?: true
 }
 
-export type TipoTrecho = 'requisicao' | 'resposta'
+export type SegmentKind = 'request' | 'response'
 
-export interface Metrica {
-  rotulo: string
-  valor: string
+export interface Metric {
+  label: string
+  value: string
 }
 
-export type TipoPasso = 'contexto' | 'tecnica' | 'problema' | 'solucao' | 'resumo'
+export type StepKind = 'context' | 'technique' | 'problem' | 'solution' | 'summary'
 
-export interface Balao {
-  tipo: 'bom-saber' | 'ideia-chave'
-  texto: string
+export interface Callout {
+  kind: 'good-to-know' | 'key-idea'
+  text: string
 }
 
-export interface BlocoChecklist {
-  forma: 'checklist'
-  pontos: [string, string, ...string[]]
+export interface ChecklistBlock {
+  shape: 'checklist'
+  points: [string, string, ...string[]]
 }
 
-type Linhas<V> = { rotulo: string; valores: V; nota?: number }[]
+type Rows<V> = { label: string; values: V; note?: number }[]
 
-interface Comparacao<V> {
-  forma: 'comparacao'
-  colunas: V
-  linhas: Linhas<V>
-  notas?: string[]
+interface Comparison<V> {
+  shape: 'comparison'
+  columns: V
+  rows: Rows<V>
+  notes?: string[]
 }
 
-export type BlocoComparacao =
-  Comparacao<[string, string]> | Comparacao<[string, string, string]> | Comparacao<[string, string, string, string]>
+export type ComparisonBlock =
+  Comparison<[string, string]> | Comparison<[string, string, string]> | Comparison<[string, string, string, string]>
 
-export type BlocoResumo = BlocoChecklist | BlocoComparacao
+export type SummaryBlock = ChecklistBlock | ComparisonBlock
 
-export type TomRotulo = 'alerta' | 'ok'
+export type LabelTone = 'alert' | 'ok'
 
-export type Rotulo = string | { texto: string; tom: TomRotulo }
+export type Label = string | { text: string; tone: LabelTone }
 
-/** Um passo guarda o estado completo da cena, não a diferença para o passo anterior. */
-interface PassoBase<E extends string, C extends string> {
+/** A step keeps the full state of the scene, not the difference from the previous step. */
+interface StepBase<E extends string, C extends string> {
   id: string
-  curto?: string
-  titulo: string
-  texto: string
-  visiveis: (E | C)[]
-  fluxos?: Fluxo<E>[]
-  rotulos?: Partial<Record<E | C, Rotulo>>
-  posicoes?: Partial<Record<E, [number, number]>>
-  metricas?: Metrica[]
+  short?: string
+  title: string
+  text: string
+  visible: (E | C)[]
+  flows?: Flow<E>[]
+  labels?: Partial<Record<E | C, Label>>
+  positions?: Partial<Record<E, [number, number]>>
+  metrics?: Metric[]
 }
 
-export type PassoDoTipo<T extends TipoPasso, E extends string = string, C extends string = string> = T extends 'resumo'
-  ? PassoBase<E, C> & { tipo: T; blocos?: BlocoResumo[]; aSeguir?: string }
-  : PassoBase<E, C> & { tipo: T; balao?: Balao }
+export type StepOfKind<T extends StepKind, E extends string = string, C extends string = string> = T extends 'summary'
+  ? StepBase<E, C> & { kind: T; blocks?: SummaryBlock[]; upNext?: string }
+  : StepBase<E, C> & { kind: T; callout?: Callout }
 
-export type Passo<E extends string = string, C extends string = string> = PassoDoTipo<TipoPasso, E, C>
+export type Step<E extends string = string, C extends string = string> = StepOfKind<StepKind, E, C>
 
-export interface Cena<E extends string = string, C extends string = string> {
-  entidades: Record<E, Entidade>
-  conexoes: Record<C, Conexao<E>>
-  passos: readonly [Passo<E, C>, ...Passo<E, C>[]]
+export interface Scene<E extends string = string, C extends string = string> {
+  entities: Record<E, Entity>
+  connections: Record<C, Connection<E>>
+  steps: readonly [Step<E, C>, ...Step<E, C>[]]
 }
 
-export type LinguagemCodigo = 'pseudocodigo' | 'typescript' | 'php' | 'python'
+export type CodeLanguage = 'pseudocode' | 'typescript' | 'php' | 'python'
 
-type LinguagemReal = Exclude<LinguagemCodigo, 'pseudocodigo'>
+type RealLanguage = Exclude<CodeLanguage, 'pseudocode'>
 
-export type ExemploCodigo = { pseudocodigo: string } & Partial<Record<LinguagemReal, string>> &
+export type CodeExample = { pseudocode: string } & Partial<Record<RealLanguage, string>> &
   ({ typescript: string } | { php: string } | { python: string })
 
-export interface Alternativa {
-  texto: string
-  explicacao: string
-  correta?: true
+export interface QuizOption {
+  text: string
+  explanation: string
+  correct?: true
 }
 
-export interface Pergunta {
-  enunciado: string
-  alternativas: [Alternativa, Alternativa, ...Alternativa[]]
+export interface Question {
+  prompt: string
+  options: [QuizOption, QuizOption, ...QuizOption[]]
 }
 
-export interface Objetivo {
-  texto: string
-  passo: number
+export interface Goal {
+  text: string
+  step: number
 }
 
-type RecursoTopico = IdRecurso | UsoRecurso
+type TopicResource = IdRecurso | UsoRecurso
 
-export interface DadosTopico {
-  minutos: number
-  objetivos: Objetivo[]
-  cena: Cena
-  questionario: Pergunta[]
-  recursos: [RecursoTopico] | [RecursoTopico, RecursoTopico] | [RecursoTopico, RecursoTopico, RecursoTopico]
+export interface TopicData {
+  minutes: number
+  goals: Goal[]
+  scene: Scene
+  quiz: Question[]
+  resources: [TopicResource] | [TopicResource, TopicResource] | [TopicResource, TopicResource, TopicResource]
 }
 
-export interface ConteudoTopico extends DadosTopico {
-  Codigo: ComponentType
-  MundoReal: ComponentType
+export interface TopicContent extends TopicData {
+  Code: ComponentType
+  RealWorld: ComponentType
   TradeOffs: ComponentType
 }

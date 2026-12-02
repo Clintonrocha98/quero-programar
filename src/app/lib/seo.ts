@@ -1,6 +1,6 @@
 import { categorias4Noobs, ehCategoria4Noobs } from '@/data/4noobs'
 import { ehTecnologia, tecnologias } from '@/data/tecnologias'
-import { ehTopicoSystemDesign, topicosSystemDesign } from '@/data/system-design'
+import { isSystemDesignTopic, systemDesignTopics } from '@/data/system-design'
 import seoData from '@/data/seo.json'
 
 export interface SeoMeta {
@@ -70,11 +70,11 @@ export function resolverSeo(pathname: string): SeoMeta {
   }
 
   const slugTopico = extrairId(rota, '/system-design/')
-  if (slugTopico && ehTopicoSystemDesign(slugTopico)) {
-    const topico = topicosSystemDesign[slugTopico]
+  if (slugTopico && isSystemDesignTopic(slugTopico)) {
+    const topico = systemDesignTopics[slugTopico]
     return {
-      titulo: topico.titulo,
-      descricao: topico.descricao,
+      titulo: topico.title,
+      descricao: topico.description,
       secao: 'System Design',
     }
   }
