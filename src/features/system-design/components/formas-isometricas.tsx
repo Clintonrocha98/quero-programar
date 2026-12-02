@@ -212,7 +212,7 @@ function Servidor() {
         {[8, 20].map((y) => (
           <g key={y}>
             <rect x={10} y={y} width={44} height={8} rx={3} fill="#e8f0fb" stroke={CONTORNO} strokeWidth={1.6} />
-            <circle cx={50} cy={y + 4} r={1.6} fill="#34d399" />
+            <circle cx={50} cy={y + 4} r={1.6} className="fill-emerald-accent" />
           </g>
         ))}
       </g>
@@ -296,9 +296,8 @@ export function BaseEntidade() {
         [1.25, 1.25, 0],
         [-1.25, 1.25, 0],
       ])}
-      fill="#34d39914"
-      stroke="#34d39955"
       strokeWidth={1.5}
+      className="fill-emerald-accent/[0.08] stroke-emerald-accent/[0.33]"
     />
   )
 }
@@ -323,7 +322,7 @@ export function Pilula({ x, y, texto, destaque = false }: { x: number; y: number
         width={largura}
         height={26}
         rx={13}
-        fill={destaque ? '#fbbf24' : '#e8e3d8'}
+        className={destaque ? 'fill-amber-accent' : 'fill-metal-100'}
         stroke={CONTORNO}
         strokeWidth={2}
       />

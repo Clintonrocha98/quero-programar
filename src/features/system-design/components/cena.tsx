@@ -45,7 +45,7 @@ function ajustarPilulas(svg: SVGSVGElement) {
   const escalaDaPilula = Math.max(1, MENOR_FONTE_DA_PILULA_NA_TELA / (FONTE_PILULA * escalaDaCena))
   svg.style.setProperty('--escala-pilula', String(escalaDaPilula))
 
-  svg.querySelectorAll<SVGGElement>('[data-scene-pilula] > g').forEach((pilula) => {
+  svg.querySelectorAll<SVGGElement>('[data-scene-label] > g').forEach((pilula) => {
     pilula.style.translate = ''
     const caixa = pilula.getBoundingClientRect()
     const paraDireita = Math.max(0, quadro.left + FOLGA_DA_BORDA - caixa.left)
@@ -137,8 +137,8 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
           <pattern id="grade-isometrica" width={LARGURA_GRADE} height={ALTURA_GRADE} patternUnits="userSpaceOnUse">
             <path
               d={`M 0 0 L ${LARGURA_GRADE} ${ALTURA_GRADE} M 0 ${ALTURA_GRADE} L ${LARGURA_GRADE} 0`}
-              stroke="#252d39"
               strokeWidth={1}
+              className="stroke-metal-700"
             />
           </pattern>
         </defs>
@@ -156,14 +156,13 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
             para && (
               <g key={id} data-scene-item={id}>
                 <path
-                  data-scene-traco={id}
+                  data-scene-stroke={id}
                   d={`M ${de.x} ${de.y} L ${para.x} ${para.y}`}
                   fill="none"
-                  stroke={ativa ? '#e8e3d8' : '#3a4556'}
                   strokeWidth={ativa ? 3 : 2}
                   strokeDasharray={ativa ? undefined : '6 6'}
                   strokeLinecap="round"
-                  className="transition-[stroke] duration-300"
+                  className={cn('transition-[stroke] duration-300', ativa ? 'stroke-metal-100' : 'stroke-metal-600')}
                 />
               </g>
             )
@@ -177,7 +176,7 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
             <g key={id} data-scene-item={id}>
               <g transform={`translate(${x} ${y})`}>
                 <BaseEntidade />
-                <g data-scene-no={id}>
+                <g data-scene-node={id}>
                   <FormaEntidade tipo={entidade.tipo} />
                 </g>
               </g>
@@ -188,13 +187,13 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
         {setas.map((seta) => (
           <polygon
             key={seta.chave}
-            data-scene-seta={seta.chave}
+            data-scene-arrow={seta.chave}
             points="-6,-5 6,0 -6,5"
             transform={`translate(${seta.x} ${seta.y}) rotate(${seta.angulo})`}
-            fill="#e8e3d8"
             stroke={CONTORNO}
             strokeWidth={1.5}
             strokeLinejoin="round"
+            className="fill-metal-100"
           />
         ))}
 
@@ -202,7 +201,7 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
           {trechos.map((trecho) => (
             <path
               key={trecho.chave}
-              data-scene-trecho={trecho.chave}
+              data-scene-segment={trecho.chave}
               d={`M ${trecho.origem.x} ${trecho.origem.y} L ${trecho.destino.x} ${trecho.destino.y}`}
               fill="none"
             />
@@ -210,7 +209,7 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
           {trechos.map((trecho) => (
             <circle
               key={trecho.chave}
-              data-scene-eco={trecho.chave}
+              data-scene-echo={trecho.chave}
               cx={trecho.destino.x}
               cy={trecho.destino.y}
               r={24}
@@ -226,8 +225,8 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
             <circle
               key={trecho.chave}
               data-scene-packet={trecho.chave}
-              data-tipo={trecho.tipo}
-              data-trecho={`${trecho.de}>${trecho.para}`}
+              data-type={trecho.tipo}
+              data-segment={`${trecho.de}>${trecho.para}`}
               r={7}
               opacity={0}
               fill="currentColor"
@@ -243,15 +242,15 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
           const { x, y } = projetar(entidade.g)
 
           return (
-            <g key={id} data-scene-pilulas={id}>
+            <g key={id} data-scene-labels={id}>
               <g transform={`translate(${x} ${y})`}>
-                <g data-scene-pilula={id}>
+                <g data-scene-label={id}>
                   <Pilula x={0} y={encaixe.base} texto={entidade.rotulo} />
                 </g>
                 {rotulos
                   .filter((rotulo) => rotulo.entidade === id)
                   .map((rotulo) => (
-                    <g key={rotulo.chave} data-scene-pilula={id} data-scene-rotulo={rotulo.chave}>
+                    <g key={rotulo.chave} data-scene-label={id} data-scene-step-label={rotulo.chave}>
                       <Pilula x={0} y={encaixe.topo} texto={rotulo.texto} destaque />
                     </g>
                   ))}

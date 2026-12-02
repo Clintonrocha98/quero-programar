@@ -22,10 +22,10 @@ const PILULA_ENTRANDO = { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out', 
 const porAtributo = (atributo: string, valores: string[]) => valores.map((valor) => `[${atributo}="${valor}"]`)
 const itens = (ids: string[]) => porAtributo('data-scene-item', ids).join(', ')
 const itensEPilulas = (ids: string[]) =>
-  [...porAtributo('data-scene-item', ids), ...porAtributo('data-scene-pilulas', ids)].join(', ')
+  [...porAtributo('data-scene-item', ids), ...porAtributo('data-scene-labels', ids)].join(', ')
 const pilulasDePasso = (rotulos: RotuloDePasso[]) =>
   porAtributo(
-    'data-scene-rotulo',
+    'data-scene-step-label',
     rotulos.map((rotulo) => rotulo.chave),
   ).join(', ')
 const rotulosDoPasso = (rotulos: RotuloDePasso[], passo: Passo | undefined) =>
@@ -84,9 +84,9 @@ function montarTimeline(cena: Cena, raiz: Element) {
 
     entidadesEntram.forEach((id, ordem) => {
       const pilulas = [
-        `[data-scene-pilulas="${id}"] [data-scene-pilula]:not([data-scene-rotulo])`,
+        `[data-scene-labels="${id}"] [data-scene-label]:not([data-scene-step-label])`,
         ...porAtributo(
-          'data-scene-rotulo',
+          'data-scene-step-label',
           rotulosEntram.filter((rotulo) => rotulo.entidade === id).map((rotulo) => rotulo.chave),
         ),
       ]
@@ -107,7 +107,7 @@ function montarTimeline(cena: Cena, raiz: Element) {
     const ativas = conexoesAtivas(cena, indice)
 
     entram(idsConexoes).forEach((id) => {
-      const traco = raiz.querySelector<SVGPathElement>(`[data-scene-traco="${id}"]`)
+      const traco = raiz.querySelector<SVGPathElement>(`[data-scene-stroke="${id}"]`)
       const conexao = cena.conexoes[id]
 
       if (!traco || !conexao || !ativas.has(id)) {
@@ -157,10 +157,10 @@ function montarPacotes(cena: Cena, indice: number, raiz: Element, atraso: number
     trechos
       .filter((trecho) => trecho.fluxo === fluxo)
       .forEach((trecho) => {
-        const caminho = raiz.querySelector<SVGPathElement>(`[data-scene-trecho="${trecho.chave}"]`)
+        const caminho = raiz.querySelector<SVGPathElement>(`[data-scene-segment="${trecho.chave}"]`)
         const pacote = raiz.querySelector(`[data-scene-packet="${trecho.chave}"]`)
-        const eco = raiz.querySelector(`[data-scene-eco="${trecho.chave}"]`)
-        const no = raiz.querySelector(`[data-scene-no="${trecho.para}"]`)
+        const eco = raiz.querySelector(`[data-scene-echo="${trecho.chave}"]`)
+        const no = raiz.querySelector(`[data-scene-node="${trecho.para}"]`)
 
         if (!caminho || !pacote || !eco || !no) {
           return
@@ -209,8 +209,8 @@ function montarPacotes(cena: Cena, indice: number, raiz: Element, atraso: number
 
 function revelarSetasNovas(cena: Cena, origem: number, raiz: Element, atraso: number) {
   const antes = new Set(setasDoPasso(cena, origem).map((seta) => seta.chave))
-  const novas = [...raiz.querySelectorAll('[data-scene-seta]')].filter(
-    (seta) => !antes.has(seta.getAttribute('data-scene-seta') ?? ''),
+  const novas = [...raiz.querySelectorAll('[data-scene-arrow]')].filter(
+    (seta) => !antes.has(seta.getAttribute('data-scene-arrow') ?? ''),
   )
 
   if (novas.length > 0) {

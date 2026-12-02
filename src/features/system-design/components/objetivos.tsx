@@ -20,7 +20,7 @@ export function Objetivos({ objetivos, totalPassos }: ObjetivosProps) {
           <li key={objetivo.texto}>
             <button
               type="button"
-              data-objetivo={objetivo.passo}
+              data-goal={objetivo.passo}
               onClick={() => irPara(objetivo.passo - 1)}
               className="group flex w-full gap-2 rounded-md px-1 py-1 text-left transition-colors hover:bg-metal-800"
             >

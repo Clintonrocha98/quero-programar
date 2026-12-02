@@ -22,13 +22,14 @@ Toda mudança de UI mantém o layout parado. Nada pisca, pula, corta ou refaz o 
 
 - O tema é só escuro. Os tokens ficam em `src/index.css` (variáveis CSS em `:root`) e em `tailwind.config.js` (`metal-*`, `steel-blue`, `*-accent` e as cores semânticas `background`, `card`, `muted`, `primary`...).
 - Nunca escreva uma cor crua: nada de `bg-[#1c1c27]` nem `style={{ color: '#fff' }}`.
-- As cores seguem três níveis:
+- As cores seguem quatro níveis:
 
 | Nível | O que é | Regra |
 | --- | --- | --- |
 | Tema | superfície, texto, borda, foco, acento da interface | Só tokens: `bg-card`, `text-muted-foreground`, `border-metal-800`, `text-cyan-accent`. Nunca a paleta padrão (`bg-gray-900`, `text-white`). |
 | Categórica | a cor que identifica um item de uma categoria (tecnologia, tipo de recurso, papel na mentoria) | A paleta padrão é permitida, mas só num lugar por categoria: o campo `cor` de um registro (`src/data/tecnologias.ts`) ou um mapa tipado (`Record<Tipo, string>`, como `src/features/mentoria/components/papel.ts`). O JSX lê do mapa; nunca escreve a classe solta. |
 | Folha do currículo | a folha branca que imita o PDF impresso e o que é renderizado sobre ela: `src/features/curriculo/components/documento/**`, `src/features/curriculo/components/inline/**`, `src/features/curriculo/components/dicas/dica-button.tsx` e o container da folha em `src/features/curriculo/pages/curriculo.tsx` | Exceção: usa `white`, `black` e `neutral-*` da paleta padrão, porque reproduz o papel. O que fica fora da folha (o painel de dicas, o título da página) segue o tema. |
+| Ilustração da cena isométrica | os tons das faces das formas e o contorno escuro delas, em `src/features/system-design/components/formas-isometricas.tsx` | Exceção: usa hex cru, porque cada forma tem três tons por face que não são cor de interface. Uma cor que já é token (grade, conexão, pílula, pacote, base da forma) usa a classe do token (`stroke-metal-700`, `fill-amber-accent`). |
 
 - Uma cor de tema nova vira token em `tailwind.config.js` (ou variável em `src/index.css`) na mesma mudança, e o README é atualizado na seção "Design System".
 - Profundidade vem das camadas de superfície (`background`, depois `card`, depois `popover`), não de uma sombra nova.

@@ -17,7 +17,7 @@ export function MetricasCena({ metricas, compacto = false }: MetricasCenaProps) 
 
   useStateMotion(
     (instant) => {
-      const valores = ref.current?.querySelectorAll('[data-metrica-valor]') ?? []
+      const valores = ref.current?.querySelectorAll('[data-metric-value]') ?? []
       const anteriores = exibidas.current
       exibidas.current = new Map()
 
@@ -69,7 +69,7 @@ export function MetricasCena({ metricas, compacto = false }: MetricasCenaProps) 
           <span className="text-metal-400">{metrica.rotulo}</span>
           {/* O texto do valor é escrito pelo efeito, para a contagem não brigar com o React. */}
           <span
-            data-metrica-valor
+            data-metric-value
             className="font-semibold text-metal-100 tabular-nums"
             style={{ minWidth: `${metrica.valor.length}ch` }}
           />
