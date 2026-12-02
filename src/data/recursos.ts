@@ -32,6 +32,12 @@ export const recursos = {
     porque: 'Introdução à acessibilidade em aplicações web.',
     autor: 'Gabrielbsb21',
   },
+  'antipadrao-chatty-io': {
+    titulo: 'Antipadrão Chatty I/O',
+    url: 'https://learn.microsoft.com/pt-br/azure/architecture/antipatterns/chatty-io/',
+    tipo: 'documentacao',
+    porque: 'Mostra por que muitas chamadas pequenas em sequência deixam a resposta lenta e como agrupá-las. Em pt-BR.',
+  },
   angular4noobs: {
     titulo: 'Angular',
     url: 'https://github.com/gbiz0/angular4noobs',
@@ -290,6 +296,12 @@ export const recursos = {
     url: 'https://medium.com/@albertosouza_47783/ddd-para-aplica%C3%A7%C3%B5es-web-modernas-2be654932497#d3f2',
     tipo: 'artigo',
     porque: 'Aplicando Domain-Driven Design em aplicações web com foco prático.',
+  },
+  'designed-to-scale': {
+    titulo: 'Designed to Scale',
+    url: 'https://designed-to-scale.vercel.app/',
+    tipo: 'curso',
+    porque: 'Curso interativo e gratuito de system design, com cenas animadas passo a passo. Em inglês.',
   },
   desafios: {
     titulo: 'Desafios Backend (backend-br)',
@@ -609,6 +621,13 @@ export const recursos = {
     tipo: 'perfil',
     porque: 'Perfil técnico no DEV Community com foco em desenvolvimento web.',
   },
+  'latency-numbers-every-programmer-should-know': {
+    titulo: 'Latency Numbers Every Programmer Should Know',
+    url: 'https://gist.github.com/jboner/2841832',
+    tipo: 'leitura',
+    porque:
+      'Tabela com a ordem de grandeza de cada operação, da memória ao outro lado do mundo. Ajuda a estimar antes de medir. Em inglês.',
+  },
   'learn-x-in-y-minutes': {
     titulo: 'Learn X in Y minutes',
     url: 'https://learnxinyminutes.com',
@@ -673,6 +692,18 @@ export const recursos = {
     tipo: 'documentacao',
     porque:
       'A documentação oficial e mais completa da web. Referência definitiva para qualquer dúvida sobre a linguagem.',
+  },
+  'mdn-understanding-latency': {
+    titulo: 'Understanding latency',
+    url: 'https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Understanding_latency',
+    tipo: 'documentacao',
+    porque: 'Explica de onde vem a latência na web (DNS, TCP, TLS) e como ver cada fase no DevTools. Em inglês.',
+  },
+  'mdn-visao-geral-do-http': {
+    titulo: 'Uma visão geral do HTTP',
+    url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview',
+    tipo: 'documentacao',
+    porque: 'Revisa como cliente e servidor conversam: conexão, mensagens e o que o HTTP deixa para o TCP.',
   },
   'mermaid-live-editor': {
     titulo: 'Mermaid Live Editor',
@@ -763,6 +794,19 @@ export const recursos = {
     url: 'https://www.youtube.com/watch?v=WdUnEtKc61Q',
     tipo: 'curso',
     porque: 'Continuação da série focando em lógica e estruturas de controle.',
+  },
+  'padrao-de-nivelamento-de-carga-baseado-em-fila': {
+    titulo: 'Padrão de nivelamento de carga baseado em fila',
+    url: 'https://learn.microsoft.com/pt-br/azure/architecture/patterns/queue-based-load-leveling',
+    tipo: 'documentacao',
+    porque: 'Mostra a fila como amortecedor entre quem pede e um serviço que tem limite de vazão. Em pt-BR.',
+  },
+  'padrao-de-request-reply-assincrono': {
+    titulo: 'Padrão de Request-Reply assíncrono',
+    url: 'https://learn.microsoft.com/pt-br/azure/architecture/patterns/async-request-reply',
+    tipo: 'documentacao',
+    porque:
+      'Descreve a resposta 202 Accepted com um endereço de status, para quando o trabalho demora mais que a requisição. Em pt-BR.',
   },
   'padroes-de-projeto-para-front-end': {
     titulo: 'Padrões de projeto para front-end',
