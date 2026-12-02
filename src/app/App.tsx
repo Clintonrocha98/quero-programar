@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Outlet, Routes, Route, useLocation } from 'react-router-dom'
 import Header from '@/app/components/header'
 import { AppLayout } from '@/app/components/layout'
 import { SidebarProvider } from '@/app/contexts/sidebar-provider'
@@ -17,23 +17,43 @@ import FourNoobsCategoryPage from '@/features/4noobs/pages/4noobs-details'
 import GuiaHubPage from '@/features/guia/pages/guia-hub'
 import MentoriaHubPage from '@/features/mentoria/pages/mentoria-hub'
 import MentoriaPagina from '@/features/mentoria/pages/mentoria-pagina'
+import SystemDesignApresentacao from '@/features/system-design/pages/system-design-apresentacao'
+import SystemDesignTopico from '@/features/system-design/pages/system-design-topico'
+import SystemDesignSidebar from '@/features/system-design/pages/system-design-sidebar'
 import { useSeo } from '@/app/hooks/use-seo'
 
 const CurriculoPage = lazy(() => import('@/features/curriculo/pages/curriculo'))
 
-function RoteamentoComLayout() {
+function LayoutQueroProgramar() {
   const { pathname } = useLocation()
-
-  useSeo()
 
   const ehHome = pathname === '/'
   const ehCurriculo = pathname === '/guia/curriculo'
   const ehMentoria = pathname === '/mentoria' || pathname.startsWith('/mentoria/')
-  const largura = ehCurriculo ? 'ampla' : ehMentoria || ehHome ? 'media' : 'padrao'
+  const ehSystemDesign = pathname === '/system-design'
+  const largura = ehCurriculo ? 'ampla' : ehMentoria || ehHome || ehSystemDesign ? 'media' : 'padrao'
 
   return (
     <AppLayout largura={largura} rodape={!ehHome}>
-      <Routes>
+      <Outlet />
+    </AppLayout>
+  )
+}
+
+function LayoutSystemDesign() {
+  return (
+    <AppLayout largura="ampla" rodape={false} sidebar={<SystemDesignSidebar />}>
+      <Outlet />
+    </AppLayout>
+  )
+}
+
+function Rotas() {
+  useSeo()
+
+  return (
+    <Routes>
+      <Route element={<LayoutQueroProgramar />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/tecnologias" element={<TechnologiesPage />} />
         <Route path="/plano-de-estudos" element={<StudyPlanPage />} />
@@ -61,9 +81,13 @@ function RoteamentoComLayout() {
         />
         <Route path="/mentoria" element={<MentoriaHubPage />} />
         <Route path="/mentoria/:pagina" element={<MentoriaPagina />} />
+        <Route path="/system-design" element={<SystemDesignApresentacao />} />
         <Route path="*" element={<NotFound />} />
-      </Routes>
-    </AppLayout>
+      </Route>
+      <Route element={<LayoutSystemDesign />}>
+        <Route path="/system-design/:topico" element={<SystemDesignTopico />} />
+      </Route>
+    </Routes>
   )
 }
 
@@ -72,7 +96,7 @@ function App() {
     <BrowserRouter>
       <SidebarProvider>
         <Header />
-        <RoteamentoComLayout />
+        <Rotas />
       </SidebarProvider>
     </BrowserRouter>
   )

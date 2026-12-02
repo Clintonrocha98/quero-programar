@@ -34,6 +34,13 @@ export const navigationConfig: NavigationConfig = {
       ],
     },
     {
+      id: 'system-design',
+      label: 'System Design',
+      icon: 'Network',
+      badge: 'Novo',
+      href: '/system-design',
+    },
+    {
       id: 'tecnologias',
       label: 'Tecnologias',
       icon: 'Code',

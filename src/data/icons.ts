@@ -16,6 +16,7 @@ import {
   Layers,
   Database,
   Handshake,
+  Network,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -38,6 +39,7 @@ export const IconMap: Record<string, LucideIcon> = {
   Layers,
   Database,
   Handshake,
+  Network,
 }
 
 export type IconName = keyof typeof IconMap
