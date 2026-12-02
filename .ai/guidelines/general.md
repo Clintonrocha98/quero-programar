@@ -3,7 +3,9 @@
 Este repo é o QueroProgramar, um site estático (SPA React + Vite), projeto pessoal, para quem começa a programar. A verdade do produto fica em `.product/`. As regras aqui são de engenharia.
 
 - Cada camada tem um arquivo de rule em `.ai/rules/`. Antes de escrever código, abra `.ai/rules/index.md` e leia as rules cujos globs batem com os arquivos que você vai tocar.
-- Todo texto que o agente escreve é em pt-BR: conteúdo, comentários, mensagens de commit e títulos de PR. Identificadores e termos técnicos ficam no original (`useSyncExternalStore`, `frontmatter`).
+- Conteúdo, mensagens de commit e títulos de PR são em pt-BR.
+- Código é em inglês: identificadores, chaves de objeto, valores internos de union, nomes de arquivo e de pasta, e comentários (`.ai/rules/comentarios.md`).
+- Fica em pt-BR o que chega à pessoa: o texto renderizado, o slug da URL (`/guia/curriculo`, `?passo=3`) e o id que vira âncora ou URL (`#oferta-publica`). Um valor de union que aparece na tela sem passar por um mapa de rótulos também fica em pt-BR (`'Estágio'`, `'curso'`).
 
 ## Atribuição de commits
 

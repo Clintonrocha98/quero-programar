@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 import { useHoverMotion } from '@/hooks/use-hover-motion'
 
 export function ResourceLink({ resource }: { resource: ResourceProps }) {
-  const revelarIcone = useHoverMotion([{ target: '[data-reveal]', hover: { opacity: 1 }, rest: { opacity: 0.5 } }])
+  const revealIcon = useHoverMotion([{ target: '[data-reveal]', hover: { opacity: 1 }, rest: { opacity: 0.5 } }])
   const getBadgeColor = (type: string) => {
     const colors: Record<string, string> = {
       curso: 'bg-emerald-accent/20 text-emerald-accent border border-emerald-accent/30',
@@ -35,7 +35,7 @@ export function ResourceLink({ resource }: { resource: ResourceProps }) {
         target="_blank"
         rel="noopener noreferrer"
         className="block hover:no-underline group"
-        {...revelarIcone}
+        {...revealIcon}
       >
         <div className="flex items-center gap-2 mb-2">
           <span

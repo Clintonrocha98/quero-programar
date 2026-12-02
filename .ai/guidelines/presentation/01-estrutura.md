@@ -2,7 +2,7 @@
 
 O site é uma SPA React 19 + Vite + TypeScript, com conteúdo em dado TS e TSX e estilo em Tailwind. Não há backend: todo o estado vive no navegador.
 
-O código segue a arquitetura por feature. Uma **feature** é uma seção do site: um item de topo da navegação (`data/navigation.ts`). Todo o código de uma feature mora em `src/features/<slug>/`.
+O código segue a arquitetura por feature. Uma **feature** é uma seção do site: um item de topo da navegação (`data/navigation.ts`). Todo o código de uma feature mora em `src/features/<slug>/`. O `<slug>` da pasta é em inglês (`resume`, `mentoring`); a rota da seção continua em pt-BR (`/guia/curriculo`, `/mentoria`).
 
 ## Pastas de topo
 
@@ -21,8 +21,8 @@ src/
 │   ├── components/          header, footer, layout/, sidebar/
 │   ├── contexts/ hooks/ lib/
 ├── features/
-│   ├── curriculo/
-│   ├── mentoria/
+│   ├── resume/
+│   ├── mentoring/
 │   └── <slug>/
 ├── components/
 │   ├── ui/                  kit base (Card, Tag, Skeleton, Breadcrumb, QuoteBlock)
@@ -31,8 +31,8 @@ src/
 ├── lib/                     utils (cn), gsap, animations
 ├── types/
 └── data/
-    ├── recursos.ts          catálogo de recursos
-    ├── tecnologias.ts, 4noobs.ts   registros lidos também pelo script de SEO
+    ├── resources.ts         catálogo de recursos
+    ├── technologies.ts, 4noobs.ts   registros lidos também pelo script de SEO
     └── navigation.ts, seo.json, icons.ts
 ```
 
@@ -51,15 +51,15 @@ features/<slug>/
 └── types/          tipos da feature
 ```
 
-- Nome de arquivo e pasta é kebab-case. Componente exportado é PascalCase.
-- O arquivo mantém o slug da feature no nome (`lib/curriculo-reducer.ts`, `data/mentoria-roteiro.ts`). Assim o nome é único no projeto e a busca por nome acha um arquivo só.
+- Nome de arquivo e pasta é kebab-case e em inglês. Componente exportado é PascalCase.
+- O arquivo mantém o slug da feature no nome (`lib/resume-reducer.ts`, `data/mentoring-script.ts`). Assim o nome é único no projeto e a busca por nome acha um arquivo só.
 - A feature não tem `index.ts` (barrel). Quem está fora importa o arquivo de `pages/` direto. Um barrel puxaria para o bundle principal o que o `lazy()` separa, como o `@react-pdf/renderer` do currículo.
 - Uma página compõe componentes e lê dados. A regra de negócio vai para `lib/` (função pura) ou para um hook.
 
 ### Pastas planas ou subpastas por assunto
 
 - **Pastas planas** são o padrão: `components/`, `lib/` e `data/` direto na raiz da feature.
-- **Subpastas por assunto** ficam dentro de `components/` quando uma feature tem muitos componentes. Exemplo: `features/curriculo/components/{dicas,documento,inline,pdf}/`.
+- **Subpastas por assunto** ficam dentro de `components/` quando uma feature tem muitos componentes. Exemplo: `features/resume/components/{tips,document,inline,pdf}/`.
 - Se uma feature crescer a ponto de cada assunto ter os seus `components/`, `lib/` e `data/`, ela agrupa por subdomínio (`features/<slug>/<assunto>/components/`). Hoje nenhuma feature precisa disso.
 
 ## Regras de dependência
@@ -71,7 +71,7 @@ app ──▶ features ──▶ compartilhado
 - Uma feature não importa de outra feature. O que duas features usam vai para `components/`, `hooks/`, `lib/` ou `types/`.
 - O compartilhado não importa de `app/` nem de feature.
 - `app/` importa de uma feature só os arquivos de `pages/`.
-- Importe pelo alias `@/` (`@/features/mentoria/lib/mentoria-roteiro`). O import relativo fica só entre arquivos da mesma pasta (`./papel`).
+- Importe pelo alias `@/` (`@/features/mentoring/lib/mentoring-script`). O import relativo fica só entre arquivos da mesma pasta (`./role`).
 
 ## Registrar uma feature nova
 

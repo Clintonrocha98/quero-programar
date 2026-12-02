@@ -38,7 +38,7 @@ export function useActiveRoute() {
           }
         }
 
-        // O "/" final evita que /tecnologias case com /tecnologias-avancadas.
+        // The trailing "/" stops /tecnologias from matching /tecnologias-avancadas.
         if (item.href && item.href !== '/' && pathname.startsWith(item.href + '/')) {
           return { activeItemId: item.id, parentIds: currentParentPath }
         }

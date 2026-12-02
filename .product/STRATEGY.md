@@ -39,7 +39,7 @@ Uma proposta que viola um destes limites precisa da aprovação explícita do au
 
 - **Não conecta pessoas.** A mentoria é material de apoio. Não há matching, agenda nem diretório de mentores.
 - **Só conteúdo gratuito.** Não entra curso pago, trial, promoção temporária nem link de afiliado.
-- **Sem trilha obrigatória.** A descoberta é livre, por tecnologia e nível. Não há curso com sequência, progresso nem certificado.
+- **Sem trilha obrigatória.** A descoberta é livre, por tecnologia e nível. Não há curso com sequência obrigatória nem certificado.
 - **Sem conta e sem backend.** O site é estático. Os dados do usuário, como o rascunho do currículo, ficam no navegador.
 
 ## Princípios de curadoria

@@ -20,7 +20,7 @@ A ferramenta e o processo ficam em `.ai/guidelines/presentation/02-animacoes.md`
 
 - Liste as propriedades da transição CSS. Não use `transition-all`, `transition-transform` nem `transition-opacity`.
 - Não declare `keyframes` nem `animation` no `tailwind.config.js`.
-- As exceções são o feedback de carregamento (`animate-spin`, `animate-pulse` no `Skeleton`) e o arraste do dnd-kit (`transform` e `transition` em `src/features/curriculo/components/inline/inline-tags.tsx`), que a própria lib controla.
+- As exceções são o feedback de carregamento (`animate-spin`, `animate-pulse` no `Skeleton`) e o arraste do dnd-kit (`transform` e `transition` em `src/features/resume/components/inline/inline-tags.tsx`), que a própria lib controla.
 
 ## GSAP entra por `@/lib`
 
@@ -56,4 +56,4 @@ const movimentoCard = useHoverMotion([{ target: '[data-hover-arrow]', hover: { x
 
 ## Revelar ao rolar
 
-Use `scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true }` dentro de `useEntranceMotion`, como em `src/features/mentoria/components/ciclo-mentoria.tsx`. Não crie `IntersectionObserver`.
+Use `scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true }` dentro de `useEntranceMotion`, como em `src/features/mentoring/components/mentoring-cycle.tsx`. Não crie `IntersectionObserver`.

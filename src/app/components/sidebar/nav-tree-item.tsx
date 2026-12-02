@@ -11,14 +11,14 @@ interface NavTreeItemProps {
   depth?: number
 }
 
-const recuoPorProfundidade = ['pl-3', 'pl-6', 'pl-9']
+const indentByDepth = ['pl-3', 'pl-6', 'pl-9']
 
 export function NavTreeItem({ item, depth = 0 }: NavTreeItemProps) {
   const { expandedItems, toggleItem, closeSidebar } = useSidebar()
   const { isActive, isParentOfActive } = useActiveRoute()
 
   const isExpanded = expandedItems.includes(item.id)
-  const recuo = recuoPorProfundidade[depth] ?? 'pl-9'
+  const indent = indentByDepth[depth] ?? 'pl-9'
   const badge = item.badge && <span className="ml-auto font-mono text-[11px] lowercase text-primary">{item.badge}</span>
 
   if (item.children && item.children.length > 0) {
@@ -28,7 +28,7 @@ export function NavTreeItem({ item, depth = 0 }: NavTreeItemProps) {
           onClick={() => toggleItem(item.id)}
           className={cn(
             'flex w-full items-center gap-1.5 border-l border-metal-700 py-1.5 pr-3 text-left text-sm transition-colors hover:bg-metal-900 hover:text-metal-100',
-            recuo,
+            indent,
             isParentOfActive(item.id) ? 'text-metal-100' : 'text-metal-400',
           )}
           aria-expanded={isExpanded}
@@ -45,7 +45,7 @@ export function NavTreeItem({ item, depth = 0 }: NavTreeItemProps) {
 
   if (!item.href) return null
 
-  const ativo = isActive(item.id)
+  const active = isActive(item.id)
 
   return (
     <Link
@@ -53,10 +53,10 @@ export function NavTreeItem({ item, depth = 0 }: NavTreeItemProps) {
       onClick={closeSidebar}
       className={cn(
         'flex items-center border-l border-metal-700 py-1.5 pr-3 text-sm transition-colors hover:bg-metal-900 hover:text-metal-100 hover:no-underline',
-        recuo,
-        ativo ? 'bg-metal-900 text-metal-100 shadow-[inset_2px_0_0_var(--primary)]' : 'text-metal-400',
+        indent,
+        active ? 'bg-metal-900 text-metal-100 shadow-[inset_2px_0_0_var(--primary)]' : 'text-metal-400',
       )}
-      aria-current={ativo ? 'page' : undefined}
+      aria-current={active ? 'page' : undefined}
     >
       <span className="pl-5">{item.label}</span>
       {badge}

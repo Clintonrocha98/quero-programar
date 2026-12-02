@@ -16,10 +16,11 @@ import {
   Layers,
   Database,
   Handshake,
+  Network,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
-// navigation.ts guarda o ícone como string. Este mapa liga a string ao componente do Lucide.
+// navigation.ts keeps the icon as a string. This map connects the string to the Lucide component.
 export const IconMap: Record<string, LucideIcon> = {
   Code,
   Map,
@@ -38,6 +39,7 @@ export const IconMap: Record<string, LucideIcon> = {
   Layers,
   Database,
   Handshake,
+  Network,
 }
 
 export type IconName = keyof typeof IconMap

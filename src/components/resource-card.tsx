@@ -3,10 +3,10 @@ import { ExternalLink } from 'lucide-react'
 import { GithubIcon } from '@/components/brand-icons'
 import { Tag } from '@/components/ui/tag'
 import { useHoverMotion } from '@/hooks/use-hover-motion'
-import { recursos } from '@/data/recursos'
-import type { Recurso, TipoMaterial, UsoRecurso } from '@/types/conteudo'
+import { resources } from '@/data/resources'
+import type { Resource, MaterialKind, ResourceUsage } from '@/types/content'
 
-const typeVariants: Record<TipoMaterial, 'primary' | 'success' | 'warning' | 'error' | 'info' | 'default'> = {
+const typeVariants: Record<MaterialKind, 'primary' | 'success' | 'warning' | 'error' | 'info' | 'default'> = {
   curso: 'primary',
   leitura: 'success',
   documentacao: 'info',
@@ -24,13 +24,13 @@ const typeVariants: Record<TipoMaterial, 'primary' | 'success' | 'warning' | 'er
   recursos: 'default',
 }
 
-export function ResourceCard({ recurso, titulo, porque }: UsoRecurso) {
-  const { url, tipo, autor, ...padrao }: Recurso = recursos[recurso]
-  const revelarIcone = useHoverMotion([{ target: '[data-reveal]', hover: { opacity: 1 }, rest: { opacity: 0.5 } }])
+export function ResourceCard({ resource, title, why }: ResourceUsage) {
+  const { url, kind, author, ...defaults }: Resource = resources[resource]
+  const revealIcon = useHoverMotion([{ target: '[data-reveal]', hover: { opacity: 1 }, rest: { opacity: 0.5 } }])
 
   return (
     <div
-      {...revelarIcone}
+      {...revealIcon}
       className={cn(
         'group relative overflow-hidden rounded-lg flex flex-col',
         'bg-gradient-to-b from-metal-850 to-metal-900',
@@ -54,24 +54,24 @@ export function ResourceCard({ recurso, titulo, porque }: UsoRecurso) {
               'hover:text-steel-blue-light',
             )}
           >
-            {titulo ?? padrao.titulo}
+            {title ?? defaults.title}
             <ExternalLink data-reveal className="h-4 w-4 opacity-50" />
           </a>
-          <Tag variant={typeVariants[tipo]} size="sm" className="ml-3">
-            {tipo}
+          <Tag variant={typeVariants[kind]} size="sm" className="ml-3">
+            {kind}
           </Tag>
         </div>
       </div>
 
       <div className="relative mt-3 text-sm leading-relaxed text-metal-400 flex-1">
-        <p>{porque ?? padrao.porque}</p>
+        <p>{why ?? defaults.why}</p>
       </div>
 
-      {autor && (
+      {author && (
         <div className="relative mt-4 pt-4 border-t border-metal-700/50 flex items-center gap-2 text-xs text-metal-400">
           <GithubIcon className="w-4 h-4 text-metal-500" />
           <span>
-            Criado por <span className="text-metal-300 font-medium">{autor}</span>
+            Criado por <span className="text-metal-300 font-medium">{author}</span>
           </span>
         </div>
       )}

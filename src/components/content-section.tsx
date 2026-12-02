@@ -1,10 +1,10 @@
 import { Tag } from '@/components/ui/tag'
 
-export type Nivel = 'beginner' | 'intermediate' | 'advanced' | 'tools'
+export type Level = 'beginner' | 'intermediate' | 'advanced' | 'tools'
 
 interface ContentSectionProps {
   title: string
-  level?: Nivel
+  level?: Level
   children: React.ReactNode
 }
 

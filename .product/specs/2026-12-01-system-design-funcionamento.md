@@ -20,27 +20,27 @@ Esta spec define **como a seção funciona**: rotas, layouts, navegação, visõ
 
 - Hoje todas as rotas ficam dentro de um único `<AppLayout>` (`src/app/App.tsx:35-66`). O layout tem a sidebar QP, o drawer mobile e o footer (`src/app/components/layout/app-layout.tsx:20-41`).
 - A sidebar QP é escrita à mão em `src/data/navigation.ts`.
-- O SEO lê registros TS puros: `scripts/lib/rotas-seo.mjs:3-4,49-61` importa `src/data/tecnologias.ts` e `src/data/4noobs.ts`. `scripts/gerar-og.mjs` e `scripts/gerar-html.mjs` só dependem de `listarRotas()`.
+- O SEO lê registros TS puros: `scripts/lib/rotas-seo.mjs:3-4,49-61` importa `src/data/technologies.ts` e `src/data/4noobs.ts`. `scripts/gerar-og.mjs` e `scripts/gerar-html.mjs` só dependem de `listarRotas()`.
 - Nenhuma página usa query string para estado de UI hoje.
 
 ## Decisões
 
 1. **Piso de conhecimento.** A seção assume que a pessoa já escreveu um programa simples e já consumiu uma API web. Esta é uma exceção à `STRATEGY.md`, registrada na decisão [0002](../decisions/0002-system-design-assume-o-basico.md).
-2. **Catálogo sem progresso.** Cada tópico é uma página solta. "Ajuda ter lido" e "Próximo" são sugestões, nunca bloqueiam a leitura. O questionário não salva resultado. Isso segue a `STRATEGY.md`: sem trilha obrigatória.
+2. **Progresso de leitura, sem trilha obrigatória.** Cada tópico é uma página solta. "Ajuda ter lido" e "Próximo" são sugestões, nunca bloqueiam a leitura. Um tópico fica lido quando a cena chega ao último passo, por qualquer caminho (botão, teclado ou `?passo=N`). Os slugs lidos ficam no `localStorage`, na chave `qp:system-design-lidos:v1`. Não há como desmarcar. O questionário não salva resultado.
 3. **Duas áreas com layouts diferentes.**
    - `/system-design` é a **apresentação**, no layout QP. A sidebar QP tem um único item "System Design" que aponta para ela.
    - `/system-design/:topico` é a **área de estudo**, num layout próprio. O slug do tópico é em pt-BR (`como-uma-requisicao-viaja`).
-4. **Apresentação.** Ela mostra o piso, os níveis dos tópicos, o público e o perfil de quem estuda cada nível, e tem **um link por nível**. O link aponta para o primeiro tópico daquele nível, calculado pelo registro, com `?visao=nivel`. Um nível sem tópico publicado aparece sem link.
+4. **Apresentação.** Ela mostra o piso, os níveis dos tópicos, o público e o perfil de quem estuda cada nível, e tem **um link por nível**. O link aponta para o primeiro tópico daquele nível, calculado pelo registro. Um nível sem tópico publicado aparece sem link.
 5. **Layout próprio.** Ele tem o mesmo esqueleto do `AppLayout`: uma sidebar fixa no desktop e um drawer no mobile. A sidebar QP dá lugar à sidebar própria. No topo dela ficam "← QueroProgramar" (`/`) e "Sobre a seção" (`/system-design`). A paleta é `metal-*`, o conteúdo usa a largura ampla e não há footer QP.
-6. **Três visões do catálogo, na sidebar própria.** O seletor `[ Área | Problema | Nível ]` agrupa os tópicos. A visão vai na query string `?visao=area|problema|nivel`:
-   - sem parâmetro ou com valor inválido, a visão é "área";
-   - a visão "área" não escreve o parâmetro;
-   - a troca usa `replace`, então o voltar do navegador sai da página em vez de percorrer as visões;
-   - os links internos da área preservam `?visao=`.
-7. **Problemas são uma lista fechada.** Um objeto id → rótulo no registro. O tópico guarda só os ids, e um id inválido quebra o `tsc`. A lista exata fica para a #4.
-8. **Registro único em `src/data/system-design.ts`**, indexado por slug. Ele guarda tópicos, problemas, módulos e níveis, só com dado e `import type`, porque o Node o importa sem o alias `@/` (decisão [0001](../decisions/0001-conteudo-em-ts-sem-mdx.md)). A cena, o questionário, o código e a prosa TSX ficam em `src/features/system-design/` e são localizados pelo slug.
-9. **Metadados do tópico:** `titulo`, `descricao`, `modulo` (um), `nivel` (um), `problemas` (vários ids) e `antes` (vários slugs, opcional).
-10. **"Próximo" é calculado.** Ele segue a ordem do registro dentro do módulo. No último tópico de um módulo, aponta para o primeiro tópico do módulo seguinte. No último tópico de todos, não aparece. Ele não depende da visão ativa. Não há campo `proximo`.
+6. **Um agrupamento só: o módulo.** A sidebar própria lista os módulos numerados na ordem do registro (`01. Fundamentos`), cada um com uma pasta de cor própria:
+   - accordion com um módulo aberto por vez; o módulo do tópico ativo abre ao entrar e ao navegar para outro módulo;
+   - o contador mostra lidos/publicados (`1/4`); um módulo sem tópico publicado mostra "em breve";
+   - dentro do módulo, os publicados vêm primeiro, com ✓ quando lidos, e depois os planejados, sem link;
+   - um módulo sem tópico nenhum, nem planejado, aparece apagado e não abre.
+7. **Tópicos planejados no registro.** A lista `topicosPlanejadosSystemDesign` guarda título e módulo de cada tópico ainda não publicado. Ao publicar, o tópico sai dela e entra em `topicosSystemDesign`. O planejado não tem rota nem SEO.
+8. **Registro único em `src/data/system-design.ts`**, indexado por slug. Ele guarda tópicos publicados, tópicos planejados, módulos e níveis, só com dado e `import type`, porque o Node o importa sem o alias `@/` (decisão [0001](../decisions/0001-conteudo-em-ts-sem-mdx.md)). A cena, o questionário, o código e a prosa TSX ficam em `src/features/system-design/` e são localizados pelo slug.
+9. **Metadados do tópico:** `titulo`, `descricao`, `modulo` (um), `nivel` (um) e `antes` (vários slugs, opcional).
+10. **"Próximo" é calculado.** Ele segue a ordem do registro dentro do módulo. No último tópico de um módulo, aponta para o primeiro tópico do módulo seguinte. No último tópico de todos, não aparece. Não há campo `proximo`.
 11. **SEO.** `rotas-seo.mjs` ganha uma rota por tópico (`secao: 'System Design'`), então cada tópico tem HTML pré-gerado e imagem OG. `/system-design` entra em `src/data/seo.json`.
 
 ```
@@ -49,12 +49,12 @@ sidebar QP ─▶ System Design (um link)
                  ▼
 /system-design ─────────── layout QP (AppLayout)
   apresentação: piso, níveis, público, perfil
-  um link por nível ─▶ 1º tópico do nível ?visao=nivel
+  um link por nível ─▶ 1º tópico do nível
                  │
                  ▼
 /system-design/:topico ─── layout próprio
   sidebar própria: ← QueroProgramar · Sobre a seção
-                   [Área|Problema|Nível]  (?visao=, replace)
+                   01..09 módulos em accordion · ✓ lido · lidos/publicados
   tópico: "Ajuda ter lido" (antes) · conteúdo · Próximo (calculado)
 
 src/data/system-design.ts ── fonte única (Node lê: só dado + import type)
@@ -100,18 +100,12 @@ Registro (`src/data/system-design.ts`):
 
 ```ts
 // scripts/lib/rotas-seo.mjs importa este arquivo no Node, sem o alias @/. Use só dado e `import type`.
-export const problemasSystemDesign = {
-  'site-lento': 'O site ficou lento',
-  // a lista exata fica para a #4
-} as const
-
 export const topicosSystemDesign = {
   'como-uma-requisicao-viaja': {
     titulo: 'Como uma requisição viaja',
     descricao: '...',
     modulo: 'fundamentos',
     nivel: 'iniciante',
-    problemas: ['site-lento'],
   },
 } satisfies Record<string, TopicoSystemDesign>
 ```
@@ -133,15 +127,18 @@ const rotasSystemDesign = Object.entries(topicosSystemDesign).map(([slug, topico
 - Dado que estou em qualquer página do QP, quando clico em "System Design" na sidebar, então abro `/system-design` no layout QP.
 
 **Link por nível**
-- Dado que o nível "iniciante" tem tópicos, quando clico no link dele na apresentação, então abro o primeiro tópico desse nível no layout próprio com `?visao=nivel`, e a sidebar própria agrupa por nível.
+- Dado que o nível "iniciante" tem tópicos, quando clico no link dele na apresentação, então abro o primeiro tópico desse nível no layout próprio, com o módulo dele aberto na sidebar.
 - Dado que um nível não tem tópico publicado, então a apresentação mostra a descrição dele sem link.
 
-**Visões**
-- Dado que abro `/system-design/latencia-e-vazao`, então a sidebar agrupa por área.
-- Dado que abro `/system-design/latencia-e-vazao?visao=xyz`, então a sidebar agrupa por área.
-- Dado que estou na visão por área, quando troco para "Problema", então a URL vira `?visao=problema` sem uma entrada nova no histórico, e o voltar me tira da página.
-- Dado que estou com `?visao=problema`, quando clico num tópico da sidebar, então o tópico abre ainda com `?visao=problema`.
-- Dado que um tópico tem dois problemas, então ele aparece nos dois grupos da visão por problema.
+**Sidebar e progresso**
+- Dado que abro `/system-design/sincrono`, então a sidebar mostra os 9 módulos e só "01. Fundamentos" está aberto, com "Síncrono" em destaque.
+- Dado que Fundamentos está aberto, quando clico em "02. Escala", então Escala abre com os planejados sem link, e Fundamentos fecha.
+- Dado que estou em Escala aberto, quando clico em "Próximo" e o próximo tópico é de outro módulo, então o módulo dele abre.
+- Dado que avanço a cena de "Latência e throughput" até o último passo, então o tópico ganha ✓ na sidebar e o contador de Fundamentos sobe de `0/4` para `1/4`, sem recarregar a página.
+- Dado que estou no passo 5 de 6, então o tópico ainda não está lido.
+- Dado que fecho e reabro o navegador, então os tópicos lidos continuam com ✓.
+- Dado que o `localStorage` tem um slug que não existe mais, então ele é ignorado e não conta no contador.
+- Dado que "Arquitetura" não tem tópico publicado nem planejado, então ele aparece apagado, com "em breve", e não abre.
 
 **Antes e próximo**
 - Dado que o tópico tem `antes`, então ele mostra "Ajuda ter lido" com links, e a leitura não fica bloqueada.
@@ -154,22 +151,27 @@ const rotasSystemDesign = Object.entries(topicosSystemDesign).map(([slug, topico
 
 **SEO e compatibilidade**
 - Dado que rodo `pnpm build`, então cada tópico do registro ganha HTML em `dist/system-design/<slug>.html` e uma imagem OG em `dist/og/system-design-<slug>.png`, e entra no `sitemap.xml`.
-- Dado que um tópico usa um id de problema que não existe, então o `tsc` falha no `pnpm build`.
-- Dado que alguém cola um link de tópico com ou sem `?visao=`, então o tópico abre. A URL do tópico não depende da visão.
+- Dado que um tópico ou um planejado usa um id de módulo que não existe, então o `tsc` falha no `pnpm build`.
+- Dado que alguém cola um link antigo com `?visao=`, então o tópico abre e o parâmetro é ignorado.
 - Dado que as outras rotas do QP já existem, então elas continuam no layout QP sem mudança visível.
 
 ## O que não faz
 
-- Marcar como lido, progresso e trilha com sequência. Exigiriam uma exceção nova à `STRATEGY.md`.
+- Trilha com sequência obrigatória, desmarcar um tópico lido e sincronizar o progresso entre navegadores.
 - Tradução da seção.
 - Uma página por módulo, ou um índice dentro da área de estudo.
 
 ## Depende de
 
-- #4: a lista de problemas, os módulos, os níveis e o texto de público e perfil da apresentação.
+- #4: os módulos, os níveis e o texto de público e perfil da apresentação.
 - #5: os campos de cena, questionário, código e recursos do tópico.
 - #6: o motor de cena e o espaço que ela ocupa no layout próprio.
 
 ## Onde está
 
-Ainda não implementado. Destino: `src/data/system-design.ts`, `src/features/system-design/`, `src/app/App.tsx`, `src/data/navigation.ts`, `src/data/seo.json`, `scripts/lib/rotas-seo.mjs`.
+- Registro: `src/data/system-design.ts` (lido no Node por `scripts/lib/rotas-seo.mjs`).
+- Rotas: dois layout routes em `src/app/App.tsx`. O layout próprio reaproveita o `AppLayout` com a prop `sidebar`, e o drawer mobile recebe a mesma sidebar.
+- Apresentação: `src/features/system-design/pages/system-design-overview.tsx`.
+- Sidebar própria: `pages/system-design-sidebar.tsx` e `lib/system-design-catalogo.ts` (grupos, próximo, primeiro tópico por nível).
+- Progresso: `lib/system-design-progresso.ts` (store no `localStorage`) e `hooks/use-topicos-lidos.ts`. A cena chama `aoTerminar` no último passo.
+- SEO do cliente: `src/app/lib/seo.ts`.

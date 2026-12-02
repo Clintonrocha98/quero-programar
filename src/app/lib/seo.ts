@@ -1,72 +1,81 @@
-import { categorias4Noobs, ehCategoria4Noobs } from '@/data/4noobs'
-import { ehTecnologia, tecnologias } from '@/data/tecnologias'
+import { fourNoobsCategories, isFourNoobsCategory } from '@/data/4noobs'
+import { isTechnology, technologies } from '@/data/technologies'
+import { isSystemDesignTopic, systemDesignTopics } from '@/data/system-design'
 import seoData from '@/data/seo.json'
 
 export interface SeoMeta {
-  titulo: string
-  descricao: string
-  secao: string
+  title: string
+  description: string
+  section: string
 }
 
-const rotasEstaticas = seoData.rotas as Record<string, SeoMeta | undefined>
+const staticRoutes = seoData.routes as Record<string, SeoMeta | undefined>
 
-export const NOME_SITE = seoData.site.nome
+export const SITE_NAME = seoData.site.name
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://quero-programar.pages.dev').replace(/\/+$/, '')
 
-export const SEO_PADRAO: SeoMeta = {
-  titulo: seoData.rotas['/'].titulo,
-  descricao: seoData.site.descricao,
-  secao: seoData.rotas['/'].secao,
+export const DEFAULT_SEO: SeoMeta = {
+  title: seoData.routes['/'].title,
+  description: seoData.site.description,
+  section: seoData.routes['/'].section,
 }
 
-/** Monta o titulo da aba a partir do titulo curto da pagina. */
-export function montarTitulo(titulo: string): string {
-  return titulo === NOME_SITE ? titulo : `${titulo} | ${NOME_SITE}`
+export function buildTitle(title: string): string {
+  return title === SITE_NAME ? title : `${title} | ${SITE_NAME}`
 }
 
-function normalizarRota(pathname: string): string {
-  const semBarraFinal = pathname.replace(/\/+$/, '')
-  return semBarraFinal === '' ? '/' : semBarraFinal.toLowerCase()
+function normalizeRoute(pathname: string): string {
+  const withoutTrailingSlash = pathname.replace(/\/+$/, '')
+  return withoutTrailingSlash === '' ? '/' : withoutTrailingSlash.toLowerCase()
 }
 
-function extrairId(rota: string, prefixo: string): string | null {
-  if (!rota.startsWith(prefixo)) {
+function extractId(route: string, prefix: string): string | null {
+  if (!route.startsWith(prefix)) {
     return null
   }
 
-  const id = rota.slice(prefixo.length)
+  const id = route.slice(prefix.length)
   return id === '' || id.includes('/') ? null : id
 }
 
-/** Resolve os metadados de SEO de qualquer rota do site. */
-export function resolverSeo(pathname: string): SeoMeta {
-  const rota = normalizarRota(pathname)
+export function resolveSeo(pathname: string): SeoMeta {
+  const route = normalizeRoute(pathname)
 
-  const estatica = rotasEstaticas[rota]
-  if (estatica) {
-    return estatica
+  const staticRoute = staticRoutes[route]
+  if (staticRoute) {
+    return staticRoute
   }
 
-  const idTecnologia = extrairId(rota, '/tecnologias/')
-  if (idTecnologia && ehTecnologia(idTecnologia)) {
-    const tecnologia = tecnologias[idTecnologia]
+  const technologyId = extractId(route, '/tecnologias/')
+  if (technologyId && isTechnology(technologyId)) {
+    const technology = technologies[technologyId]
     return {
-      titulo: tecnologia.titulo,
-      descricao: tecnologia.descricao,
-      secao: 'Tecnologias',
+      title: technology.title,
+      description: technology.description,
+      section: 'Tecnologias',
     }
   }
 
-  const idCategoria = extrairId(rota, '/he4rt/4noobs/')
-  if (idCategoria && ehCategoria4Noobs(idCategoria)) {
-    const categoria = categorias4Noobs[idCategoria]
+  const categoryId = extractId(route, '/he4rt/4noobs/')
+  if (categoryId && isFourNoobsCategory(categoryId)) {
+    const category = fourNoobsCategories[categoryId]
     return {
-      titulo: `${categoria.titulo} 4Noobs`,
-      descricao: categoria.descricao,
-      secao: 'He4rt 4Noobs',
+      title: `${category.title} 4Noobs`,
+      description: category.description,
+      section: 'He4rt 4Noobs',
     }
   }
 
-  return SEO_PADRAO
+  const topicSlug = extractId(route, '/system-design/')
+  if (topicSlug && isSystemDesignTopic(topicSlug)) {
+    const topic = systemDesignTopics[topicSlug]
+    return {
+      title: topic.title,
+      description: topic.description,
+      section: 'System Design',
+    }
+  }
+
+  return DEFAULT_SEO
 }

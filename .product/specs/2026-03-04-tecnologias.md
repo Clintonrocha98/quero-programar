@@ -25,4 +25,4 @@ Toda semana alguém pergunta na comunidade onde aprender uma linguagem ou tecnol
 
 ## Onde está
 
-`src/data/tecnologias.ts`, `src/features/tecnologias/data/tecnologias-*.ts`, `src/features/tecnologias/pages/technologies-list.tsx`, `src/features/tecnologias/pages/technology-details.tsx`.
+`src/data/technologies.ts`, `src/features/tecnologias/data/tecnologias-*.ts`, `src/features/technologies/pages/technologies-list.tsx`, `src/features/technologies/pages/technology-details.tsx`.

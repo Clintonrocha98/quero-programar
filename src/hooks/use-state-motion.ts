@@ -15,8 +15,8 @@ export function useStateMotion(animate: (instant: boolean) => void, { scope, dep
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       animate(firstRun.current || reduceMotion)
       firstRun.current = false
-      // O revert do unmount (e o do StrictMode) volta o elemento ao estilo natural.
-      // A próxima montagem aplica o estado de novo sem animar.
+      // The revert on unmount (and the StrictMode revert) gives the element back its natural style.
+      // The next mount applies the state again without animation.
       return () => {
         firstRun.current = true
       }

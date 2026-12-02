@@ -81,8 +81,8 @@ O build executa três etapas:
 
 ```
 vite build           →  dist/index.html + assets
-gerar-og.mjs         →  dist/og/<rota>.png     (uma imagem 1200x630 por rota)
-gerar-html.mjs       →  dist/<rota>.html       (meta tags por rota)
+generate-og.mjs      →  dist/og/<rota>.png     (uma imagem 1200x630 por rota)
+generate-html.mjs    →  dist/<rota>.html       (meta tags por rota)
                         dist/sitemap.xml
                         dist/robots.txt
 ```
@@ -90,7 +90,7 @@ gerar-html.mjs       →  dist/<rota>.html       (meta tags por rota)
 Os metadados vêm de duas fontes:
 
 - `src/data/seo.json` define título, descrição e seção das rotas fixas.
-- `src/data/tecnologias.ts` e `src/data/4noobs.ts` definem os metadados das rotas de tecnologia e de 4Noobs.
+- `src/data/technologies.ts` e `src/data/4noobs.ts` definem os metadados das rotas de tecnologia e de 4Noobs.
 
 O componente `useSeo` (`src/app/hooks/use-seo.ts`) atualiza o título e as meta tags durante a navegação no cliente. O prerender atende o crawler. O hook atende o usuário.
 
@@ -115,7 +115,7 @@ O valor alimenta `og:url`, `og:image`, o canonical e o sitemap.
 pnpm build:seo
 ```
 
-O comando exige um `dist` existente. As fontes usadas pelas imagens ficam em `scripts/og/fontes`.
+O comando exige um `dist` existente. As fontes usadas pelas imagens ficam em `scripts/og/fonts`.
 
 ## Guia de Contribuição de Conteúdo
 
@@ -123,54 +123,54 @@ O conteúdo é dado TS e componentes TSX. O `tsc` valida tudo: um id de recurso,
 
 ### Como adicionar um recurso
 
-Todo link externo fica uma vez só em `src/data/recursos.ts`. Procure a URL antes de criar: o recurso pode já existir.
+Todo link externo fica uma vez só em `src/data/resources.ts`. Procure a URL antes de criar: o recurso pode já existir.
 
 ```ts
-export const recursos = {
+export const resources = {
   'o-livro-de-rust': {
-    titulo: 'O Livro de Rust',
+    title: 'O Livro de Rust',
     url: 'https://doc.rust-lang.org/book/',
-    tipo: 'documentacao',
-    porque: 'A documentação oficial, do básico ao avançado.',
+    kind: 'documentacao',
+    why: 'A documentação oficial, do básico ao avançado.',
   },
-} satisfies Record<string, Recurso>
+} satisfies Record<string, Resource>
 ```
 
-O `tipo` é um dos valores de `TipoMaterial` (`src/types/conteudo.ts`).
+O `kind` é um dos valores de `MaterialKind` (`src/types/content.ts`).
 
 ### Como adicionar uma nova tecnologia
 
-1.  **Registre a tecnologia** em `src/data/tecnologias.ts`. A chave vira a URL (`/tecnologias/rust`) e o SEO sai sozinho:
+1.  **Registre a tecnologia** em `src/data/technologies.ts`. A chave vira a URL (`/tecnologias/rust`) e o SEO sai sozinho:
 
     ```ts
     rust: {
-      titulo: 'Rust',
-      descricao: 'Uma linguagem focada em segurança e performance.',
-      cor: 'bg-orange-600',
+      title: 'Rust',
+      description: 'Uma linguagem focada em segurança e performance.',
+      color: 'bg-orange-600',
     },
     ```
 
-2.  **Escreva as seções** em `src/features/tecnologias/data/tecnologias-rust.ts`:
+2.  **Escreva as seções** em `src/features/technologies/data/technologies-rust.ts`:
 
     ```ts
-    import type { Secao } from '@/types/conteudo'
+    import type { Section } from '@/types/content'
 
-    export const secoesRust: Secao[] = [
+    export const rustSections: Section[] = [
       {
-        titulo: 'Recursos Básicos',
-        nivel: 'beginner',
+        title: 'Recursos Básicos',
+        level: 'beginner',
         intro: 'Comece pela documentação oficial.',
-        blocos: [
-          { recursos: ['o-livro-de-rust'] },
-          { dica: 'insight', texto: 'Comece pelo Ownership e Borrowing!' },
+        blocks: [
+          { resources: ['o-livro-de-rust'] },
+          { tip: 'insight', text: 'Comece pelo Ownership e Borrowing!' },
         ],
       },
     ]
     ```
 
-    Um recurso pode trocar o título ou o porquê só nesta página: `{ recurso: 'o-livro-de-rust', porque: '...' }`.
+    Um recurso pode trocar o título ou o porquê só nesta página: `{ resource: 'o-livro-de-rust', why: '...' }`.
 
-3.  **Ligue as seções** em `src/features/tecnologias/data/tecnologias-secoes.ts`. O `tsc` avisa se faltar.
+3.  **Ligue as seções** em `src/features/technologies/data/technologies-sections.ts`. O `tsc` avisa se faltar.
 
 4.  **Ícone (opcional):** adicione um `case` em `src/components/technology-icon.tsx`.
 
@@ -178,7 +178,7 @@ As categorias 4Noobs seguem o mesmo caminho, com `src/data/4noobs.ts` e `src/fea
 
 ### Páginas com texto corrido
 
-A mentoria e o plano de estudos são componentes TSX (`src/features/mentoria/components/paginas/`, `src/features/plano-de-estudos/components/`). Escreva o texto em JSX: `<h2>`, `<p>`, `<ul>`, `<strong>`. Use `<Link to>` para link interno e `ResourceCard` para link de estudo.
+A mentoria e o plano de estudos são componentes TSX (`src/features/mentoring/components/content/`, `src/features/study-plan/components/`). Escreva o texto em JSX: `<h2>`, `<p>`, `<ul>`, `<strong>`. Use `<Link to>` para link interno e `ResourceCard` para link de estudo.
 
 ### Componentes de conteúdo
 

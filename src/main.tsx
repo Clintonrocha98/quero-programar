@@ -5,10 +5,10 @@ import '@fontsource-variable/jetbrains-mono'
 import App from '@/app/App.tsx'
 import './index.css'
 
-const raiz = document.getElementById('root')
-if (!raiz) throw new Error('index.html não tem o elemento #root')
+const root = document.getElementById('root')
+if (!root) throw new Error('index.html não tem o elemento #root')
 
-ReactDOM.createRoot(raiz).render(
+ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,

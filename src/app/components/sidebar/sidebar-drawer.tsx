@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { useSidebar } from '@/app/hooks/use-sidebar'
 import { Sidebar } from './sidebar'
@@ -6,7 +6,14 @@ import { cn } from '@/lib/utils'
 import { gsap } from '@/lib/gsap'
 import { useStateMotion } from '@/hooks/use-state-motion'
 
-export function SidebarDrawer() {
+interface SidebarDrawerProps {
+  children?: ReactNode
+  hiddenFrom?: 'lg' | 'xl'
+}
+
+const hide = { lg: 'lg:hidden', xl: 'xl:hidden' }
+
+export function SidebarDrawer({ children, hiddenFrom = 'lg' }: SidebarDrawerProps) {
   const { isOpen, closeSidebar } = useSidebar()
   const drawerRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
@@ -54,12 +61,19 @@ export function SidebarDrawer() {
     }
   }, [isOpen, closeSidebar])
 
+  const closeOnNavigate = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (event.target instanceof Element && event.target.closest('a')) {
+      closeSidebar()
+    }
+  }
+
   return (
     <>
       <div
         ref={overlayRef}
         className={cn(
-          'fixed inset-0 z-40 bg-metal-950/50 backdrop-blur-sm lg:hidden',
+          'fixed inset-0 z-40 bg-metal-950/50 backdrop-blur-sm',
+          hide[hiddenFrom],
           !isOpen && 'pointer-events-none',
         )}
         aria-hidden="true"
@@ -67,10 +81,14 @@ export function SidebarDrawer() {
 
       <div
         ref={drawerRef}
-        className="fixed inset-y-0 left-0 z-50 w-72 bg-metal-950 border-r border-metal-800 shadow-xl lg:hidden"
+        className={cn(
+          'fixed inset-y-0 left-0 z-50 w-72 bg-metal-950 border-r border-metal-800 shadow-xl',
+          hide[hiddenFrom],
+        )}
         role="dialog"
         aria-modal="true"
         aria-label="Menu de navegação"
+        inert={!isOpen}
       >
         <div className="flex items-center justify-between h-16 px-4 border-b border-metal-800">
           <span className="font-bold text-lg text-metal-100">Menu</span>
@@ -83,8 +101,8 @@ export function SidebarDrawer() {
           </button>
         </div>
 
-        <div className="overflow-y-auto h-[calc(100vh-4rem)]">
-          <Sidebar />
+        <div className="overflow-y-auto h-[calc(100vh-4rem)]" onClick={closeOnNavigate}>
+          {children ?? <Sidebar />}
         </div>
       </div>
     </>

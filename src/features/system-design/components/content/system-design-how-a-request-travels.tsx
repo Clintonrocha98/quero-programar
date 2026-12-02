@@ -1,0 +1,58 @@
+import { TabbedCode } from '@/features/system-design/components/tabbed-code'
+import { requestExample } from '@/features/system-design/data/system-design-how-a-request-travels'
+
+export function RequestCode() {
+  return (
+    <>
+      <p>
+        Dá para medir cada parada. No servidor, o cURL informa o tempo de cada fase de uma chamada. No navegador, a{' '}
+        <strong>Navigation Timing API</strong> faz o mesmo para a página que acabou de carregar.
+      </p>
+      <TabbedCode example={requestExample} />
+      <p>
+        A fase de <strong>espera</strong> (do envio da requisição ao primeiro byte da resposta) junta o servidor e o
+        banco. Se ela é pequena e o total é grande, o problema está na rede, não no código.
+      </p>
+    </>
+  )
+}
+
+export function RequestRealWorld() {
+  return (
+    <>
+      <p>
+        Cenário ilustrativo, com números aproximados. Uma loja brasileira hospeda o servidor nos Estados Unidos, na
+        costa leste. Do Brasil até lá, cada ida e volta na rede leva cerca de 120 ms. Abrir a conexão (TCP e TLS) custa
+        duas voltas: 240 ms antes do primeiro byte. O servidor responde em 15 ms.
+      </p>
+      <p>
+        O time passa uma semana otimizando consultas e ganha 10 ms. Depois, coloca uma <strong>CDN</strong> (rede de
+        servidores espalhados pelo mundo, perto de quem acessa) na frente do site. A conexão passa a ser aberta em São
+        Paulo, e cada volta cai para cerca de 10 ms. A página fica mais de 200 ms mais rápida sem mudar uma linha de
+        código da loja.
+      </p>
+      <p>A lição: meça o caminho inteiro antes de escolher o que otimizar.</p>
+    </>
+  )
+}
+
+export function RequestTradeOffs() {
+  return (
+    <ul>
+      <li>
+        <strong>Tempo de vida do DNS (TTL).</strong> Um TTL alto deixa a resposta em cache por mais tempo e acelera as
+        visitas. O preço: quando você troca o IP do site, parte das pessoas continua indo ao endereço antigo até o cache
+        expirar.
+      </li>
+      <li>
+        <strong>Índice no banco.</strong> Um índice (uma estrutura que acha linhas sem ler a tabela inteira) leva a
+        consulta de segundos para milissegundos. O preço: cada escrita também atualiza o índice, e ele ocupa espaço em
+        disco.
+      </li>
+      <li>
+        <strong>Reaproveitar a conexão.</strong> Com <em>keep-alive</em> e HTTP/2, o navegador paga o TCP e o TLS uma
+        vez e manda várias requisições pela mesma conexão. O preço: cada conexão aberta ocupa memória no servidor.
+      </li>
+    </ul>
+  )
+}
