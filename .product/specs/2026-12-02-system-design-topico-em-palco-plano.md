@@ -61,7 +61,7 @@ Cinco riscos que nenhum teste de tarefa pega sozinho, e onde cada um é coberto:
 
 ---
 
-### Tarefa 1: Schema na grade isométrica e trechos com tipo
+### Task 1 — Schema na grade isométrica e trechos com tipo
 
 **Arquivos:**
 - Modificar: `src/features/system-design/types/system-design.ts:6-21`
@@ -139,7 +139,7 @@ git commit -m "refactor(system-design): posicionar entidades na grade isométric
 
 ---
 
-### Tarefa 2: Formas isométricas e o palco SVG
+### Task 2 — Formas isométricas e o palco SVG
 
 **Arquivos:**
 - Criar: `src/features/system-design/components/formas-isometricas.tsx`
@@ -211,7 +211,7 @@ Antes, `git add src/features/system-design/components/formas-isometricas.tsx`.
 
 ---
 
-### Tarefa 3: Movimento — timeline, pacotes, pausa e métricas
+### Task 3 — Movimento — timeline, pacotes, pausa e métricas
 
 **Arquivos:**
 - Modificar: `src/features/system-design/hooks/use-cena-motion.ts`
@@ -272,7 +272,7 @@ git commit -m "feat(system-design): animar passos, pacotes por tipo e pausa da c
 
 ---
 
-### Tarefa 4: Layout em palco, drawer de módulos e linha de passos
+### Task 4 — Layout em palco, drawer de módulos e linha de passos
 
 **Arquivos:**
 - Modificar: `src/app/components/sidebar/sidebar-drawer.tsx:9-11,71,80`
@@ -322,7 +322,7 @@ git commit -m "feat(system-design): página do tópico em palco fixo com drawer 
 
 ---
 
-### Tarefa 5: Painel de abas e aba Passo
+### Task 5 — Painel de abas e aba Passo
 
 **Arquivos:**
 - Criar: `src/features/system-design/components/painel-topico.tsx`
@@ -381,7 +381,7 @@ git commit -m "feat(system-design): painel de abas com passo, código, mundo rea
 
 ---
 
-### Tarefa 6: Limpeza, specs e checks completos
+### Task 6 — Limpeza, specs e checks completos
 
 **Arquivos:**
 - Apagar: `src/features/system-design/prototipo-visual/` (pasta inteira)
