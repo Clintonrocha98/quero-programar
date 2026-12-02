@@ -9,6 +9,7 @@ interface AppLayoutProps {
   children: ReactNode
   largura?: LarguraLayout
   rodape?: boolean
+  sidebar?: ReactNode
 }
 
 const classesLargura: Record<LarguraLayout, string> = {
@@ -17,14 +18,14 @@ const classesLargura: Record<LarguraLayout, string> = {
   ampla: 'max-w-[1440px]',
 }
 
-export function AppLayout({ children, largura = 'padrao', rodape = true }: AppLayoutProps) {
+export function AppLayout({ children, largura = 'padrao', rodape = true, sidebar }: AppLayoutProps) {
   return (
     <div className="min-h-screen bg-metal-950">
-      <SidebarDrawer />
+      <SidebarDrawer>{sidebar}</SidebarDrawer>
 
       <aside className="hidden lg:fixed lg:inset-y-0 lg:z-30 lg:flex lg:w-72 lg:flex-col">
         <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-metal-800 bg-metal-950 pt-4">
-          <Sidebar showLogo />
+          {sidebar ?? <Sidebar showLogo />}
         </div>
       </aside>
 

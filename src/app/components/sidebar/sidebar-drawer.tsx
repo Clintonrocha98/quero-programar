@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { useSidebar } from '@/app/hooks/use-sidebar'
 import { Sidebar } from './sidebar'
@@ -6,7 +6,11 @@ import { cn } from '@/lib/utils'
 import { gsap } from '@/lib/gsap'
 import { useStateMotion } from '@/hooks/use-state-motion'
 
-export function SidebarDrawer() {
+interface SidebarDrawerProps {
+  children?: ReactNode
+}
+
+export function SidebarDrawer({ children }: SidebarDrawerProps) {
   const { isOpen, closeSidebar } = useSidebar()
   const drawerRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
@@ -54,6 +58,12 @@ export function SidebarDrawer() {
     }
   }, [isOpen, closeSidebar])
 
+  const fecharAoNavegar = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (event.target instanceof Element && event.target.closest('a')) {
+      closeSidebar()
+    }
+  }
+
   return (
     <>
       <div
@@ -83,8 +93,8 @@ export function SidebarDrawer() {
           </button>
         </div>
 
-        <div className="overflow-y-auto h-[calc(100vh-4rem)]">
-          <Sidebar />
+        <div className="overflow-y-auto h-[calc(100vh-4rem)]" onClick={fecharAoNavegar}>
+          {children ?? <Sidebar />}
         </div>
       </div>
     </>
