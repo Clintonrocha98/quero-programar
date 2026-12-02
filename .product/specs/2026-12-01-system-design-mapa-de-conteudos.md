@@ -18,25 +18,25 @@ O núcleo da seção são os tópicos de um teste técnico de nível pleno que o
 
 ## Contexto
 
-- O registro único fica em `src/data/system-design.ts` e guarda tópicos, problemas, módulos e níveis (spec do funcionamento, decisão 8).
-- Os metadados do tópico são `titulo`, `descricao`, `modulo`, `nivel`, `problemas` e `antes` (decisão 9).
+- O registro único fica em `src/data/system-design.ts` e guarda tópicos publicados, tópicos planejados, módulos e níveis (spec do funcionamento, decisão 8).
+- Os metadados do tópico são `titulo`, `descricao`, `modulo`, `nivel` e `antes` (decisão 9).
 - O "Próximo" segue a ordem do registro dentro do módulo e passa ao primeiro tópico do módulo seguinte (decisão 10). A ordem dos módulos e dos tópicos é, então, o caminho de leitura padrão.
 - A `STRATEGY.md` (`Princípios de curadoria`) já exige que todo recurso seja gratuito de forma permanente e tenha nível, tipo e uma frase de porquê.
 
 ## Decisões
 
-1. **Sete módulos, nesta ordem:** Fundamentos → Escala → Dados → Confiabilidade → Comunicação assíncrona → Segurança → Sistemas inteiros. Confiabilidade vem antes de Comunicação assíncrona porque retry e timeout motivam fila, idempotência e DLQ. Sistemas inteiros fica por último porque cada sistema junta tópicos de vários módulos.
+1. **Nove módulos, nesta ordem:** Fundamentos → Escala → Armazenamento → Confiabilidade → Comunicação → Arquitetura → Segurança → Entrega → Sistemas completos. Confiabilidade vem antes de Comunicação porque retry e timeout motivam fila, idempotência e DLQ. Sistemas completos fica por último porque cada sistema junta tópicos de vários módulos. Arquitetura e Entrega ainda não têm tópico planejado.
 2. **A v1 publica só Fundamentos, com quatro tópicos:** Como uma requisição viaja, Latência e throughput, Síncrono e Assíncrono. O recorte evita repetição:
    - *Como uma requisição viaja*: o caminho de uma chamada (DNS, TCP, servidor, resposta).
    - *Latência e throughput*: como medir o tempo de uma chamada e quantas o sistema aguenta.
    - *Síncrono*: o cliente espera, e uma cadeia de chamadas soma latências. É a dor que motiva a fila.
    - *Assíncrono*: o conceito de não esperar o resultado, as formas (callback, evento, fila) e o custo de cada uma.
-3. **Os 12 tópicos do teste técnico são tópicos próprios.** Nove ficam em Comunicação assíncrona e três em Confiabilidade. O texto público não cita a empresa nem o enunciado.
+3. **Os 12 tópicos do teste técnico são tópicos próprios.** Nove ficam em Comunicação e três em Confiabilidade. O texto público não cita a empresa nem o enunciado.
    - *Concorrência entre workers* é o padrão *competing consumers*, por isso fica na fila e não em Dados.
    - *Backfill junto com tempo real* e *Isolamento entre tenants* (o *noisy neighbor*) são problemas de fila.
    - *Aceitar agora, processar depois* é o padrão concreto (`202 Accepted`, id e endpoint de status). *Assíncrono*, em Fundamentos, é o conceito.
 4. **Ingestão de webhooks** é o primeiro sistema inteiro. Ele junta idempotência, ordem, mensagem veneno, backfill e isolamento num caso só.
-5. **O registro só recebe um tópico quando ele é publicado.** O mapa desta spec é o plano. Acrescentar um tópico é uma entrada no registro mais os arquivos dele em `src/features/system-design/`. Acrescentar um módulo é um id a mais na lista de módulos.
+5. **O registro guarda os tópicos publicados e os planejados, em listas separadas.** Um planejado é só título e módulo, em `topicosPlanejadosSystemDesign`, e aparece na sidebar sem link. Publicar um tópico é tirá-lo dessa lista, criar a entrada em `topicosSystemDesign` e os arquivos dele em `src/features/system-design/`. Acrescentar um módulo é um id a mais na lista de módulos.
 6. **O nível é o nível de carreira em cuja entrevista o tópico costuma aparecer:**
 
    | `nivel` | Quem | Critério |
@@ -46,15 +46,15 @@ O núcleo da seção são os tópicos de um teste técnico de nível pleno que o
    | `avancado` | sênior | garantia entre máquinas: consenso, CAP, *exactly-once* |
 
    Na v1 só `iniciante` tem tópico. Os outros níveis aparecem na apresentação sem link (spec do funcionamento, decisão 4).
-7. **Os problemas são escritos como sintoma**, a dor que a pessoa traz, não o nome técnico. A lista inteira nasce no registro. **Um problema sem tópico publicado não aparece na sidebar.**
+7. **Problemas como sintoma (suspensa).** A sidebar agrupa só por módulo, e o registro não guarda problemas. A lista de problemas e a coluna `problemas` abaixo ficam como referência, caso uma tela volte a precisar delas.
 8. **O título usa o termo que o mercado brasileiro fala.** Na primeira aparição no texto, o termo vem nas duas línguas com uma frase de definição: "vazão (*throughput*)", "mensagem veneno (*poison message*)". Na dúvida, o inglês ganha no título, porque é o termo que a pessoa vai ouvir na entrevista.
 9. **Recursos: de 1 a 3 por tópico**, além dos critérios da `STRATEGY.md`. A qualidade decide; entre recursos de qualidade parecida, o pt-BR ganha. O designed-to-scale entra só quando cobre o tópico. O formato do campo fica com a #5.
 10. **O conteúdo é próprio.** O system-design-primer fica de fora: nenhum trecho é adaptado e ele não entra como recurso. Do designed-to-scale vem só a ideia de formato, sem copiar roteiro, cena ou texto.
 
 ```
-Fundamentos ─▶ Escala ─▶ Dados ─▶ Confiabilidade ─▶ Comunicação assíncrona ─▶ Segurança ─▶ Sistemas inteiros
-   v1           (correlatos)        3 do teste        9 do teste               (correlatos)   webhooks
- iniciante                         intermediario     intermediario                            intermediario
+01 Fundamentos ─▶ 02 Escala ─▶ 03 Armazenamento ─▶ 04 Confiabilidade ─▶ 05 Comunicação ─▶ 06 Arquitetura ─▶ 07 Segurança ─▶ 08 Entrega ─▶ 09 Sistemas completos
+   v1               (correlatos)   (correlatos)        3 do teste           9 do teste        (vazio)           (correlatos)     (vazio)      webhooks
+ iniciante                                            intermediario        intermediario                                                     intermediario
 ```
 
 ## Mapa
@@ -67,11 +67,13 @@ A ordem das tabelas é a ordem do registro.
 export const modulosSystemDesign = {
   fundamentos: 'Fundamentos',
   escala: 'Escala',
-  dados: 'Dados',
+  armazenamento: 'Armazenamento',
   confiabilidade: 'Confiabilidade',
-  'comunicacao-assincrona': 'Comunicação assíncrona',
+  comunicacao: 'Comunicação',
+  arquitetura: 'Arquitetura',
   seguranca: 'Segurança',
-  'sistemas-inteiros': 'Sistemas inteiros',
+  entrega: 'Entrega',
+  'sistemas-completos': 'Sistemas completos',
 } as const
 
 export const niveisSystemDesign = {
@@ -81,7 +83,7 @@ export const niveisSystemDesign = {
 } as const
 ```
 
-### Problemas
+### Problemas (referência, fora do registro)
 
 | id | Rótulo |
 | --- | --- |
@@ -115,7 +117,7 @@ export const niveisSystemDesign = {
 | `observabilidade` | Observabilidade | `sem-visibilidade` | `latencia-e-throughput` |
 | `resposta-a-incidente` | Resposta a incidente | `producao-caiu` | `observabilidade` |
 
-**Comunicação assíncrona** (`intermediario`)
+**Comunicação** (`intermediario`)
 
 | slug | Título | problemas | antes |
 | --- | --- | --- | --- |
@@ -129,7 +131,7 @@ export const niveisSystemDesign = {
 | `backfill-junto-com-tempo-real` | Backfill junto com tempo real | `cliente-atrasa-outros` | `filas` |
 | `isolamento-entre-tenants` | Isolamento entre tenants | `cliente-atrasa-outros` | `filas` |
 
-**Sistemas inteiros** (`intermediario`)
+**Sistemas completos** (`intermediario`)
 
 | slug | Título | problemas | antes |
 | --- | --- | --- | --- |
@@ -137,15 +139,15 @@ export const niveisSystemDesign = {
 
 ### Correlatos futuros
 
-Eles não têm data. Entram quando o autor decidir, com nível pelo critério da decisão 6.
+Eles não têm data. Já estão em `topicosPlanejadosSystemDesign`. Entram como publicados quando o autor decidir, com nível pelo critério da decisão 6.
 
 - **Fundamentos:** Contas de guardanapo (*back-of-the-envelope*).
 - **Escala:** Vertical vs. horizontal, Load balancer, Serviços stateless, Cache, CDN.
-- **Dados:** SQL vs. NoSQL, Índices, Replicação, Sharding, Transações.
+- **Armazenamento:** SQL vs. NoSQL, Índices, Replicação, Sharding, Transações.
 - **Confiabilidade:** Redundância e failover, Rate limiting.
-- **Comunicação assíncrona:** Pub/Sub.
+- **Comunicação:** Pub/Sub.
 - **Segurança:** Autenticação, Autorização.
-- **Sistemas inteiros:** Encurtador de URL.
+- **Sistemas completos:** Encurtador de URL.
 
 ## Texto da apresentação
 
@@ -165,11 +167,11 @@ Rascunho para o autor revisar.
 - Dado que leio "Assíncrono", o último tópico de Fundamentos, e "Escala" não tem tópico publicado, então "Próximo" aponta para o primeiro tópico publicado do módulo seguinte que tem tópico.
 - Dado que leio o último tópico de Confiabilidade, então "Próximo" aponta para "Aceitar agora, processar depois".
 
-**Visão por problema**
-- Dado que a v1 só publica Fundamentos, quando escolho a visão por problema, então vejo só "O site ficou lento", "Uma operação demora demais para responder" e "O tráfego aumentou de repente".
-- Dado que um problema ganha o primeiro tópico publicado, então ele passa a aparecer na sidebar sem mudar a lista de problemas.
+**Planejados**
+- Dado que a v1 só publica Fundamentos, então a sidebar mostra os 9 módulos, e Escala, Armazenamento, Confiabilidade, Comunicação, Segurança e Sistemas completos listam os planejados sem link.
+- Dado que publico "Cache", então tiro "Cache" de `topicosPlanejadosSystemDesign` e crio a entrada em `topicosSystemDesign`, e o contador de Escala passa de "em breve" a `0/1`.
 
-**Visão por nível e apresentação**
+**Nível e apresentação**
 - Dado que a v1 só tem tópicos `iniciante`, então a apresentação mostra o link de Iniciante, e Intermediário e Avançado aparecem com o perfil e sem link.
 
 **Termos**
@@ -180,8 +182,8 @@ Rascunho para o autor revisar.
 - Dado que um recurso em pt-BR e um em inglês têm qualidade parecida, então entra o pt-BR.
 
 **Compatibilidade**
-- Dado que acrescento um tópico novo de um módulo que já existe, então mudo só o registro e os arquivos do tópico. A lista de módulos, níveis e problemas não muda.
-- Dado que um tópico usa um id de módulo, nível ou problema que não existe, então o `tsc` falha no `pnpm build`.
+- Dado que acrescento um tópico novo de um módulo que já existe, então mudo só o registro e os arquivos do tópico. A lista de módulos e níveis não muda.
+- Dado que um tópico ou um planejado usa um id de módulo ou nível que não existe, então o `tsc` falha no `pnpm build`.
 
 ## O que não faz
 
@@ -201,4 +203,4 @@ Rascunho para o autor revisar.
 
 ## Onde está
 
-Ainda não implementado. Destino: `src/data/system-design.ts` (módulos, níveis, problemas e os 4 tópicos da v1).
+`src/data/system-design.ts` (módulos, níveis, os 4 tópicos da v1 e os planejados). O texto dos tópicos fica em `src/features/system-design/` (veja a spec da anatomia do tópico). O texto da apresentação está em `pages/system-design-apresentacao.tsx`, como o rascunho acima.
