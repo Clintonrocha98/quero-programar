@@ -22,11 +22,11 @@ Nunca ganha lugar: changelog (o git guarda), narração que repete a linha de ba
 
 ```ts
 // Evite: narra a linha de baixo
-// Verifica match exato
+// Checks for an exact match
 if (item.href === pathname) return item
 
 // Bom: explica a armadilha
-// O "/" final evita que /tecnologias case com /tecnologias-avancadas.
+// The trailing "/" stops /tecnologias from matching /tecnologias-avancadas.
 if (pathname.startsWith(`${item.href}/`)) return item
 ```
 
@@ -40,7 +40,7 @@ Quando o comportamento muda, apague o comentário antigo e escreva o estado novo
 
 ## Idioma e estilo
 
-- Comentários em pt-BR. Identificadores, nomes de teste e termos do glossário ficam como estão.
+- Comentários em inglês, como o resto do código (`.ai/guidelines/general.md`). Um termo do glossário entra na forma do código (`step`, `scene`), não em pt-BR.
 - Siga ASD-STE100 (Simplified Technical English) e os quatro princípios de Zinsser: simplicidade, brevidade, clareza, humanidade.
 - Frase curta, uma ideia por frase, voz ativa, um nome por conceito.
 

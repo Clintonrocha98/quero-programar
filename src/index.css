@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* Paleta Grafite (escala metal-*) */
+    /* Graphite palette (metal-* scale) */
     --metal-950: #0e1116;
     --metal-900: #141920;
     --metal-850: #1a2029;

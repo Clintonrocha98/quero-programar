@@ -39,8 +39,8 @@
 
 - **Recurso:** um conteúdo externo indicado no site (componente `ResourceCard`). Tem título, URL, tipo de material, uma frase com o porquê da indicação e, às vezes, o autor.
 - **Catálogo:** o registro central de recursos em `src/data/resources.ts`, indexado por id. Uma página referencia o id e pode trocar o título e o porquê para o contexto dela.
-- **Tipo de material:** `curso`, `leitura`, `documentacao`, `repositorio`, `artigo`, `quiz`, `ferramenta`, `desafio`, `tutorial`, `perfil`, `exercicio`, `modelo`, `roadmap`, `youtube`, `recursos` (`TipoMaterial` em `src/types/content.ts`).
-- **Nível:** agrupa os recursos de uma seção. Os valores são `beginner`, `intermediate`, `advanced` e `tools` (`Nivel` em `src/components/content-section.tsx`).
+- **Tipo de material:** `curso`, `leitura`, `documentacao`, `repositorio`, `artigo`, `quiz`, `ferramenta`, `desafio`, `tutorial`, `perfil`, `exercicio`, `modelo`, `roadmap`, `youtube`, `recursos` (`MaterialKind` em `src/types/content.ts`).
+- **Nível:** agrupa os recursos de uma seção. Os valores são `beginner`, `intermediate`, `advanced` e `tools` (`Level` em `src/components/content-section.tsx`).
 - **Tecnologia:** uma página com recursos sobre uma linguagem ou um assunto (`/tecnologias/:nome`), registrada em `src/data/technologies.ts`.
 - **4Noobs:** os repositórios educativos da comunidade He4rt, organizados por categoria.
 - **Modelo de Currículo:** o editor em `/guia/curriculo`, que segue a estrutura do autor e traz as regras de cada seção.
