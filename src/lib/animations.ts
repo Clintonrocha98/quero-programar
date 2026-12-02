@@ -2,8 +2,8 @@ import { gsap } from '@/lib/gsap'
 
 type Preset = (targets: gsap.TweenTarget, vars?: gsap.TweenVars) => gsap.core.Tween
 
-// Os presets terminam no estilo natural do elemento.
-// Assim, com reduced motion (nenhum tween roda), o conteúdo já aparece completo.
+// The presets end on the natural style of the element.
+// Thus, with reduced motion (no tween runs), the content shows complete.
 
 export const fadeUp: Preset = (targets, vars) =>
   gsap.from(targets, { opacity: 0, y: 4, duration: 0.2, ease: 'power2.out', ...vars })

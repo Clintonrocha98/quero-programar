@@ -1,11 +1,11 @@
 ---
 paths:
-  - 'src/data/recursos.ts'
+  - 'src/data/resources.ts'
   - 'src/data/tecnologias.ts'
   - 'src/data/4noobs.ts'
   - 'src/data/seo.json'
   - 'src/data/navigation.ts'
-  - 'src/types/conteudo.ts'
+  - 'src/types/content.ts'
   - 'src/features/*/data/**'
   - 'src/features/*/components/paginas/**'
   - 'src/features/plano-de-estudos/components/**'
@@ -21,8 +21,8 @@ src/data/
 ├── recursos.ts                catálogo: todo recurso, uma vez, indexado por id
 ├── tecnologias.ts             registro das tecnologias (título, descrição, cor)
 └── 4noobs.ts                  registro das categorias 4Noobs
-src/types/conteudo.ts          Recurso, TipoMaterial, Secao, Bloco
-src/components/catalogo-secoes.tsx   renderiza um Secao[]
+src/types/content.ts          Recurso, TipoMaterial, Secao, Bloco
+src/components/section-catalog.tsx   renderiza um Secao[]
 src/features/
 ├── tecnologias/data/tecnologias-<id>.ts     seções de cada tecnologia
 ├── 4noobs/data/4noobs-<id>.ts               seções de cada categoria
@@ -35,10 +35,10 @@ src/features/
 
 ## Recurso
 
-- Todo link externo é um recurso de `src/data/recursos.ts`. Antes de criar um, procure a URL no arquivo: o recurso pode já existir.
+- Todo link externo é um recurso de `src/data/resources.ts`. Antes de criar um, procure a URL no arquivo: o recurso pode já existir.
 - O id é kebab-case. Para a raiz de um repositório do GitHub, o id é o nome do repositório (`css4noobs`); senão, é o título (`mdn-javascript`).
 - A URL de um repositório do GitHub é a raiz canônica, sem `?tab=`, `#âncora` nem barra final.
-- O `tipo` é um valor de `TipoMaterial` (`src/types/conteudo.ts`). Um tipo novo entra no union e no mapa de cores de `src/components/resource-card.tsx`.
+- O `tipo` é um valor de `TipoMaterial` (`src/types/content.ts`). Um tipo novo entra no union e no mapa de cores de `src/components/resource-card.tsx`.
 - A página referencia o id. Para mudar o texto no contexto da página, use `{ recurso: 'css4noobs', titulo: 'CSS', porque: '...' }`. A `url`, o `tipo` e o `autor` nunca mudam por página.
 
 ## Página de catálogo

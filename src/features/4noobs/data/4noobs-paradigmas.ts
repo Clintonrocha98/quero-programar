@@ -1,12 +1,12 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesParadigmas: Secao[] = [
+export const secoesParadigmas: Section[] = [
   {
-    titulo: 'Paradigmas de Programação',
+    title: 'Paradigmas de Programação',
     intro: 'Aprenda as ideias que moldam a forma de se escrever e arquitetar softwares e linguagens.',
-    blocos: [
+    blocks: [
       {
-        recursos: ['poo4noobs'],
+        resources: ['poo4noobs'],
       },
     ],
   },

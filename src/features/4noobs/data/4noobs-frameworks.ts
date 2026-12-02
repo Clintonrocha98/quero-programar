@@ -1,12 +1,12 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesFrameworks: Secao[] = [
+export const secoesFrameworks: Section[] = [
   {
-    titulo: 'Frameworks e Bibliotecas',
+    title: 'Frameworks e Bibliotecas',
     intro: 'Domine as ferramentas que aceleram o desenvolvimento e são padrão no mercado de trabalho.',
-    blocos: [
+    blocks: [
       {
-        recursos: [
+        resources: [
           'angular4noobs',
           'nextjs4noobs',
           'vue4noobs',

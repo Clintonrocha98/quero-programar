@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { IdRecurso, UsoRecurso } from '@/types/conteudo'
+import type { ResourceId, ResourceUsage } from '@/types/content'
 
 export type EntityKind = 'client' | 'dns' | 'load-balancer' | 'server' | 'service' | 'database' | 'queue' | 'worker'
 
@@ -105,7 +105,7 @@ export interface Goal {
   step: number
 }
 
-type TopicResource = IdRecurso | UsoRecurso
+type TopicResource = ResourceId | ResourceUsage
 
 export interface TopicData {
   minutes: number

@@ -1,49 +1,47 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesGo: Secao[] = [
+export const secoesGo: Section[] = [
   {
-    titulo: 'Começando do Zero',
-    nivel: 'beginner',
-    blocos: [
+    title: 'Começando do Zero',
+    level: 'beginner',
+    blocks: [
       {
-        recursos: ['go4noobs', 'aprenda-go-curso', 'aprenda-go-com-testes'],
+        resources: ['go4noobs', 'aprenda-go-curso', 'aprenda-go-com-testes'],
       },
       {
-        dica: 'tip',
-        texto:
-          'Go é uma linguagem simples por design. Não se assuste com a falta de recursos "mágicos" - isso é intencional!',
+        tip: 'tip',
+        text: 'Go é uma linguagem simples por design. Não se assuste com a falta de recursos "mágicos" - isso é intencional!',
       },
     ],
   },
   {
-    titulo: 'Documentação e Referências',
-    nivel: 'intermediate',
-    blocos: [
+    title: 'Documentação e Referências',
+    level: 'intermediate',
+    blocks: [
       {
-        recursos: ['go-documentacao-oficial', 'go-by-example', 'go-w3schools'],
+        resources: ['go-documentacao-oficial', 'go-by-example', 'go-w3schools'],
       },
     ],
   },
   {
-    titulo: 'Canais e Comunidade',
-    nivel: 'tools',
-    blocos: [
+    title: 'Canais e Comunidade',
+    level: 'tools',
+    blocks: [
       {
-        recursos: ['aprenda-golang-canal', 'huncoding-canal'],
+        resources: ['aprenda-golang-canal', 'huncoding-canal'],
       },
     ],
   },
   {
-    titulo: 'Prática e Projetos',
-    nivel: 'advanced',
-    blocos: [
+    title: 'Prática e Projetos',
+    level: 'advanced',
+    blocks: [
       {
-        recursos: ['como-implementar-uma-api-do-zero-com-golang-e-postgresql', 'go-quiz-roadmap-sh'],
+        resources: ['como-implementar-uma-api-do-zero-com-golang-e-postgresql', 'go-quiz-roadmap-sh'],
       },
       {
-        dica: 'insight',
-        texto:
-          'Go é muito usado em ferramentas de DevOps (Docker, Kubernetes). Se você quer trabalhar com infraestrutura, Go é uma excelente escolha!',
+        tip: 'insight',
+        text: 'Go é muito usado em ferramentas de DevOps (Docker, Kubernetes). Se você quer trabalhar com infraestrutura, Go é uma excelente escolha!',
       },
     ],
   },

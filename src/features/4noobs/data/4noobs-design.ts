@@ -1,13 +1,13 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesDesign: Secao[] = [
+export const secoesDesign: Section[] = [
   {
-    titulo: 'Design',
+    title: 'Design',
     intro:
       'Entenda os princípios de design para construir não apenas software que funciona, mas interfaces focadas nos usuários.',
-    blocos: [
+    blocks: [
       {
-        recursos: ['ui4noobs', 'ux4noobs'],
+        resources: ['ui4noobs', 'ux4noobs'],
       },
     ],
   },

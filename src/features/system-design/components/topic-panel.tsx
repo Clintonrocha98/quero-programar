@@ -54,7 +54,7 @@ export function TopicPanel({ slug, content }: TopicPanelProps) {
   const { index, goForward, goBack } = useSceneStep(scene.steps.length)
   const nextStep = scene.steps[index + 1]
   const next = nextTopic(slug)
-  const resources = content.resources.map((usage) => (typeof usage === 'string' ? { recurso: usage } : usage))
+  const resources = content.resources.map((usage) => (typeof usage === 'string' ? { resource: usage } : usage))
 
   const navigateByKeyboard = (event: KeyboardEvent, position: number) => {
     const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
@@ -131,7 +131,7 @@ export function TopicPanel({ slug, content }: TopicPanelProps) {
       <div className="space-y-4">
         <div className="grid grid-cols-1 gap-4">
           {resources.map((usage) => (
-            <ResourceCard key={usage.recurso} {...usage} />
+            <ResourceCard key={usage.resource} {...usage} />
           ))}
         </div>
         {next && (

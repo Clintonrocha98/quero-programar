@@ -1,12 +1,12 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesCertificacoes: Secao[] = [
+export const secoesCertificacoes: Section[] = [
   {
-    titulo: 'Certificações',
+    title: 'Certificações',
     intro: 'Prepare-se adequadamente para provas com estes guias de estudos.',
-    blocos: [
+    blocks: [
       {
-        recursos: ['lpi4noobs'],
+        resources: ['lpi4noobs'],
       },
     ],
   },

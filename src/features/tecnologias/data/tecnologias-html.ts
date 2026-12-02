@@ -1,58 +1,55 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesHtml: Secao[] = [
+export const secoesHtml: Section[] = [
   {
-    titulo: 'Primeiros Passos',
-    nivel: 'beginner',
+    title: 'Primeiros Passos',
+    level: 'beginner',
     intro: 'Comece aqui se você nunca criou uma página web antes.',
-    blocos: [
+    blocks: [
       {
-        recursos: ['html4noobs', 'html-css-modulo-1-curso-em-video'],
+        resources: ['html4noobs', 'html-css-modulo-1-curso-em-video'],
       },
       {
-        dica: 'tip',
-        texto:
-          'HTML e CSS andam juntos! Esse curso ensina os dois de forma integrada, que é a melhor maneira de aprender.',
+        tip: 'tip',
+        text: 'HTML e CSS andam juntos! Esse curso ensina os dois de forma integrada, que é a melhor maneira de aprender.',
       },
       {
-        recursos: ['html-css-modulo-2-curso-em-video'],
-      },
-    ],
-  },
-  {
-    titulo: 'Documentação e Referências',
-    nivel: 'intermediate',
-    blocos: [
-      {
-        recursos: ['html-w3schools', 'estruturando-a-web-com-html-mdn'],
-      },
-      {
-        dica: 'warning',
-        texto:
-          'Não pule a semântica! Usar as tags corretas (header, main, article, section) melhora a acessibilidade e o SEO do seu site.',
+        resources: ['html-css-modulo-2-curso-em-video'],
       },
     ],
   },
   {
-    titulo: 'Pratique e Teste',
-    nivel: 'intermediate',
-    blocos: [
+    title: 'Documentação e Referências',
+    level: 'intermediate',
+    blocks: [
       {
-        recursos: ['html-quiz-w3schools', 'html-exercicios', 'html-quiz-github', 'html-tutorial-geeksforgeeks'],
+        resources: ['html-w3schools', 'estruturando-a-web-com-html-mdn'],
+      },
+      {
+        tip: 'warning',
+        text: 'Não pule a semântica! Usar as tags corretas (header, main, article, section) melhora a acessibilidade e o SEO do seu site.',
       },
     ],
   },
   {
-    titulo: 'Continuando os Estudos',
-    nivel: 'advanced',
-    blocos: [
+    title: 'Pratique e Teste',
+    level: 'intermediate',
+    blocks: [
       {
-        recursos: ['html-css-modulo-3-curso-em-video', 'html-css-modulo-4-curso-em-video'],
+        resources: ['html-quiz-w3schools', 'html-exercicios', 'html-quiz-github', 'html-tutorial-geeksforgeeks'],
+      },
+    ],
+  },
+  {
+    title: 'Continuando os Estudos',
+    level: 'advanced',
+    blocks: [
+      {
+        resources: ['html-css-modulo-3-curso-em-video', 'html-css-modulo-4-curso-em-video'],
       },
       {
-        dica: 'insight',
-        texto:
-          'Depois de dominar HTML e CSS, o próximo passo natural é JavaScript. Volte para a página de JavaScript quando estiver pronto!',
+        tip: 'insight',
+        text: 'Depois de dominar HTML e CSS, o próximo passo natural é JavaScript. Volte para a página de JavaScript quando estiver pronto!',
       },
     ],
   },

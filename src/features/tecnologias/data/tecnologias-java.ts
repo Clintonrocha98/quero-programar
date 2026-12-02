@@ -1,53 +1,51 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesJava: Secao[] = [
+export const secoesJava: Section[] = [
   {
-    titulo: 'Começando do Zero',
-    nivel: 'beginner',
-    blocos: [
+    title: 'Começando do Zero',
+    level: 'beginner',
+    blocks: [
       {
-        recursos: ['java-para-iniciantes-curso-em-video', 'java4noobs', 'java-e-orientacao-a-objetos-alura'],
+        resources: ['java-para-iniciantes-curso-em-video', 'java4noobs', 'java-e-orientacao-a-objetos-alura'],
       },
       {
-        dica: 'tip',
-        texto: 'Java é verboso por natureza. Não se assuste com a quantidade de código - com o tempo você se acostuma!',
+        tip: 'tip',
+        text: 'Java é verboso por natureza. Não se assuste com a quantidade de código - com o tempo você se acostuma!',
       },
     ],
   },
   {
-    titulo: 'Programação Orientada a Objetos',
-    nivel: 'intermediate',
-    blocos: [
+    title: 'Programação Orientada a Objetos',
+    level: 'intermediate',
+    blocks: [
       {
-        recursos: ['poo-com-java-curso-em-video', 'w3schools-java'],
+        resources: ['poo-com-java-curso-em-video', 'w3schools-java'],
       },
       {
-        dica: 'warning',
-        texto:
-          'Entender POO é fundamental em Java. Não pule essa etapa - conceitos como herança, polimorfismo e encapsulamento são essenciais!',
-      },
-    ],
-  },
-  {
-    titulo: 'Cursos Completos',
-    nivel: 'intermediate',
-    blocos: [
-      {
-        recursos: ['java-curso-completo', 'java-intermediario', 'maratona-java-devdojo'],
+        tip: 'warning',
+        text: 'Entender POO é fundamental em Java. Não pule essa etapa - conceitos como herança, polimorfismo e encapsulamento são essenciais!',
       },
     ],
   },
   {
-    titulo: 'Estruturas de Dados e Prática',
-    nivel: 'advanced',
-    blocos: [
+    title: 'Cursos Completos',
+    level: 'intermediate',
+    blocks: [
       {
-        recursos: ['estrutura-de-dados-e-algoritmos-com-java', 'exercism-java-track'],
+        resources: ['java-curso-completo', 'java-intermediario', 'maratona-java-devdojo'],
+      },
+    ],
+  },
+  {
+    title: 'Estruturas de Dados e Prática',
+    level: 'advanced',
+    blocks: [
+      {
+        resources: ['estrutura-de-dados-e-algoritmos-com-java', 'exercism-java-track'],
       },
       {
-        dica: 'insight',
-        texto:
-          'Java é muito requisitado no mercado enterprise. Se você quer trabalhar em grandes empresas, Java é uma ótima escolha!',
+        tip: 'insight',
+        text: 'Java é muito requisitado no mercado enterprise. Se você quer trabalhar em grandes empresas, Java é uma ótima escolha!',
       },
     ],
   },

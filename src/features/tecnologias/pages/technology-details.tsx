@@ -1,7 +1,7 @@
 import { useParams, Navigate } from 'react-router-dom'
 import { ehTecnologia, tecnologias } from '@/data/tecnologias'
 import { getTechnologyIcon } from '@/components/technology-icon'
-import { CatalogoSecoes } from '@/components/catalogo-secoes'
+import { SectionCatalog } from '@/components/section-catalog'
 import { secoesPorTecnologia } from '@/features/tecnologias/data/tecnologias-secoes'
 
 export default function TechnologyPage() {
@@ -28,7 +28,7 @@ export default function TechnologyPage() {
       </div>
 
       <article className="prose prose-invert prose-metal max-w-none">
-        <CatalogoSecoes secoes={secoesPorTecnologia[id]} />
+        <SectionCatalog sections={secoesPorTecnologia[id]} />
       </article>
     </div>
   )

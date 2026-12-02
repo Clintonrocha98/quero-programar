@@ -1,12 +1,12 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesArtigos: Secao[] = [
+export const secoesArtigos: Section[] = [
   {
-    titulo: 'Perfis no DEV Community',
+    title: 'Perfis no DEV Community',
     intro: 'Acompanhe esses desenvolvedores para conteúdos frequentes sobre tecnologia e carreira.',
-    blocos: [
+    blocks: [
       {
-        recursos: [
+        resources: [
           'jessilyneh',
           'leandronsp',
           '1cadumagalhaes',
@@ -20,18 +20,17 @@ export const secoesArtigos: Secao[] = [
         ],
       },
       {
-        dica: 'tip',
-        texto:
-          'Seguir desenvolvedores ativos é uma ótima forma de se manter atualizado e aprender com a experiência deles!',
+        tip: 'tip',
+        text: 'Seguir desenvolvedores ativos é uma ótima forma de se manter atualizado e aprender com a experiência deles!',
       },
     ],
   },
   {
-    titulo: 'Artigos Recomendados',
+    title: 'Artigos Recomendados',
     intro: 'Leituras que vão expandir seu conhecimento técnico e de carreira.',
-    blocos: [
+    blocks: [
       {
-        recursos: [
+        resources: [
           'node-js-por-baixo-dos-panos-serie',
           'o-minimo-que-voce-precisa-saber-de-javascript',
           'entao-voce-quer-ser-dev',
@@ -43,9 +42,8 @@ export const secoesArtigos: Secao[] = [
         ],
       },
       {
-        dica: 'insight',
-        texto:
-          'Ler artigos técnicos regularmente é uma das melhores formas de evoluir como desenvolvedor. Reserve um tempo toda semana para isso!',
+        tip: 'insight',
+        text: 'Ler artigos técnicos regularmente é uma das melhores formas de evoluir como desenvolvedor. Reserve um tempo toda semana para isso!',
       },
     ],
   },

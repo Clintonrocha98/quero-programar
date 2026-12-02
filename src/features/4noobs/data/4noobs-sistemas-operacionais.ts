@@ -1,12 +1,12 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesSistemasOperacionais: Secao[] = [
+export const secoesSistemasOperacionais: Section[] = [
   {
-    titulo: 'Sistemas Operacionais',
+    title: 'Sistemas Operacionais',
     intro: 'Aprenda como dominar o ambiente base onde todos os seus códigos irão rodar.',
-    blocos: [
+    blocks: [
       {
-        recursos: ['archlinux4noobs', 'linux4noobs'],
+        resources: ['archlinux4noobs', 'linux4noobs'],
       },
     ],
   },

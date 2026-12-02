@@ -1,8 +1,8 @@
 import type { CalloutType } from '@/components/callout'
-import type { Nivel } from '@/components/content-section'
-import type { recursos } from '@/data/recursos'
+import type { Level } from '@/components/content-section'
+import type { resources } from '@/data/resources'
 
-export type TipoMaterial =
+export type MaterialKind =
   | 'curso'
   | 'leitura'
   | 'documentacao'
@@ -19,27 +19,27 @@ export type TipoMaterial =
   | 'youtube'
   | 'recursos'
 
-export interface Recurso {
-  titulo: string
+export interface Resource {
+  title: string
   url: string
-  tipo: TipoMaterial
-  porque: string
-  autor?: string
+  kind: MaterialKind
+  why: string
+  author?: string
 }
 
-export type IdRecurso = keyof typeof recursos
+export type ResourceId = keyof typeof resources
 
-export interface UsoRecurso {
-  recurso: IdRecurso
-  titulo?: string
-  porque?: string
+export interface ResourceUsage {
+  resource: ResourceId
+  title?: string
+  why?: string
 }
 
-export type Bloco = { recursos: (IdRecurso | UsoRecurso)[] } | { dica: CalloutType; texto: string }
+export type Block = { resources: (ResourceId | ResourceUsage)[] } | { tip: CalloutType; text: string }
 
-export interface Secao {
-  titulo: string
-  nivel?: Nivel
+export interface Section {
+  title: string
+  level?: Level
   intro?: string
-  blocos: Bloco[]
+  blocks: Block[]
 }

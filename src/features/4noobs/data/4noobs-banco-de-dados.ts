@@ -1,12 +1,12 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesBancoDeDados: Secao[] = [
+export const secoesBancoDeDados: Section[] = [
   {
-    titulo: 'Bancos de Dados',
+    title: 'Bancos de Dados',
     intro: 'Aprenda como as aplicações armazenam, buscam e gerenciam dados.',
-    blocos: [
+    blocks: [
       {
-        recursos: ['mysql4noobs', 'mongodb4noobs', 'postgresql4noobs', 'sql4noobs', 'redis-101'],
+        resources: ['mysql4noobs', 'mongodb4noobs', 'postgresql4noobs', 'sql4noobs', 'redis-101'],
       },
     ],
   },

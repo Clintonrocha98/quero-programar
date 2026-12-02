@@ -1,12 +1,12 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesDiversos: Secao[] = [
+export const secoesDiversos: Section[] = [
   {
-    titulo: 'Diversos',
+    title: 'Diversos',
     intro: 'Materiais sobre outras disciplinas fundamentais que completam o conhecimento de quem programa.',
-    blocos: [
+    blocks: [
       {
-        recursos: ['qa4noobs', 'devops4noobs', 'acessibilidade4noobs'],
+        resources: ['qa4noobs', 'devops4noobs', 'acessibilidade4noobs'],
       },
     ],
   },

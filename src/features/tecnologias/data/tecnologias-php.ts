@@ -1,25 +1,25 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesPhp: Secao[] = [
+export const secoesPhp: Section[] = [
   {
-    titulo: 'Começando do Zero',
-    nivel: 'beginner',
-    blocos: [
+    title: 'Começando do Zero',
+    level: 'beginner',
+    blocks: [
       {
-        recursos: ['php4noobs', 'php4noobs-guia-introdutorio-udemy', 'basico-php-curso-em-video'],
+        resources: ['php4noobs', 'php4noobs-guia-introdutorio-udemy', 'basico-php-curso-em-video'],
       },
       {
-        dica: 'tip',
-        texto: 'PHP é muito usado com WordPress. Se você quer trabalhar com sites e blogs, PHP é essencial!',
+        tip: 'tip',
+        text: 'PHP é muito usado com WordPress. Se você quer trabalhar com sites e blogs, PHP é essencial!',
       },
     ],
   },
   {
-    titulo: 'Orientação a Objetos',
-    nivel: 'intermediate',
-    blocos: [
+    title: 'Orientação a Objetos',
+    level: 'intermediate',
+    blocks: [
       {
-        recursos: [
+        resources: [
           'php-orientado-a-objetos-curso-em-video',
           'curso-de-php-orientado-a-objetos-youtube',
           'curso-de-php-youtube',
@@ -28,16 +28,15 @@ export const secoesPhp: Secao[] = [
     ],
   },
   {
-    titulo: 'Boas Práticas e Padrões',
-    nivel: 'advanced',
-    blocos: [
+    title: 'Boas Práticas e Padrões',
+    level: 'advanced',
+    blocks: [
       {
-        recursos: ['php-the-right-way', 'php-fig-psr', 'roadmap-php'],
+        resources: ['php-the-right-way', 'php-fig-psr', 'roadmap-php'],
       },
       {
-        dica: 'insight',
-        texto:
-          'PHP moderno é muito diferente do PHP antigo. Frameworks como Laravel tornaram o desenvolvimento muito mais organizado e produtivo!',
+        tip: 'insight',
+        text: 'PHP moderno é muito diferente do PHP antigo. Frameworks como Laravel tornaram o desenvolvimento muito mais organizado e produtivo!',
       },
     ],
   },

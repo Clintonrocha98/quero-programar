@@ -1,39 +1,39 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesCss: Secao[] = [
+export const secoesCss: Section[] = [
   {
-    titulo: 'Primeiros Passos',
-    nivel: 'beginner',
+    title: 'Primeiros Passos',
+    level: 'beginner',
     intro: 'Comece aqui se você está aprendendo CSS pela primeira vez.',
-    blocos: [
+    blocks: [
       {
-        recursos: [
+        resources: [
           'css4noobs',
           {
-            recurso: 'html-css-modulo-1-curso-em-video',
-            porque: 'Primeiro módulo do curso de HTML e CSS do Guanabara.',
+            resource: 'html-css-modulo-1-curso-em-video',
+            why: 'Primeiro módulo do curso de HTML e CSS do Guanabara.',
           },
-          { recurso: 'html-css-modulo-2-curso-em-video', porque: 'Continuação do curso com conceitos intermediários.' },
+          { resource: 'html-css-modulo-2-curso-em-video', why: 'Continuação do curso com conceitos intermediários.' },
         ],
       },
-      { dica: 'tip', texto: 'HTML e CSS andam juntos! Aprenda os dois de forma integrada para ter uma base sólida.' },
+      { tip: 'tip', text: 'HTML e CSS andam juntos! Aprenda os dois de forma integrada para ter uma base sólida.' },
     ],
   },
   {
-    titulo: 'Documentação e Referências',
-    nivel: 'intermediate',
-    blocos: [
+    title: 'Documentação e Referências',
+    level: 'intermediate',
+    blocks: [
       {
-        recursos: ['aprenda-a-estilizar-html-utilizando-css-mdn', 'css-w3schools', 'css-tutorial-geeksforgeeks'],
+        resources: ['aprenda-a-estilizar-html-utilizando-css-mdn', 'css-w3schools', 'css-tutorial-geeksforgeeks'],
       },
     ],
   },
   {
-    titulo: 'Pratique e Teste',
-    nivel: 'intermediate',
-    blocos: [
+    title: 'Pratique e Teste',
+    level: 'intermediate',
+    blocks: [
       {
-        recursos: [
+        resources: [
           'css-quiz-w3schools',
           'css-exercicios-w3schools',
           'css-quiz-github',
@@ -45,16 +45,15 @@ export const secoesCss: Secao[] = [
     ],
   },
   {
-    titulo: 'Avançando nos Estudos',
-    nivel: 'advanced',
-    blocos: [
+    title: 'Avançando nos Estudos',
+    level: 'advanced',
+    blocks: [
       {
-        recursos: ['html-css-modulo-3-curso-em-video', 'html-css-modulo-4-curso-em-video'],
+        resources: ['html-css-modulo-3-curso-em-video', 'html-css-modulo-4-curso-em-video'],
       },
       {
-        dica: 'insight',
-        texto:
-          'Depois de dominar CSS básico, explore Flexbox e Grid. São essenciais para layouts modernos e responsivos!',
+        tip: 'insight',
+        text: 'Depois de dominar CSS básico, explore Flexbox e Grid. São essenciais para layouts modernos e responsivos!',
       },
     ],
   },

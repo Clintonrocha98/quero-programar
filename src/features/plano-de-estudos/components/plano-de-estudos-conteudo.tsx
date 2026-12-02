@@ -66,9 +66,9 @@ ps aux | grep chrome
         <h3>Conteúdo para Estudo</h3>
         <ResourceGroup>
           <ResourceCard
-            recurso="linux4noobs"
-            titulo="Linux4Noobs"
-            porque="Guia completo para iniciantes no mundo Linux."
+            resource="linux4noobs"
+            title="Linux4Noobs"
+            why="Guia completo para iniciantes no mundo Linux."
           />
         </ResourceGroup>
       </StudyPathSection>
@@ -115,9 +115,9 @@ ps aux | grep chrome
 
         <h3>Conteúdo para Estudo</h3>
         <ResourceGroup>
-          <ResourceCard recurso="diferenca-entre-json-e-csv" />
-          <ResourceCard recurso="chaves-primarias-em-banco-de-dados" />
-          <ResourceCard recurso="tipos-de-dados-sql" />
+          <ResourceCard resource="diferenca-entre-json-e-csv" />
+          <ResourceCard resource="chaves-primarias-em-banco-de-dados" />
+          <ResourceCard resource="tipos-de-dados-sql" />
         </ResourceGroup>
       </StudyPathSection>
 
@@ -168,8 +168,8 @@ JOIN orders ON users.id = orders.user_id;`}
 
         <h3>Conteúdo para Estudo</h3>
         <ResourceGroup>
-          <ResourceCard recurso="sql4noobs" titulo="SQL4Noobs" porque="Aprenda SQL de forma prática e direta." />
-          <ResourceCard recurso="tutorial-sql-w3schools" />
+          <ResourceCard resource="sql4noobs" title="SQL4Noobs" why="Aprenda SQL de forma prática e direta." />
+          <ResourceCard resource="tutorial-sql-w3schools" />
         </ResourceGroup>
       </StudyPathSection>
 
@@ -197,9 +197,9 @@ JOIN orders ON users.id = orders.user_id;`}
 
         <h3>Conteúdo para Estudo</h3>
         <ResourceGroup>
-          <ResourceCard recurso="o-padrao-mvc" />
-          <ResourceCard recurso="como-a-web-funciona" />
-          <ResourceCard recurso="client-side-vs-server-side" />
+          <ResourceCard resource="o-padrao-mvc" />
+          <ResourceCard resource="como-a-web-funciona" />
+          <ResourceCard resource="client-side-vs-server-side" />
         </ResourceGroup>
       </StudyPathSection>
 
@@ -243,9 +243,9 @@ JOIN orders ON users.id = orders.user_id;`}
 
         <h3>Conteúdo para Estudo</h3>
         <ResourceGroup>
-          <ResourceCard recurso="html4noobs" titulo="HTML4Noobs" porque="Aprenda HTML do zero." />
-          <ResourceCard recurso="css4noobs" titulo="CSS4Noobs" porque="Domine a estilização com CSS." />
-          <ResourceCard recurso="como-os-navegadores-funcionam" />
+          <ResourceCard resource="html4noobs" title="HTML4Noobs" why="Aprenda HTML do zero." />
+          <ResourceCard resource="css4noobs" title="CSS4Noobs" why="Domine a estilização com CSS." />
+          <ResourceCard resource="como-os-navegadores-funcionam" />
         </ResourceGroup>
       </StudyPathSection>
 
@@ -285,7 +285,7 @@ Interface Web (HTML)
 
         <h3>Conteúdo para Estudo</h3>
         <ResourceGroup>
-          <ResourceCard recurso="entendendo-o-crud" />
+          <ResourceCard resource="entendendo-o-crud" />
         </ResourceGroup>
       </StudyPathSection>
 

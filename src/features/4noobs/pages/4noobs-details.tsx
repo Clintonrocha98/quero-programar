@@ -1,6 +1,6 @@
 import { useParams, Navigate } from 'react-router-dom'
 import { categorias4Noobs, ehCategoria4Noobs } from '@/data/4noobs'
-import { CatalogoSecoes } from '@/components/catalogo-secoes'
+import { SectionCatalog } from '@/components/section-catalog'
 import { secoesPorCategoria4Noobs } from '@/features/4noobs/data/4noobs-secoes'
 
 export default function FourNoobsCategoryPage() {
@@ -20,7 +20,7 @@ export default function FourNoobsCategoryPage() {
       </div>
 
       <div className="prose prose-invert prose-metal max-w-none hover:prose-a:text-steel-blue-light/80">
-        <CatalogoSecoes secoes={secoesPorCategoria4Noobs[id]} />
+        <SectionCatalog sections={secoesPorCategoria4Noobs[id]} />
       </div>
     </div>
   )

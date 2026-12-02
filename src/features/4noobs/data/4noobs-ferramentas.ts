@@ -1,12 +1,12 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesFerramentas: Secao[] = [
+export const secoesFerramentas: Section[] = [
   {
-    titulo: 'Ferramentas',
+    title: 'Ferramentas',
     intro: 'O dia a dia de todo programador exige domínio de diversas ferramentas que facilitam o trabalho.',
-    blocos: [
+    blocks: [
       {
-        recursos: ['git4noobs', 'regex4noobs', 'vim4noobs', 'wm4noobs', 'wsl4noobs', 'obsidian4noobs'],
+        resources: ['git4noobs', 'regex4noobs', 'vim4noobs', 'wm4noobs', 'wsl4noobs', 'obsidian4noobs'],
       },
     ],
   },

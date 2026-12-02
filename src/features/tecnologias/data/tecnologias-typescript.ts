@@ -1,30 +1,29 @@
-import type { Secao } from '@/types/conteudo'
+import type { Section } from '@/types/content'
 
-export const secoesTypescript: Secao[] = [
+export const secoesTypescript: Section[] = [
   {
-    titulo: 'Começando',
-    nivel: 'beginner',
-    blocos: [
+    title: 'Começando',
+    level: 'beginner',
+    blocks: [
       {
-        recursos: ['typescript-documentacao-oficial', 'w3schools-typescript'],
+        resources: ['typescript-documentacao-oficial', 'w3schools-typescript'],
       },
       {
-        dica: 'warning',
-        texto: 'Antes de aprender TypeScript, tenha uma boa base de JavaScript. TypeScript é uma extensão do JS!',
+        tip: 'warning',
+        text: 'Antes de aprender TypeScript, tenha uma boa base de JavaScript. TypeScript é uma extensão do JS!',
       },
     ],
   },
   {
-    titulo: 'Documentação e Trilhas',
-    nivel: 'intermediate',
-    blocos: [
+    title: 'Documentação e Trilhas',
+    level: 'intermediate',
+    blocks: [
       {
-        recursos: ['roadmap-typescript', 'typescript-tutorial-geeksforgeeks'],
+        resources: ['roadmap-typescript', 'typescript-tutorial-geeksforgeeks'],
       },
       {
-        dica: 'insight',
-        texto:
-          'TypeScript é quase obrigatório em projetos React modernos. Se você quer trabalhar com frontend, invista tempo aqui!',
+        tip: 'insight',
+        text: 'TypeScript é quase obrigatório em projetos React modernos. Se você quer trabalhar com frontend, invista tempo aqui!',
       },
     ],
   },
