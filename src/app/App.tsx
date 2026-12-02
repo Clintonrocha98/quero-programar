@@ -44,10 +44,19 @@ function LayoutQueroProgramar() {
 function LayoutSystemDesign() {
   return (
     <div className="bg-metal-950">
-      <SidebarDrawer emTodaLargura>
+      <SidebarDrawer ocultoAPartirDe="xl">
         <SystemDesignSidebar />
       </SidebarDrawer>
-      <Outlet />
+
+      <aside className="hidden xl:fixed xl:inset-y-0 xl:z-30 xl:flex xl:w-72 xl:flex-col">
+        <div className="flex grow flex-col overflow-y-auto border-r border-metal-800 bg-metal-950 pt-4">
+          <SystemDesignSidebar />
+        </div>
+      </aside>
+
+      <div className="xl:pl-72">
+        <Outlet />
+      </div>
     </div>
   )
 }

@@ -45,7 +45,7 @@ Valores para animação nova.
 - Animação de interface fica abaixo de 300ms. Numa cena explicativa o tempo é parte do conteúdo e pode ser maior.
 - Liste as propriedades da transição (`transition-opacity`, `transition-transform`). `transition-all` anima o que mudar depois, inclusive layout.
 - Nada surge de `scale(0)`: comece em `0.95` com `opacity: 0`.
-- Ação que se repete muitas vezes (atalho de teclado, navegação em lista) não anima.
+- Ação de interface que se repete muitas vezes (atalho de teclado, navegação em lista) não anima. A exceção é a cena passo a passo: lá a transição é o conteúdo, e o teclado anima como o clique. Para não acumular atraso, a transição anterior termina na hora quando chega a próxima.
 
 ## Skills de apoio
 

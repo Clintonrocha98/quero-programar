@@ -36,7 +36,7 @@ export const topicosSystemDesign: Record<SlugTopicoSystemDesign, TopicoSystemDes
   'como-uma-requisicao-viaja': {
     titulo: 'Como uma requisição viaja',
     descricao:
-      'O caminho de uma chamada, do clique à resposta: DNS, conexão, load balancer, servidor e banco, com o tempo de cada parada.',
+      'O caminho de uma chamada, do clique à resposta: DNS, conexão, servidor e banco, com o tempo de cada parada.',
     modulo: 'fundamentos',
     nivel: 'iniciante',
   },

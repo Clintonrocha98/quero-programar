@@ -1,21 +1,6 @@
 import { CodigoEmAbas } from '@/features/system-design/components/codigo-em-abas'
 import { exemploRequisicao } from '@/features/system-design/data/system-design-como-uma-requisicao-viaja'
 
-export function RequisicaoGancho() {
-  return (
-    <>
-      <p>
-        Uma loja on-line recebe reclamações: &ldquo;o site está lento&rdquo;. O time abre os logs do servidor e vê que
-        ele responde em 15 ms. Então, onde foi parar o resto do tempo?
-      </p>
-      <p>
-        Entre o clique e a resposta, a requisição passa por várias paradas, e cada uma cobra o seu tempo. Para achar a
-        parada lenta, primeiro você precisa conhecer o caminho.
-      </p>
-    </>
-  )
-}
-
 export function RequisicaoCodigo() {
   return (
     <>
@@ -25,8 +10,8 @@ export function RequisicaoCodigo() {
       </p>
       <CodigoEmAbas exemplo={exemploRequisicao} />
       <p>
-        A fase de <strong>espera</strong> (do envio da requisição ao primeiro byte da resposta) junta o load balancer, o
-        servidor e o banco. Se ela é pequena e o total é grande, o problema está na rede, não no código.
+        A fase de <strong>espera</strong> (do envio da requisição ao primeiro byte da resposta) junta o servidor e o
+        banco. Se ela é pequena e o total é grande, o problema está na rede, não no código.
       </p>
     </>
   )
@@ -60,8 +45,9 @@ export function RequisicaoTradeOffs() {
         expirar.
       </li>
       <li>
-        <strong>Load balancer.</strong> Ele é mais uma parada (custa pouco, cerca de 1 ms) e mais uma peça que pode
-        falhar. Em troca, você adiciona servidores e faz deploy sem tirar o site do ar.
+        <strong>Índice no banco.</strong> Um índice (uma estrutura que acha linhas sem ler a tabela inteira) leva a
+        consulta de segundos para milissegundos. O preço: cada escrita também atualiza o índice, e ele ocupa espaço em
+        disco.
       </li>
       <li>
         <strong>Reaproveitar a conexão.</strong> Com <em>keep-alive</em> e HTTP/2, o navegador paga o TCP e o TLS uma

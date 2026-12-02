@@ -67,12 +67,12 @@ const cadeiaCompleta = [
 ] as const
 
 export const dadosSincrono: DadosTopico = {
-  minutos: 8,
+  minutos: 9,
   objetivos: [
-    { texto: 'Ver como uma cadeia de chamadas soma as latências.', passo: 2 },
-    { texto: 'Entender por que a dependência mais lenta dita o tempo de todas.', passo: 3 },
-    { texto: 'Calcular a disponibilidade de uma cadeia.', passo: 4 },
-    { texto: 'Saber quando síncrono é a escolha certa.', passo: 5 },
+    { texto: 'Ver como uma cadeia de chamadas soma as latências.', passo: 3 },
+    { texto: 'Entender por que a dependência mais lenta dita o tempo de todas.', passo: 4 },
+    { texto: 'Calcular a disponibilidade de uma cadeia.', passo: 5 },
+    { texto: 'Saber quando síncrono é a escolha certa.', passo: 6 },
   ],
   cena: definirCena({
     entidades: {
@@ -90,22 +90,39 @@ export const dadosSincrono: DadosTopico = {
     },
     passos: [
       {
+        id: 'checkout',
+        tipo: 'contexto',
+        titulo: 'O botão Comprar fica girando',
+        texto:
+          'Uma loja recebe reclamações: depois do clique em Comprar, o spinner gira por 4 segundos. No checkout, o navegador chama a API de pedidos, e ela faz três coisas antes de responder: cobra o cartão, reserva o estoque e manda o e-mail de confirmação, uma depois da outra.',
+        visiveis: ['cliente', 'pedidos', 'cliente-pedidos'],
+        fluxos: [{ rota: ['cliente', 'pedidos'] }],
+        rotulos: { cliente: 'Comprar' },
+      },
+      {
         id: 'espera',
+        tipo: 'tecnica',
         titulo: 'Quem chama espera',
         texto:
-          'Numa chamada síncrona, quem chama espera a resposta antes de seguir. O navegador chama a API de pedidos e fica parado: a pessoa vê um spinner, e a conexão fica aberta até a resposta chegar.',
+          'Numa chamada síncrona, quem chama espera a resposta antes de seguir. O navegador chama a API de pedidos e fica parado: a pessoa vê o spinner, e a conexão fica aberta até a resposta chegar.',
         visiveis: ['cliente', 'pedidos', 'cliente-pedidos'],
         fluxos: [{ rota: ['cliente', 'pedidos'], idaEVolta: true }],
         rotulos: { cliente: 'esperando…' },
+        balao: {
+          tipo: 'bom-saber',
+          texto:
+            'Uma chamada HTTP é síncrona para quem chama: ela só termina quando a resposta chega ou quando o tempo limite (timeout) estoura.',
+        },
       },
       {
         id: 'cadeia',
+        tipo: 'tecnica',
         titulo: 'Uma cadeia soma latências',
         texto:
           'Para responder, a API chama três serviços, um depois do outro, e espera cada um. O tempo total é a soma: 300 + 50 + 150 = 500 ms, mais o trabalho da própria API.',
         visiveis: [...tudo],
         fluxos: [{ rota: [...cadeiaCompleta] }],
-        rotulos: { pagamento: '300 ms', estoque: '50 ms', email: '150 ms' },
+        rotulos: { cliente: 'esperando…', pagamento: '300 ms', estoque: '50 ms', email: '150 ms' },
         metricas: [
           { rotulo: 'Pagamento', valor: '300 ms' },
           { rotulo: 'Estoque', valor: '50 ms' },
@@ -115,41 +132,94 @@ export const dadosSincrono: DadosTopico = {
       },
       {
         id: 'mais-lento',
-        titulo: 'O mais lento manda',
+        tipo: 'problema',
+        curto: 'lento',
+        titulo: 'Caso: o e-mail fica lento',
         texto:
-          'Num dia ruim, o serviço de e-mail demora 4 s. O e-mail é o que menos importa para quem compra, mas a compra inteira passa a levar 4,4 s. Numa cadeia síncrona, a dependência mais lenta dita o tempo de todas.',
+          'Num dia ruim, o serviço de e-mail demora 4 s. O e-mail é o que menos importa para quem compra, mas a compra inteira passa a levar 4,4 s. É o spinner das reclamações.',
         visiveis: [...tudo],
         fluxos: [{ rota: [...cadeiaCompleta] }],
-        rotulos: { pagamento: '300 ms', estoque: '50 ms', email: '4 s' },
+        rotulos: {
+          cliente: { texto: 'esperando…', tom: 'alerta' },
+          pagamento: '300 ms',
+          estoque: '50 ms',
+          email: { texto: '4000 ms', tom: 'alerta' },
+        },
         metricas: [
           { rotulo: 'Pagamento', valor: '300 ms' },
           { rotulo: 'Estoque', valor: '50 ms' },
-          { rotulo: 'E-mail', valor: '4.000 ms' },
+          { rotulo: 'E-mail', valor: '4000 ms' },
           { rotulo: 'Total', valor: '≈ 4,4 s' },
         ],
+        balao: {
+          tipo: 'ideia-chave',
+          texto:
+            'Numa cadeia síncrona, a dependência mais lenta dita o tempo de todas, mesmo quando é a que menos importa.',
+        },
       },
       {
         id: 'falha',
-        titulo: 'Uma falha derruba tudo',
+        tipo: 'problema',
+        titulo: 'Caso: o e-mail cai',
         texto:
           'Se o e-mail cai, a API devolve erro, embora o cartão já tenha sido cobrado. Com três dependências a 99,9% cada, a cadeia fica no ar 99,9% × 99,9% × 99,9% ≈ 99,7% do tempo: cerca de 26 horas fora do ar por ano, contra 9 horas de cada serviço.',
         visiveis: [...tudo],
         fluxos: [{ rota: ['cliente', 'pedidos', 'pagamento', 'pedidos', 'estoque', 'pedidos', 'email'] }],
-        rotulos: { pagamento: 'cobrado', email: 'fora do ar', cliente: 'erro 500' },
+        rotulos: {
+          cliente: { texto: 'erro 500', tom: 'alerta' },
+          pagamento: { texto: 'cobrado', tom: 'alerta' },
+          estoque: '50 ms',
+          email: { texto: 'fora do ar', tom: 'alerta' },
+        },
         metricas: [
           { rotulo: 'Disponibilidade', valor: '≈ 99,7%' },
           { rotulo: 'Fora do ar', valor: '≈ 26 h/ano' },
         ],
       },
       {
-        id: 'quando-usar',
-        titulo: 'Quando síncrono é certo',
+        id: 'fora-do-caminho',
+        tipo: 'solucao',
+        curto: 'caminho',
+        titulo: 'Síncrono só no que a resposta precisa',
         texto:
-          'Quem compra precisa saber, na hora, se o pagamento passou: essa chamada fica síncrona. O e-mail, não: ele pode sair depois. Pergunte, para cada chamada: a resposta depende dela? Se não depende, ela pode sair do caminho.',
+          'Quem compra precisa saber, na hora, se o pagamento passou e se há estoque: essas chamadas ficam síncronas. O e-mail, não: ele pode sair depois. Fora do caminho, ele deixa de atrasar e de derrubar a compra.',
         visiveis: [...tudo],
+        posicoes: { email: [3.5, 10] },
         fluxos: [{ rota: ['cliente', 'pedidos', 'pagamento', 'pedidos', 'estoque', 'pedidos', 'cliente'] }],
-        rotulos: { pagamento: 'precisa da resposta', estoque: 'precisa da resposta', email: 'pode esperar' },
+        rotulos: {
+          cliente: { texto: 'compra confirmada', tom: 'ok' },
+          pagamento: { texto: 'precisa: 300 ms', tom: 'ok' },
+          estoque: { texto: 'precisa: 50 ms', tom: 'ok' },
+          email: 'pode esperar',
+        },
         metricas: [{ rotulo: 'Total sem o e-mail', valor: '≈ 370 ms' }],
+        balao: {
+          tipo: 'ideia-chave',
+          texto: 'Pergunte, para cada chamada: a resposta depende dela? Se não depende, ela pode sair do caminho.',
+        },
+      },
+      {
+        id: 'resumo',
+        tipo: 'resumo',
+        titulo: 'A cadeia cobra a soma',
+        texto:
+          'Numa chamada síncrona, quem chama espera. Numa cadeia, as esperas somam, e as falhas também. Fique síncrono só no que a resposta precisa.',
+        visiveis: [...tudo],
+        posicoes: { email: [3.5, 10] },
+        rotulos: { pagamento: '300 ms', estoque: '50 ms', email: 'pode esperar' },
+        metricas: [{ rotulo: 'Total sem o e-mail', valor: '≈ 370 ms' }],
+        blocos: [
+          {
+            forma: 'checklist',
+            pontos: [
+              'Uma cadeia síncrona soma as latências: a dependência mais lenta dita o tempo.',
+              'A disponibilidade da cadeia é o produto das partes: 3 × 99,9% ≈ 99,7%.',
+              'Uma dependência fora do ar derruba a resposta, mesmo que o resto tenha funcionado.',
+              'Fique síncrono só no que a resposta precisa.',
+            ],
+          },
+        ],
+        aSeguir: 'como tirar o e-mail do caminho com uma fila, sem perder o envio.',
       },
     ],
   }),

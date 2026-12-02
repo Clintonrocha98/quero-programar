@@ -4,7 +4,7 @@ import type { Passo } from '@/features/system-design/types/system-design'
 import { cn } from '@/lib/utils'
 
 interface LinhaDePassosProps {
-  passos: Passo[]
+  passos: readonly Passo[]
 }
 
 const botaoSeta =

@@ -1,10 +1,11 @@
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Keyboard } from 'lucide-react'
 import { ResourceCard } from '@/components/resource-card'
 import { topicosSystemDesign, type SlugTopicoSystemDesign } from '@/data/system-design'
 import { AbaPasso } from '@/features/system-design/components/aba-passo'
 import { Questionario } from '@/features/system-design/components/questionario'
+import { useSetaPressionada } from '@/features/system-design/hooks/use-atalho-de-passo'
 import { usePassoCena } from '@/features/system-design/hooks/use-passo-cena'
 import { proximoTopico } from '@/features/system-design/lib/system-design-catalogo'
 import type { ConteudoTopico } from '@/features/system-design/types/system-design'
@@ -25,6 +26,22 @@ const prosa =
   'prose prose-invert prose-metal max-w-none space-y-4 text-sm prose-headings:text-metal-100 prose-p:text-metal-300 prose-strong:text-metal-100 prose-li:text-metal-300'
 
 const botaoRodape = 'inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm'
+
+const tecla = 'grid h-5 min-w-5 place-items-center rounded border border-metal-600 px-1 text-metal-300'
+const teclaAcesa = 'border-amber-accent bg-amber-accent/15 text-amber-accent'
+
+function DicaDoTeclado() {
+  const setaPressionada = useSetaPressionada()
+
+  return (
+    <p className="flex items-center justify-center gap-1.5 font-mono text-[11px] text-metal-400">
+      <Keyboard className="h-3.5 w-3.5" aria-hidden="true" />
+      <kbd className={cn(tecla, setaPressionada === -1 && teclaAcesa)}>←</kbd>
+      <kbd className={cn(tecla, setaPressionada === 1 && teclaAcesa)}>→</kbd>
+      passo
+    </p>
+  )
+}
 
 interface PainelTopicoProps {
   slug: SlugTopicoSystemDesign
@@ -139,7 +156,7 @@ export function PainelTopico({ slug, conteudo }: PainelTopicoProps) {
   return (
     <aside
       aria-label="Painel do tópico"
-      className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-metal-700 bg-metal-900 lg:flex-none"
+      className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-metal-700 bg-metal-900"
     >
       <div
         role="tablist"
@@ -180,16 +197,19 @@ export function PainelTopico({ slug, conteudo }: PainelTopicoProps) {
         </div>
       ))}
 
-      <div className="hidden shrink-0 gap-2 border-t border-metal-700 p-3 lg:flex">
-        <button
-          type="button"
-          onClick={voltar}
-          disabled={indice === 0}
-          className={cn(botaoRodape, 'border border-metal-600 disabled:opacity-40')}
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Voltar
-        </button>
-        {rodape}
+      <div className="hidden shrink-0 space-y-2 border-t border-metal-700 p-3 lg:block">
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={voltar}
+            disabled={indice === 0}
+            className={cn(botaoRodape, 'border border-metal-600 disabled:opacity-40')}
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Voltar
+          </button>
+          {rodape}
+        </div>
+        <DicaDoTeclado />
       </div>
     </aside>
   )

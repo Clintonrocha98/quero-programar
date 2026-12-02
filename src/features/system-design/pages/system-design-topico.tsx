@@ -10,6 +10,7 @@ import {
   topicosSystemDesign,
 } from '@/data/system-design'
 import { Cena } from '@/features/system-design/components/cena'
+import { Objetivos } from '@/features/system-design/components/objetivos'
 import { PainelTopico } from '@/features/system-design/components/painel-topico'
 import { LinhaDePassos } from '@/features/system-design/components/linha-de-passos'
 import { LinguagemCodigoProvider } from '@/features/system-design/contexts/linguagem-codigo-provider'
@@ -44,7 +45,7 @@ export default function SystemDesignTopico() {
               <button
                 type="button"
                 onClick={toggleSidebar}
-                className="hidden items-center gap-1.5 rounded-md border border-metal-700 px-2.5 py-1 text-xs text-metal-300 transition-colors hover:border-metal-500 hover:text-metal-100 lg:inline-flex"
+                className="hidden items-center gap-1.5 rounded-md border border-metal-700 px-2.5 py-1 text-xs text-metal-300 transition-colors hover:border-metal-500 hover:text-metal-100 lg:inline-flex xl:hidden"
               >
                 <PanelLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Módulos
@@ -83,14 +84,21 @@ export default function SystemDesignTopico() {
           </div>
         </header>
 
-        <div className="flex min-h-0 flex-1 flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_440px]">
+        <div className="flex min-h-0 flex-1 flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_440px] xl:grid-cols-[minmax(0,1fr)_480px]">
           <div className="contents lg:flex lg:min-h-0 lg:flex-col lg:gap-3">
             <div className="h-[40%] min-h-0 shrink-0 lg:h-auto lg:flex-1 lg:shrink">
               <Cena key={slug} cena={cena} aoTerminar={() => marcarTopicoLido(slug)} />
             </div>
             <LinhaDePassos passos={cena.passos} />
           </div>
-          <PainelTopico slug={slug} conteudo={conteudo} />
+          <div className="contents lg:flex lg:min-h-0 lg:flex-col lg:gap-3">
+            <PainelTopico slug={slug} conteudo={conteudo} />
+            <Objetivos
+              objetivos={conteudo.objetivos}
+              totalPassos={cena.passos.length}
+              className="hidden shrink-0 rounded-xl border border-metal-700 bg-metal-900 p-4 lg:block"
+            />
+          </div>
         </div>
       </div>
     </LinguagemCodigoProvider>

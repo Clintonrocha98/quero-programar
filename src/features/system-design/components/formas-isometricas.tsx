@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Box, Cog, Globe, Shuffle, type LucideIcon } from 'lucide-react'
 import { UNIDADE, projetar } from '@/features/system-design/lib/system-design-cena'
-import type { TipoEntidade } from '@/features/system-design/types/system-design'
+import type { TipoEntidade, TomRotulo } from '@/features/system-design/types/system-design'
 import { cn } from '@/lib/utils'
 
 export const CONTORNO = '#0b0e12'
@@ -287,7 +287,7 @@ const formaPorTipo: Record<TipoEntidade, ReactNode> = {
   ),
 }
 
-export function BaseEntidade() {
+export function BaseEntidade({ alerta = false }: { alerta?: boolean }) {
   return (
     <polygon
       points={pontos([
@@ -296,8 +296,11 @@ export function BaseEntidade() {
         [1.25, 1.25, 0],
         [-1.25, 1.25, 0],
       ])}
-      strokeWidth={1.5}
-      className="fill-emerald-accent/[0.08] stroke-emerald-accent/[0.33]"
+      strokeWidth={alerta ? 3 : 1.5}
+      className={cn(
+        'transition-[fill,stroke] duration-300',
+        alerta ? 'fill-rose-accent/20 stroke-rose-accent' : 'fill-emerald-accent/[0.08] stroke-emerald-accent/[0.33]',
+      )}
     />
   )
 }
@@ -306,7 +309,17 @@ export function FormaEntidade({ tipo }: { tipo: TipoEntidade }) {
   return <>{formaPorTipo[tipo]}</>
 }
 
-export function Pilula({ x, y, texto, destaque = false }: { x: number; y: number; texto: string; destaque?: boolean }) {
+const fundoDoTom: Record<TomRotulo, string> = { alerta: 'fill-rose-accent', ok: 'fill-emerald-accent' }
+
+interface PilulaProps {
+  x: number
+  y: number
+  texto: string
+  destaque?: boolean
+  tom?: TomRotulo
+}
+
+export function Pilula({ x, y, texto, destaque = false, tom }: PilulaProps) {
   const largura = texto.length * 7.4 + 22
 
   return (
@@ -322,7 +335,7 @@ export function Pilula({ x, y, texto, destaque = false }: { x: number; y: number
         width={largura}
         height={26}
         rx={13}
-        className={destaque ? 'fill-amber-accent' : 'fill-metal-100'}
+        className={tom ? fundoDoTom[tom] : destaque ? 'fill-amber-accent' : 'fill-metal-100'}
         stroke={CONTORNO}
         strokeWidth={2}
       />

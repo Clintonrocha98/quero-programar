@@ -7,7 +7,7 @@ export const exemploRequisicao: ExemploCodigo = {
 ip = dns.resolver("loja.exemplo.com")         # usa o cache, se houver
 conexao = tcp.conectar(ip, 443)               # uma ida e volta
 tls.negociar(conexao)                         # mais uma ida e volta
-resposta = http.get(conexao, "/produto/42")   # load balancer → servidor → banco
+resposta = http.get(conexao, "/produto/42")   # servidor → banco
 
 imprimir(agora() - inicio)`,
   typescript: `// No navegador: a Navigation Timing API mede cada fase do carregamento da página.
@@ -55,163 +55,306 @@ print(f"TLS {(tls - tcp) * 1000:.0f} ms")`,
 }
 
 export const dadosRequisicao: DadosTopico = {
-  minutos: 8,
+  minutos: 12,
   objetivos: [
     { texto: 'Saber o que o DNS faz e por que a primeira visita é mais lenta.', passo: 2 },
     { texto: 'Entender por que abrir uma conexão custa idas e voltas na rede.', passo: 3 },
-    { texto: 'Ver onde entram o load balancer e o banco de dados.', passo: 4 },
+    { texto: 'Ver o que o servidor e o banco de dados fazem com a requisição.', passo: 4 },
     { texto: 'Somar o tempo de cada parada e achar a mais cara.', passo: 7 },
   ],
   cena: definirCena({
     entidades: {
       navegador: { rotulo: 'Navegador', tipo: 'cliente', g: [0, 4.5] },
-      dns: { rotulo: 'DNS', tipo: 'dns', g: [0, 0.8] },
-      balanceador: { rotulo: 'Load balancer', tipo: 'balanceador', g: [3.5, 4.5] },
-      servidor: { rotulo: 'Servidor', tipo: 'servidor', g: [3.5, 1] },
-      banco: { rotulo: 'Banco', tipo: 'banco', g: [3.5, -2.5] },
+      dns: { rotulo: 'DNS', tipo: 'dns', g: [0, -0.4] },
+      servidor: { rotulo: 'Servidor', tipo: 'servidor', g: [4.5, 4.5] },
+      banco: { rotulo: 'Banco', tipo: 'banco', g: [8.5, 4.5] },
     },
     conexoes: {
       'navegador-dns': { de: 'navegador', para: 'dns' },
-      'navegador-balanceador': { de: 'navegador', para: 'balanceador' },
-      'balanceador-servidor': { de: 'balanceador', para: 'servidor' },
+      'navegador-servidor': { de: 'navegador', para: 'servidor' },
       'servidor-banco': { de: 'servidor', para: 'banco' },
     },
     passos: [
       {
         id: 'pedido',
+        tipo: 'contexto',
         titulo: 'O clique vira uma requisição',
         texto:
-          'Você digita loja.exemplo.com e aperta Enter. O navegador monta a requisição HTTP, mas ainda não sabe para onde mandar: ele tem um nome, e a rede só entende endereços IP.',
+          'Uma loja recebe reclamações de que o site está lento, mas os logs dizem que o servidor responde em 15 ms. Para achar o resto do tempo, siga uma requisição. Você digita loja.exemplo.com e aperta Enter. O navegador monta a requisição HTTP, mas ainda não sabe para onde mandar: ele tem um nome, e a rede só entende endereços IP.',
         visiveis: ['navegador'],
+        rotulos: { navegador: 'GET /produto/42' },
         metricas: [{ rotulo: 'Total', valor: '0 ms' }],
       },
       {
         id: 'dns',
+        tipo: 'tecnica',
         curto: 'DNS',
         titulo: 'Descobrir o endereço (DNS)',
         texto:
-          'O DNS (Domain Name System) traduz um nome num endereço IP, como uma agenda de contatos. O navegador pergunta a um resolvedor, que consulta outros servidores até achar a resposta. A resposta fica em cache, então a próxima visita pula esta parada.',
+          'O DNS (Domain Name System) traduz um nome num endereço IP, como uma agenda de contatos. O navegador pergunta a um resolvedor, que consulta outros servidores até achar a resposta.',
         visiveis: ['navegador', 'dns', 'navegador-dns'],
         fluxos: [{ rota: ['navegador', 'dns'], idaEVolta: true }],
-        rotulos: { dns: '→ 203.0.113.7' },
+        rotulos: { dns: '→ 203.0.113.7', 'navegador-dns': 'DNS 30 ms' },
         metricas: [
           { rotulo: 'DNS', valor: '30 ms' },
           { rotulo: 'Total', valor: '30 ms' },
         ],
+        balao: {
+          tipo: 'bom-saber',
+          texto:
+            'A resposta do DNS fica em cache pelo tempo que o dono do domínio define (o TTL). Na próxima visita, o navegador pula esta parada.',
+        },
       },
       {
         id: 'conexao',
+        tipo: 'tecnica',
         curto: 'conexão',
         titulo: 'Abrir a conexão (TCP e TLS)',
         texto:
-          'Com o IP em mãos, o navegador abre uma conexão TCP e depois negocia a criptografia do HTTPS (TLS). Cada negociação é uma ida e volta na rede antes de qualquer dado útil. Quanto mais longe o destino, mais cara cada volta.',
-        visiveis: ['navegador', 'dns', 'balanceador', 'navegador-dns', 'navegador-balanceador'],
-        fluxos: [{ rota: ['navegador', 'balanceador'], idaEVolta: true }],
-        rotulos: { balanceador: '203.0.113.7' },
+          'Com o IP em mãos, o navegador abre uma conexão TCP com o servidor e depois negocia a criptografia do HTTPS (TLS). Cada negociação é uma ida e volta na rede antes de qualquer dado útil.',
+        visiveis: ['navegador', 'dns', 'servidor', 'navegador-dns', 'navegador-servidor'],
+        fluxos: [{ rota: ['navegador', 'servidor'], idaEVolta: true }],
+        rotulos: { 'navegador-dns': 'DNS 30 ms', 'navegador-servidor': 'rede 60 ms' },
         metricas: [
           { rotulo: 'DNS', valor: '30 ms' },
           { rotulo: 'Conexão', valor: '60 ms' },
           { rotulo: 'Total', valor: '90 ms' },
         ],
+        balao: {
+          tipo: 'bom-saber',
+          texto:
+            'O navegador mantém a conexão aberta e a reaproveita nas requisições seguintes ao mesmo servidor. As idas e voltas da negociação ficam só na primeira.',
+        },
       },
       {
-        id: 'balanceador',
-        titulo: 'O load balancer escolhe um servidor',
+        id: 'servidor',
+        tipo: 'tecnica',
+        titulo: 'O servidor recebe a requisição',
         texto:
-          'O IP não aponta para um servidor, e sim para um load balancer (balanceador de carga). Ele recebe todas as requisições e repassa cada uma para um servidor saudável. Assim, vários servidores respondem por um endereço só.',
-        visiveis: [
-          'navegador',
-          'dns',
-          'balanceador',
-          'servidor',
-          'navegador-dns',
-          'navegador-balanceador',
-          'balanceador-servidor',
-        ],
-        fluxos: [{ rota: ['navegador', 'balanceador', 'servidor'] }],
+          'Com a conexão aberta, a requisição chega ao servidor. Ele lê o caminho pedido (/produto/42) e roda o código da loja que monta aquela página. É este trabalho que aparece nos logs do servidor.',
+        visiveis: ['navegador', 'dns', 'servidor', 'navegador-dns', 'navegador-servidor'],
+        fluxos: [{ rota: ['navegador', 'servidor'] }],
+        rotulos: { 'navegador-dns': 'DNS 30 ms', 'navegador-servidor': 'rede 60 ms', servidor: 'código 15 ms' },
         metricas: [
           { rotulo: 'DNS', valor: '30 ms' },
           { rotulo: 'Conexão', valor: '60 ms' },
-          { rotulo: 'Repasse', valor: '2 ms' },
-          { rotulo: 'Total', valor: '92 ms' },
+          { rotulo: 'Servidor', valor: '15 ms' },
+          { rotulo: 'Total', valor: '105 ms' },
         ],
       },
       {
         id: 'banco',
+        tipo: 'tecnica',
         titulo: 'O servidor consulta o banco',
         texto:
-          'O servidor roda o código da loja. Para montar a página do produto, ele busca preço e estoque no banco de dados. Uma consulta que usa um índice leva poucos milissegundos; sem índice, a mesma consulta pode levar segundos.',
-        visiveis: [
-          'navegador',
-          'dns',
-          'balanceador',
-          'servidor',
-          'banco',
-          'navegador-dns',
-          'navegador-balanceador',
-          'balanceador-servidor',
-          'servidor-banco',
-        ],
+          'Para montar a página do produto, o código busca preço e estoque no banco de dados. A consulta leva 25 ms.',
+        visiveis: ['navegador', 'dns', 'servidor', 'banco', 'navegador-dns', 'navegador-servidor', 'servidor-banco'],
         fluxos: [{ rota: ['servidor', 'banco'], idaEVolta: true }],
-        rotulos: { banco: 'SELECT … 25 ms' },
+        rotulos: {
+          'navegador-dns': 'DNS 30 ms',
+          'navegador-servidor': 'rede 60 ms',
+          servidor: 'código 15 ms',
+          banco: 'SELECT 25 ms',
+        },
         metricas: [
           { rotulo: 'DNS', valor: '30 ms' },
           { rotulo: 'Conexão', valor: '60 ms' },
-          { rotulo: 'Repasse', valor: '2 ms' },
           { rotulo: 'Servidor', valor: '15 ms' },
           { rotulo: 'Banco', valor: '25 ms' },
-          { rotulo: 'Total', valor: '132 ms' },
+          { rotulo: 'Total', valor: '130 ms' },
         ],
       },
       {
         id: 'resposta',
+        tipo: 'tecnica',
         titulo: 'A resposta volta',
         texto:
-          'O servidor monta o HTML ou o JSON e manda de volta pelo mesmo caminho. O navegador ainda precisa desenhar a tela, mas a viagem pela rede terminou.',
-        visiveis: [
-          'navegador',
-          'dns',
-          'balanceador',
-          'servidor',
-          'banco',
-          'navegador-dns',
-          'navegador-balanceador',
-          'balanceador-servidor',
-          'servidor-banco',
-        ],
-        fluxos: [{ rota: ['servidor', 'balanceador', 'navegador'], resposta: true }],
+          'O servidor monta o HTML ou o JSON e manda de volta pela mesma conexão. O navegador ainda precisa desenhar a tela, mas a viagem pela rede terminou.',
+        visiveis: ['navegador', 'dns', 'servidor', 'banco', 'navegador-dns', 'navegador-servidor', 'servidor-banco'],
+        fluxos: [{ rota: ['servidor', 'navegador'], resposta: true }],
+        rotulos: {
+          'navegador-dns': 'DNS 30 ms',
+          'navegador-servidor': 'rede 80 ms',
+          servidor: 'código 15 ms',
+          banco: 'SELECT 25 ms',
+        },
         metricas: [
           { rotulo: 'DNS', valor: '30 ms' },
           { rotulo: 'Conexão', valor: '60 ms' },
-          { rotulo: 'Repasse', valor: '2 ms' },
           { rotulo: 'Servidor', valor: '15 ms' },
           { rotulo: 'Banco', valor: '25 ms' },
           { rotulo: 'Resposta', valor: '20 ms' },
-          { rotulo: 'Total', valor: '152 ms' },
+          { rotulo: 'Total', valor: '150 ms' },
         ],
       },
       {
-        id: 'onde-o-tempo-foi',
-        titulo: 'Onde o tempo foi',
+        id: 'logs-enganam',
+        tipo: 'problema',
+        curto: 'logs',
+        titulo: 'Caso: os logs dizem 15 ms',
         texto:
-          'Some as paradas. Servidor e banco, juntos, gastam 40 ms. A rede (DNS, conexão, repasse e a volta) gasta 112 ms. Por isso, olhar só o servidor não explica a lentidão: meça o caminho inteiro.',
-        visiveis: [
-          'navegador',
-          'dns',
-          'balanceador',
-          'servidor',
-          'banco',
-          'navegador-dns',
-          'navegador-balanceador',
-          'balanceador-servidor',
-          'servidor-banco',
-        ],
-        rotulos: { navegador: 'rede: 112 ms', servidor: 'código + banco: 40 ms' },
+          'Volte às reclamações. O time olhou só os logs do servidor e viu 15 ms. Mas a pessoa espera 150 ms. Servidor e banco, juntos, gastam 40 ms. A rede (DNS, conexão e a volta) gasta 110 ms, e nenhum log do servidor mostra esse tempo.',
+        visiveis: ['navegador', 'dns', 'servidor', 'banco', 'navegador-dns', 'navegador-servidor', 'servidor-banco'],
+        rotulos: {
+          'navegador-dns': { texto: 'DNS 30 ms', tom: 'alerta' },
+          'navegador-servidor': { texto: 'rede 80 ms', tom: 'alerta' },
+          servidor: { texto: 'código 15 ms', tom: 'ok' },
+          banco: { texto: 'SELECT 25 ms', tom: 'ok' },
+        },
         metricas: [
-          { rotulo: 'Rede', valor: '112 ms' },
+          { rotulo: 'Rede', valor: '110 ms' },
           { rotulo: 'Servidor + banco', valor: '40 ms' },
-          { rotulo: 'Total', valor: '152 ms' },
+          { rotulo: 'Total', valor: '150 ms' },
         ],
+        balao: {
+          tipo: 'ideia-chave',
+          texto:
+            'Meça o caminho inteiro antes de otimizar. Aqui, deixar o código duas vezes mais rápido economiza 8 ms de 150.',
+        },
+      },
+      {
+        id: 'consulta-lenta',
+        tipo: 'problema',
+        curto: 'consulta',
+        titulo: 'Caso: a consulta nova é lenta',
+        texto:
+          'A loja lança uma vitrine de "mais vendidos" na página do produto. A consulta nova ordena todos os pedidos da loja, e o banco passa a levar 400 ms. A rede continua igual, mas a página salta para mais de meio segundo.',
+        visiveis: ['navegador', 'dns', 'servidor', 'banco', 'navegador-dns', 'navegador-servidor', 'servidor-banco'],
+        fluxos: [{ rota: ['servidor', 'banco'], idaEVolta: true }],
+        rotulos: {
+          'navegador-dns': 'DNS 30 ms',
+          'navegador-servidor': 'rede 80 ms',
+          servidor: 'código 15 ms',
+          banco: { texto: 'SELECT 400 ms', tom: 'alerta' },
+        },
+        metricas: [
+          { rotulo: 'DNS', valor: '30 ms' },
+          { rotulo: 'Conexão', valor: '60 ms' },
+          { rotulo: 'Servidor', valor: '15 ms' },
+          { rotulo: 'Banco', valor: '400 ms' },
+          { rotulo: 'Resposta', valor: '20 ms' },
+          { rotulo: 'Total', valor: '525 ms' },
+        ],
+        balao: {
+          tipo: 'ideia-chave',
+          texto: 'Meça de novo depois de cada mudança. Ontem o gargalo era a rede; hoje é o banco.',
+        },
+      },
+      {
+        id: 'indice',
+        tipo: 'solucao',
+        curto: 'índice',
+        titulo: 'Um índice na consulta',
+        texto:
+          'Um índice é como o índice de um livro: o banco vai direto às linhas certas, sem ler a tabela inteira. Com um índice nas colunas que a consulta filtra e ordena, ela volta a 25 ms.',
+        visiveis: ['navegador', 'dns', 'servidor', 'banco', 'navegador-dns', 'navegador-servidor', 'servidor-banco'],
+        fluxos: [{ rota: ['servidor', 'banco'], idaEVolta: true }],
+        rotulos: {
+          'navegador-dns': 'DNS 30 ms',
+          'navegador-servidor': 'rede 80 ms',
+          servidor: 'código 15 ms',
+          banco: { texto: 'SELECT 25 ms', tom: 'ok' },
+        },
+        metricas: [
+          { rotulo: 'DNS', valor: '30 ms' },
+          { rotulo: 'Conexão', valor: '60 ms' },
+          { rotulo: 'Servidor', valor: '15 ms' },
+          { rotulo: 'Banco', valor: '25 ms' },
+          { rotulo: 'Resposta', valor: '20 ms' },
+          { rotulo: 'Total', valor: '150 ms' },
+        ],
+        balao: {
+          tipo: 'bom-saber',
+          texto:
+            'O comando EXPLAIN mostra como o banco vai rodar uma consulta, e se ela usa um índice ou lê a tabela inteira.',
+        },
+      },
+      {
+        id: 'longe',
+        tipo: 'problema',
+        titulo: 'Caso: o servidor está longe',
+        texto:
+          'A loja hospeda o servidor nos Estados Unidos, e quem compra está no Brasil. Cada ida e volta passa a custar 120 ms em vez de 30 ms. O código e o banco continuam iguais, mas a página salta para quase 400 ms.',
+        visiveis: ['navegador', 'dns', 'servidor', 'banco', 'navegador-dns', 'navegador-servidor', 'servidor-banco'],
+        posicoes: { servidor: [14, 4.5], banco: [18, 4.5] },
+        fluxos: [{ rota: ['navegador', 'servidor'], idaEVolta: true }],
+        rotulos: {
+          'navegador-dns': 'DNS 30 ms',
+          'navegador-servidor': { texto: 'rede 320 ms', tom: 'alerta' },
+          servidor: 'EUA · código 15 ms',
+          banco: 'SELECT 25 ms',
+        },
+        metricas: [
+          { rotulo: 'DNS', valor: '30 ms' },
+          { rotulo: 'Conexão', valor: '240 ms' },
+          { rotulo: 'Servidor', valor: '15 ms' },
+          { rotulo: 'Banco', valor: '25 ms' },
+          { rotulo: 'Resposta', valor: '80 ms' },
+          { rotulo: 'Total', valor: '390 ms' },
+        ],
+        balao: {
+          tipo: 'ideia-chave',
+          texto:
+            'A distância multiplica cada ida e volta. A conexão, que tem duas voltas, paga a distância duas vezes.',
+        },
+      },
+      {
+        id: 'perto',
+        tipo: 'solucao',
+        titulo: 'Levar o servidor para perto',
+        texto:
+          'A loja move o servidor para uma região no Brasil. A volta cai de 120 ms para 30 ms, e o total volta a 150 ms sem mudar uma linha de código.',
+        visiveis: ['navegador', 'dns', 'servidor', 'banco', 'navegador-dns', 'navegador-servidor', 'servidor-banco'],
+        fluxos: [{ rota: ['navegador', 'servidor'], idaEVolta: true }],
+        rotulos: {
+          'navegador-dns': 'DNS 30 ms',
+          'navegador-servidor': { texto: 'rede 80 ms', tom: 'ok' },
+          servidor: 'Brasil · código 15 ms',
+          banco: 'SELECT 25 ms',
+        },
+        metricas: [
+          { rotulo: 'DNS', valor: '30 ms' },
+          { rotulo: 'Conexão', valor: '60 ms' },
+          { rotulo: 'Servidor', valor: '15 ms' },
+          { rotulo: 'Banco', valor: '25 ms' },
+          { rotulo: 'Resposta', valor: '20 ms' },
+          { rotulo: 'Total', valor: '150 ms' },
+        ],
+        balao: {
+          tipo: 'bom-saber',
+          texto:
+            'Uma CDN (rede de distribuição de conteúdo) faz o mesmo com imagens e scripts: guarda cópias em servidores espalhados pelo mundo, perto de quem acessa.',
+        },
+      },
+      {
+        id: 'resumo',
+        tipo: 'resumo',
+        titulo: 'Para onde foi o tempo',
+        texto: 'Dos 150 ms, só 40 ms foram o servidor e o banco trabalhando. O resto foi a requisição cruzando a rede.',
+        visiveis: ['navegador', 'dns', 'servidor', 'banco', 'navegador-dns', 'navegador-servidor', 'servidor-banco'],
+        rotulos: {
+          'navegador-dns': 'DNS 30 ms',
+          'navegador-servidor': 'rede 80 ms',
+          servidor: 'código 15 ms',
+          banco: 'SELECT 25 ms',
+        },
+        metricas: [
+          { rotulo: 'Rede', valor: '110 ms' },
+          { rotulo: 'Servidor + banco', valor: '40 ms' },
+          { rotulo: 'Total', valor: '150 ms' },
+        ],
+        blocos: [
+          {
+            forma: 'checklist',
+            pontos: [
+              'O DNS troca o nome pelo endereço, e a resposta fica em cache.',
+              'Abrir uma conexão custa idas e voltas: reaproveite a conexão.',
+              'O servidor e o banco costumam ser a menor parte do tempo, até uma consulta sem índice aparecer.',
+              'A distância multiplica cada ida e volta.',
+            ],
+          },
+        ],
+        aSeguir: 'o que acontece com esses 150 ms quando milhares de pessoas chegam ao mesmo tempo.',
       },
     ],
   }),
@@ -255,20 +398,20 @@ export const dadosRequisicao: DadosTopico = {
       ],
     },
     {
-      enunciado: 'O IP que o DNS devolve aponta para um load balancer. O que isso permite?',
+      enunciado: 'Por que abrir uma conexão HTTPS custa tempo antes de qualquer dado útil?',
       alternativas: [
         {
-          texto: 'Dispensar o banco de dados.',
-          explicacao: 'O load balancer só distribui requisições. Os dados continuam no banco.',
+          texto: 'O servidor consulta o banco antes de aceitar a conexão.',
+          explicacao: 'O banco só entra depois, quando o código monta a resposta. A conexão não depende dele.',
         },
         {
-          texto: 'Pular a negociação do TLS.',
-          explicacao: 'A conexão segura continua necessária. Muitas vezes é o próprio load balancer que faz o TLS.',
-        },
-        {
-          texto: 'Adicionar ou trocar servidores sem mudar o endereço que o cliente usa.',
-          explicacao: 'Isso. O cliente conhece um endereço só, e atrás dele os servidores podem mudar.',
+          texto: 'O TCP e o TLS negociam com idas e voltas na rede, e cada volta paga a distância.',
+          explicacao: 'Isso. São duas voltas antes do primeiro byte. Com o servidor longe, cada volta fica cara.',
           correta: true,
+        },
+        {
+          texto: 'A criptografia deixa a página maior, e o download demora mais.',
+          explicacao: 'O tamanho muda pouco. O custo está nas voltas da negociação, não no volume de dados.',
         },
       ],
     },

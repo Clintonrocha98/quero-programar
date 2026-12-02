@@ -1,22 +1,6 @@
 import { CodigoEmAbas } from '@/features/system-design/components/codigo-em-abas'
 import { exemploPercentil } from '@/features/system-design/data/system-design-latencia-e-throughput'
 
-export function LatenciaGancho() {
-  return (
-    <>
-      <p>
-        Numa Black Friday, a API de uma loja aguenta bem até as 20h. Às 20h05, o tráfego sobe 50%, e cada chamada passa
-        de 100 ms para 5 s. Nenhum servidor caiu e não há erro nos logs. O sistema só não dá conta de tantas chamadas ao
-        mesmo tempo.
-      </p>
-      <p>
-        Para prever esse ponto (e explicar o que aconteceu), você precisa de duas medidas diferentes:{' '}
-        <strong>latência</strong> e <strong>vazão</strong>.
-      </p>
-    </>
-  )
-}
-
 export function LatenciaCodigo() {
   return (
     <>

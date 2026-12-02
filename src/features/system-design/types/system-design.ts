@@ -27,22 +27,59 @@ export interface Metrica {
   valor: string
 }
 
+export type TipoPasso = 'contexto' | 'tecnica' | 'problema' | 'solucao' | 'resumo'
+
+export interface Balao {
+  tipo: 'bom-saber' | 'ideia-chave'
+  texto: string
+}
+
+export interface BlocoChecklist {
+  forma: 'checklist'
+  pontos: [string, string, ...string[]]
+}
+
+type Linhas<V> = { rotulo: string; valores: V; nota?: number }[]
+
+interface Comparacao<V> {
+  forma: 'comparacao'
+  colunas: V
+  linhas: Linhas<V>
+  notas?: string[]
+}
+
+export type BlocoComparacao =
+  Comparacao<[string, string]> | Comparacao<[string, string, string]> | Comparacao<[string, string, string, string]>
+
+export type BlocoResumo = BlocoChecklist | BlocoComparacao
+
+export type TomRotulo = 'alerta' | 'ok'
+
+export type Rotulo = string | { texto: string; tom: TomRotulo }
+
 /** Um passo guarda o estado completo da cena, não a diferença para o passo anterior. */
-export interface Passo<E extends string = string, C extends string = string> {
+interface PassoBase<E extends string, C extends string> {
   id: string
   curto?: string
   titulo: string
   texto: string
   visiveis: (E | C)[]
   fluxos?: Fluxo<E>[]
-  rotulos?: Partial<Record<E, string>>
+  rotulos?: Partial<Record<E | C, Rotulo>>
+  posicoes?: Partial<Record<E, [number, number]>>
   metricas?: Metrica[]
 }
+
+export type PassoDoTipo<T extends TipoPasso, E extends string = string, C extends string = string> = T extends 'resumo'
+  ? PassoBase<E, C> & { tipo: T; blocos?: BlocoResumo[]; aSeguir?: string }
+  : PassoBase<E, C> & { tipo: T; balao?: Balao }
+
+export type Passo<E extends string = string, C extends string = string> = PassoDoTipo<TipoPasso, E, C>
 
 export interface Cena<E extends string = string, C extends string = string> {
   entidades: Record<E, Entidade>
   conexoes: Record<C, Conexao<E>>
-  passos: [Passo<E, C>, ...Passo<E, C>[]]
+  passos: readonly [Passo<E, C>, ...Passo<E, C>[]]
 }
 
 export type LinguagemCodigo = 'pseudocodigo' | 'typescript' | 'php' | 'python'
@@ -79,7 +116,6 @@ export interface DadosTopico {
 }
 
 export interface ConteudoTopico extends DadosTopico {
-  Gancho: ComponentType
   Codigo: ComponentType
   MundoReal: ComponentType
   TradeOffs: ComponentType

@@ -8,10 +8,12 @@ import { useStateMotion } from '@/hooks/use-state-motion'
 
 interface SidebarDrawerProps {
   children?: ReactNode
-  emTodaLargura?: boolean
+  ocultoAPartirDe?: 'lg' | 'xl'
 }
 
-export function SidebarDrawer({ children, emTodaLargura }: SidebarDrawerProps) {
+const ocultar = { lg: 'lg:hidden', xl: 'xl:hidden' }
+
+export function SidebarDrawer({ children, ocultoAPartirDe = 'lg' }: SidebarDrawerProps) {
   const { isOpen, closeSidebar } = useSidebar()
   const drawerRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
@@ -71,7 +73,7 @@ export function SidebarDrawer({ children, emTodaLargura }: SidebarDrawerProps) {
         ref={overlayRef}
         className={cn(
           'fixed inset-0 z-40 bg-metal-950/50 backdrop-blur-sm',
-          !emTodaLargura && 'lg:hidden',
+          ocultar[ocultoAPartirDe],
           !isOpen && 'pointer-events-none',
         )}
         aria-hidden="true"
@@ -81,7 +83,7 @@ export function SidebarDrawer({ children, emTodaLargura }: SidebarDrawerProps) {
         ref={drawerRef}
         className={cn(
           'fixed inset-y-0 left-0 z-50 w-72 bg-metal-950 border-r border-metal-800 shadow-xl',
-          !emTodaLargura && 'lg:hidden',
+          ocultar[ocultoAPartirDe],
         )}
         role="dialog"
         aria-modal="true"

@@ -1,21 +1,6 @@
 import { CodigoEmAbas } from '@/features/system-design/components/codigo-em-abas'
 import { exemploSincrono } from '@/features/system-design/data/system-design-sincrono'
 
-export function SincronoGancho() {
-  return (
-    <>
-      <p>
-        No checkout de uma loja, o botão &ldquo;Finalizar compra&rdquo; chama a API de pedidos. A API cobra o cartão,
-        reserva o estoque e manda o e-mail de confirmação, um depois do outro, e só então responde.
-      </p>
-      <p>
-        Num dia ruim, o serviço de e-mail demora 4 s. Quem está comprando fica 4 s olhando um spinner por causa de um
-        e-mail que nem precisava esperar.
-      </p>
-    </>
-  )
-}
-
 export function SincronoCodigo() {
   return (
     <>

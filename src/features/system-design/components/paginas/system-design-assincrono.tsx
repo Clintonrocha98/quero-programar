@@ -1,22 +1,6 @@
 import { CodigoEmAbas } from '@/features/system-design/components/codigo-em-abas'
 import { exemploAssincrono } from '@/features/system-design/data/system-design-assincrono'
 
-export function AssincronoGancho() {
-  return (
-    <>
-      <p>
-        O checkout do tópico anterior espera o e-mail sair antes de responder. Quando o serviço de e-mail fica lento, a
-        compra fica lenta. Quando ele cai, a compra falha.
-      </p>
-      <p>
-        Mas quem compra não precisa do e-mail para saber que comprou. E se a API respondesse logo e mandasse o e-mail
-        depois? Numa comunicação <strong>assíncrona</strong>, quem pede não espera o trabalho terminar: recebe um
-        &ldquo;recebido&rdquo; e segue. O trabalho acontece depois, em outro lugar.
-      </p>
-    </>
-  )
-}
-
 export function AssincronoCodigo() {
   return (
     <>

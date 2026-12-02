@@ -1,13 +1,23 @@
 import { Link } from 'react-router-dom'
 import { Clock } from 'lucide-react'
-import { Tag } from '@/components/ui/tag'
+import { Tag, type TagProps } from '@/components/ui/tag'
 import { modulosSystemDesign, niveisSystemDesign, topicosSystemDesign } from '@/data/system-design'
 import type { SlugTopicoSystemDesign } from '@/data/system-design'
+import { BalaoDoPasso } from '@/features/system-design/components/balao-do-passo'
 import { MetricasCena } from '@/features/system-design/components/metricas-cena'
 import { Objetivos } from '@/features/system-design/components/objetivos'
+import { ResumoDoPasso } from '@/features/system-design/components/resumo-do-passo'
 import { usePassoCena } from '@/features/system-design/hooks/use-passo-cena'
 import { mudancasDoPasso } from '@/features/system-design/lib/system-design-cena'
-import type { ConteudoTopico } from '@/features/system-design/types/system-design'
+import type { ConteudoTopico, TipoPasso } from '@/features/system-design/types/system-design'
+
+const seloDoTipo: Record<TipoPasso, { rotulo: string; variante: TagProps['variant'] }> = {
+  contexto: { rotulo: 'Contexto', variante: 'default' },
+  tecnica: { rotulo: 'Técnica', variante: 'info' },
+  problema: { rotulo: 'Problema', variante: 'error' },
+  solucao: { rotulo: 'Solução', variante: 'success' },
+  resumo: { rotulo: 'Resumo', variante: 'primary' },
+}
 
 interface AbaPassoProps {
   slug: SlugTopicoSystemDesign
@@ -15,7 +25,7 @@ interface AbaPassoProps {
 }
 
 export function AbaPasso({ slug, conteudo }: AbaPassoProps) {
-  const { cena, objetivos, minutos, Gancho } = conteudo
+  const { cena, objetivos, minutos } = conteudo
   const meta = topicosSystemDesign[slug]
   const total = cena.passos.length
   const { indice } = usePassoCena(total)
@@ -52,23 +62,23 @@ export function AbaPasso({ slug, conteudo }: AbaPassoProps) {
         )}
       </div>
 
-      <p className="font-mono text-xs text-metal-400">
-        PASSO {indice + 1} / {total}
-      </p>
-
-      {indice === 0 && (
-        <div className="space-y-2 rounded-lg border border-metal-700 bg-metal-950/40 p-3">
-          <span className="inline-block rounded-full bg-amber-accent/15 px-2 py-0.5 font-mono text-[11px] uppercase text-amber-accent">
-            Problema
-          </span>
-          <div className="space-y-2 text-sm leading-relaxed text-metal-300">
-            <Gancho />
-          </div>
-        </div>
-      )}
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-mono text-xs text-metal-400">
+          PASSO {indice + 1} / {total}
+        </p>
+        <Tag variant={seloDoTipo[passo.tipo].variante} size="sm" className="font-mono uppercase">
+          {seloDoTipo[passo.tipo].rotulo}
+        </Tag>
+      </div>
 
       <h2 className="text-xl font-semibold leading-snug">{passo.titulo}</h2>
       <p className="text-sm leading-relaxed text-metal-300">{passo.texto}</p>
+
+      {passo.tipo === 'resumo' ? (
+        <ResumoDoPasso slug={slug} passo={passo} />
+      ) : (
+        passo.balao && <BalaoDoPasso balao={passo.balao} />
+      )}
 
       {mudancas.length > 0 && (
         <div>
@@ -90,10 +100,7 @@ export function AbaPasso({ slug, conteudo }: AbaPassoProps) {
         </div>
       )}
 
-      <div>
-        <p className="mb-2 font-mono text-[11px] uppercase text-metal-400">Você vai aprender</p>
-        <Objetivos objetivos={objetivos} totalPassos={total} />
-      </div>
+      <Objetivos objetivos={objetivos} totalPassos={total} className="lg:hidden" />
     </div>
   )
 }

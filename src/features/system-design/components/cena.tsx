@@ -1,49 +1,59 @@
-import { useEffect, useRef, type KeyboardEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, type KeyboardEvent } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import {
-  BaseEntidade,
-  CONTORNO,
-  FONTE_PILULA,
-  FormaEntidade,
-  Pilula,
-} from '@/features/system-design/components/formas-isometricas'
+import { BaseEntidade, CONTORNO, FormaEntidade, Pilula } from '@/features/system-design/components/formas-isometricas'
 import { MetricasCena } from '@/features/system-design/components/metricas-cena'
-import { useCenaMotion } from '@/features/system-design/hooks/use-cena-motion'
+import { RAIO_PACOTE, aplicarEscalaDaPilula, useCenaMotion } from '@/features/system-design/hooks/use-cena-motion'
+import { useAtalhoDePasso } from '@/features/system-design/hooks/use-atalho-de-passo'
 import { usePassoCena } from '@/features/system-design/hooks/use-passo-cena'
+import { useTelaLarga } from '@/features/system-design/hooks/use-tela-larga'
 import {
   UNIDADE,
+  caminhoDaLinha,
   conexoesAtivas,
+  emAlerta,
   encaixesPorTipo,
+  linhaDaConexao,
+  posicaoNoPasso,
   projetar,
   rotulosDaCena,
   setasDoPasso,
+  translacao,
   trechosDoPasso,
   viewBoxDaCena,
+  type Seta,
 } from '@/features/system-design/lib/system-design-cena'
+import { contatoDoTrecho, pontoNaLinha } from '@/features/system-design/lib/system-design-silhueta'
 import type { Cena as DadosCena, TipoTrecho } from '@/features/system-design/types/system-design'
 
 const LARGURA_GRADE = 2 * projetar([1, 0]).x
 const ALTURA_GRADE = UNIDADE
-const MENOR_FONTE_DA_PILULA_NA_TELA = 11.5
 const FOLGA_DA_BORDA = 8
+const PONTA_DA_SETA = 6
+const FOLGA_DA_SETA = 3
+const RECUO_SEM_MEDIDA = 48
 
-/**
- * Numa tela estreita a cena encolhe e a pílula cresce na mesma medida, para o texto
- * não ficar menor que MENOR_FONTE_DA_PILULA_NA_TELA. Uma pílula maior pode passar da
- * borda da cena: ela anda para dentro na horizontal.
- */
+/** A ponta da seta encosta na silhueta do destino, sobre a linha. */
+function transformDaSeta(seta: Seta, impacto: number) {
+  const { x, y } = pontoNaLinha(seta.origem, seta.destino, impacto - FOLGA_DA_SETA - PONTA_DA_SETA)
+  return `translate(${x} ${y}) rotate(${seta.angulo})`
+}
+
+function encostarSetas(svg: SVGSVGElement, setas: Seta[]) {
+  setas.forEach((seta) => {
+    const { impacto } = contatoDoTrecho(svg, seta.de, seta.para, seta.origem, seta.destino)
+    svg.querySelector(`[data-scene-arrow="${seta.chave}"]`)?.setAttribute('transform', transformDaSeta(seta, impacto))
+  })
+}
+
+/** Uma pílula maior pode passar da borda da cena: ela anda para dentro na horizontal. */
 function ajustarPilulas(svg: SVGSVGElement) {
-  const { width, height } = svg.viewBox.baseVal
   const quadro = svg.getBoundingClientRect()
+  const escalaDaCena = aplicarEscalaDaPilula(svg)
 
-  if (!width || !height) {
+  if (!escalaDaCena) {
     return
   }
-
-  const escalaDaCena = Math.min(quadro.width / width, quadro.height / height)
-  const escalaDaPilula = Math.max(1, MENOR_FONTE_DA_PILULA_NA_TELA / (FONTE_PILULA * escalaDaCena))
-  svg.style.setProperty('--escala-pilula', String(escalaDaPilula))
 
   svg.querySelectorAll<SVGGElement>('[data-scene-label] > g').forEach((pilula) => {
     pilula.style.translate = ''
@@ -70,16 +80,26 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
   const total = cena.passos.length
   const { indice, avancar, voltar } = usePassoCena(total)
 
-  const { marcarSalto, pausado, alternarPausa } = useCenaMotion(cena, indice, { scope: ref })
+  const camera = useTelaLarga() ? 'longe' : 'perto'
+  const assentar = () => {
+    if (svgRef.current) {
+      encostarSetas(svgRef.current, setasDoPasso(cena, indice, camera))
+      ajustarPilulas(svgRef.current)
+    }
+  }
+  const { pausado, alternarPausa } = useCenaMotion(cena, indice, camera, {
+    scope: ref,
+    aoAssentar: assentar,
+  })
 
   const passo = cena.passos[indice] ?? cena.passos[0]
   const ativas = conexoesAtivas(cena, indice)
-  const setas = setasDoPasso(cena, indice)
+  const setas = setasDoPasso(cena, indice, camera)
   const rotulos = rotulosDaCena(cena)
   const trechos = trechosDoPasso(passo).flatMap((trecho) => {
-    const de = cena.entidades[trecho.de]
-    const para = cena.entidades[trecho.para]
-    return de && para ? [{ ...trecho, origem: projetar(de.g), destino: projetar(para.g) }] : []
+    const origem = posicaoNoPasso(cena, trecho.de, indice, camera)
+    const destino = posicaoNoPasso(cena, trecho.para, indice, camera)
+    return origem && destino ? [{ ...trecho, origem, destino }] : []
   })
   const metricas = passo.metricas ?? []
   const rotuloPausa = pausado ? 'Retomar' : 'Pausar'
@@ -93,6 +113,12 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
     if (ehUltimo) aoTerminar()
   }, [ehUltimo, aoTerminar])
 
+  useLayoutEffect(() => {
+    if (svgRef.current) {
+      encostarSetas(svgRef.current, setasDoPasso(cena, indice, camera))
+    }
+  }, [cena, indice, camera])
+
   useEffect(() => {
     const svg = svgRef.current
 
@@ -105,22 +131,16 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
     return () => observador.disconnect()
   }, [])
 
+  useAtalhoDePasso((direcao) => {
+    if (direcao === 1) avancar()
+    else voltar()
+  })
+
   const usarTeclado = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === ' ' && event.target === event.currentTarget) {
       event.preventDefault()
       alternarPausa()
-      return
     }
-
-    const mover = event.key === 'ArrowRight' ? avancar : event.key === 'ArrowLeft' ? voltar : null
-
-    if (!mover) {
-      return
-    }
-
-    event.preventDefault()
-    marcarSalto()
-    mover()
   }
 
   return (
@@ -132,7 +152,13 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
       aria-label="Cena passo a passo. Use as setas do teclado para mudar de passo."
       className="relative h-full w-full overflow-hidden rounded-xl border border-metal-700 bg-metal-900 outline-none focus-visible:ring-2 focus-visible:ring-steel-blue"
     >
-      <svg ref={svgRef} viewBox={viewBoxDaCena(cena)} className="h-full w-full" role="img" aria-label={passo.titulo}>
+      <svg
+        ref={svgRef}
+        viewBox={viewBoxDaCena(cena, 0, camera)}
+        className="h-full w-full"
+        role="img"
+        aria-label={passo.titulo}
+      >
         <defs>
           <pattern id="grade-isometrica" width={LARGURA_GRADE} height={ALTURA_GRADE} patternUnits="userSpaceOnUse">
             <path
@@ -144,20 +170,16 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
         </defs>
         <rect x={-4000} y={-4000} width={8000} height={8000} fill="url(#grade-isometrica)" />
 
-        {Object.entries(cena.conexoes).map(([id, conexao]) => {
-          const entidadeDe = cena.entidades[conexao.de]
-          const entidadePara = cena.entidades[conexao.para]
-          const de = entidadeDe && projetar(entidadeDe.g)
-          const para = entidadePara && projetar(entidadePara.g)
+        {Object.keys(cena.conexoes).map((id) => {
+          const linha = linhaDaConexao(cena, id, 0, camera)
           const ativa = ativas.has(id)
 
           return (
-            de &&
-            para && (
+            linha && (
               <g key={id} data-scene-item={id}>
                 <path
                   data-scene-stroke={id}
-                  d={`M ${de.x} ${de.y} L ${para.x} ${para.y}`}
+                  d={caminhoDaLinha(linha.de, linha.para)}
                   fill="none"
                   strokeWidth={ativa ? 3 : 2}
                   strokeDasharray={ativa ? undefined : '6 6'}
@@ -169,13 +191,38 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
           )
         })}
 
+        <g key={`pacotes-${passo.id}`}>
+          {trechos.map((trecho) => (
+            <path
+              key={trecho.chave}
+              data-scene-segment={trecho.chave}
+              d={`M ${trecho.origem.x} ${trecho.origem.y} L ${trecho.destino.x} ${trecho.destino.y}`}
+              fill="none"
+            />
+          ))}
+          {trechos.map((trecho) => (
+            <circle
+              key={trecho.chave}
+              data-scene-packet={trecho.chave}
+              data-type={trecho.tipo}
+              data-segment={`${trecho.de}>${trecho.para}`}
+              r={RAIO_PACOTE}
+              opacity={0}
+              fill="currentColor"
+              stroke={CONTORNO}
+              strokeWidth={2}
+              className={corDoTrecho[trecho.tipo].texto}
+            />
+          ))}
+        </g>
+
         {entidadesDeTrasParaFrente.map(([id, entidade]) => {
-          const { x, y } = projetar(entidade.g)
+          const posicao = posicaoNoPasso(cena, id, 0, camera)
 
           return (
             <g key={id} data-scene-item={id}>
-              <g transform={`translate(${x} ${y})`}>
-                <BaseEntidade />
+              <g data-scene-at={id} transform={posicao && translacao(posicao)}>
+                <BaseEntidade alerta={emAlerta(passo, id)} />
                 <g data-scene-node={id}>
                   <FormaEntidade tipo={entidade.tipo} />
                 </g>
@@ -188,8 +235,11 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
           <polygon
             key={seta.chave}
             data-scene-arrow={seta.chave}
-            points="-6,-5 6,0 -6,5"
-            transform={`translate(${seta.x} ${seta.y}) rotate(${seta.angulo})`}
+            points={`-6,-5 ${PONTA_DA_SETA},0 -6,5`}
+            transform={transformDaSeta(
+              seta,
+              Math.hypot(seta.destino.x - seta.origem.x, seta.destino.y - seta.origem.y) - RECUO_SEM_MEDIDA,
+            )}
             stroke={CONTORNO}
             strokeWidth={1.5}
             strokeLinejoin="round"
@@ -197,22 +247,14 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
           />
         ))}
 
-        <g key={passo.id}>
-          {trechos.map((trecho) => (
-            <path
-              key={trecho.chave}
-              data-scene-segment={trecho.chave}
-              d={`M ${trecho.origem.x} ${trecho.origem.y} L ${trecho.destino.x} ${trecho.destino.y}`}
-              fill="none"
-            />
-          ))}
+        <g key={`ecos-${passo.id}`}>
           {trechos.map((trecho) => (
             <circle
               key={trecho.chave}
               data-scene-echo={trecho.chave}
               cx={trecho.destino.x}
               cy={trecho.destino.y}
-              r={24}
+              r={16}
               opacity={0}
               fill="none"
               stroke="currentColor"
@@ -221,37 +263,41 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
               className={corDoTrecho[trecho.tipo].texto}
             />
           ))}
-          {trechos.map((trecho) => (
-            <circle
-              key={trecho.chave}
-              data-scene-packet={trecho.chave}
-              data-type={trecho.tipo}
-              data-segment={`${trecho.de}>${trecho.para}`}
-              r={7}
-              opacity={0}
-              fill="currentColor"
-              stroke={CONTORNO}
-              strokeWidth={2}
-              className={corDoTrecho[trecho.tipo].texto}
-            />
-          ))}
         </g>
+
+        {Object.keys(cena.conexoes).map((id) => {
+          const linha = linhaDaConexao(cena, id, 0, camera)
+
+          return (
+            linha && (
+              <g key={id} data-scene-at={id} transform={translacao(linha.meio)}>
+                {rotulos
+                  .filter((rotulo) => rotulo.alvo === id)
+                  .map((rotulo) => (
+                    <g key={rotulo.chave} data-scene-label={id} data-scene-step-label={rotulo.chave}>
+                      <Pilula x={0} y={0} texto={rotulo.texto} tom={rotulo.tom} destaque />
+                    </g>
+                  ))}
+              </g>
+            )
+          )
+        })}
 
         {entidadesDeTrasParaFrente.map(([id, entidade]) => {
           const encaixe = encaixesPorTipo[entidade.tipo]
-          const { x, y } = projetar(entidade.g)
+          const posicao = posicaoNoPasso(cena, id, 0, camera)
 
           return (
             <g key={id} data-scene-labels={id}>
-              <g transform={`translate(${x} ${y})`}>
+              <g data-scene-at={id} transform={posicao && translacao(posicao)}>
                 <g data-scene-label={id}>
                   <Pilula x={0} y={encaixe.base} texto={entidade.rotulo} />
                 </g>
                 {rotulos
-                  .filter((rotulo) => rotulo.entidade === id)
+                  .filter((rotulo) => rotulo.alvo === id)
                   .map((rotulo) => (
                     <g key={rotulo.chave} data-scene-label={id} data-scene-step-label={rotulo.chave}>
-                      <Pilula x={0} y={encaixe.topo} texto={rotulo.texto} destaque />
+                      <Pilula x={0} y={encaixe.topo} texto={rotulo.texto} tom={rotulo.tom} destaque />
                     </g>
                   ))}
               </g>

@@ -54,6 +54,49 @@ src/features/
 - Um link interno usa `<Link to>` do React Router. Um link externo no meio do texto usa `<a href>`.
 - No JSX, o espaço antes de uma tag na quebra de linha precisa de `{' '}`, e `>`, `{` e `}` no texto precisam de escape (`{'>'}`).
 
+## Arco dos passos (system design)
+
+Os passos de um tópico de system design (`src/features/system-design/data/system-design-<slug>.ts`) contam um arco: o começo explica, o fim mostra casos reais e como resolver. O `definirCena` confere a ordem dos `tipo` no `tsc`. A spec fica em `.product/specs/2026-12-02-system-design-arco-dos-passos.md`.
+
+```text
+contexto+ → tecnica* → (problema solucao?)* → resumo
+```
+
+| `tipo` | O passo | Pode vir depois de |
+| --- | --- | --- |
+| `contexto` | O cenário concreto que motiva o tópico (a loja, o pico, o spinner). O primeiro passo é sempre um. | início, `contexto` |
+| `tecnica` | Um conceito, com o termo canônico definido no texto. | `contexto`, `tecnica` |
+| `problema` | Um caso real que quebra ou fica lento. O título começa com "Caso:". | `contexto`, `tecnica`, `problema`, `solucao` |
+| `solucao` | Como resolver o problema anterior. É opcional, e só vem logo depois de um `problema`. | `problema` |
+| `resumo` | O fecho. É sempre o último, e só um. | qualquer um |
+
+- Quando a ordem está errada, o `tsc` pede a propriedade `erroDoArco`, e a mensagem diz o motivo: `passo 5: 'solucao' não pode vir depois de 'tecnica'`, `o primeiro passo precisa ser um contexto` ou `o último passo precisa ser um resumo`. Corrija a ordem ou o `tipo`; nunca adicione `erroDoArco`.
+- O `contexto` retoma o tópico anterior quando há ligação ("No checkout do tópico anterior…"). Um `problema` retoma o cenário do `contexto` ("São os 5 s das 20h05").
+
+### Balão
+
+O `balao` é opcional, no máximo um por passo, e não existe no `resumo`.
+
+- `bom-saber`: um fato prático ao lado do passo (um nome de ferramenta, um comando, uma prática de mercado). O passo se entende sem ele.
+- `ideia-chave`: a lição que o passo ensina, numa frase que a pessoa leva para outro contexto.
+- Use o balão em parte dos passos, não em todos.
+
+### Resumo
+
+- `titulo` e `texto` são obrigatórios: o texto diz, em duas frases, o que o tópico mostrou.
+- `blocos` é opcional e segue a forma do conteúdo, sem ser um modelo fixo:
+  - `checklist` para regras que a pessoa leva (2 pontos ou mais);
+  - `comparacao` para duas a quatro opções lado a lado. Cada linha tem um valor por coluna, e o `tsc` confere o número.
+- `aSeguir` é uma frase que puxa o próximo tópico, e o link vem de `proximoTopico`. O último tópico publicado não tem `aSeguir`.
+
+### Cena
+
+- As pílulas de `rotulos` acumulam: um número que apareceu num passo continua nos passos seguintes, até mudar. Assim, o diagrama mostra o estado inteiro, como as métricas.
+- O tempo de rede fica na linha (id da conexão em `rotulos`); o trabalho fica no nó.
+- O tom marca o arco: `{ texto, tom: 'alerta' }` (vermelho, e o nó ganha contorno vermelho) mostra o que quebrou num `problema`; `tom: 'ok'` (verde) mostra o que a `solucao` resolveu. O texto sem tom é neutro.
+- Para o número contar de um passo ao outro, mantenha o texto em volta igual e escreva o número sem separador: `SELECT 400 ms` → `SELECT 25 ms`, `4000 ms`, não `4.000 ms`. Um texto diferente troca a pílula num crossfade.
+- `posicoes` muda o lugar de um nó num passo, e a cena desliza até lá: o servidor que fica longe, o serviço que sai do caminho. Use quando a distância é o conteúdo.
+
 ## Texto
 
 - Conteúdo em pt-BR, para quem está começando: frase curta, termo técnico explicado na primeira vez que aparece.
