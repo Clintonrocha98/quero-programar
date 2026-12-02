@@ -1,5 +1,5 @@
 import { fourNoobsCategories, isFourNoobsCategory } from '@/data/4noobs'
-import { ehTecnologia, tecnologias } from '@/data/tecnologias'
+import { isTechnology, technologies } from '@/data/technologies'
 import { isSystemDesignTopic, systemDesignTopics } from '@/data/system-design'
 import seoData from '@/data/seo.json'
 
@@ -50,11 +50,11 @@ export function resolverSeo(pathname: string): SeoMeta {
   }
 
   const idTecnologia = extrairId(rota, '/tecnologias/')
-  if (idTecnologia && ehTecnologia(idTecnologia)) {
-    const tecnologia = tecnologias[idTecnologia]
+  if (idTecnologia && isTechnology(idTecnologia)) {
+    const tecnologia = technologies[idTecnologia]
     return {
-      titulo: tecnologia.titulo,
-      descricao: tecnologia.descricao,
+      titulo: tecnologia.title,
+      descricao: tecnologia.description,
       secao: 'Tecnologias',
     }
   }

@@ -1,6 +1,6 @@
 import type { Section } from '@/types/content'
 
-export const secoesPython: Section[] = [
+export const pythonSections: Section[] = [
   {
     title: 'Começando do Zero',
     level: 'beginner',

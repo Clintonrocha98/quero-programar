@@ -1,6 +1,6 @@
 import type { Section } from '@/types/content'
 
-export const secoesPhp: Section[] = [
+export const phpSections: Section[] = [
   {
     title: 'Começando do Zero',
     level: 'beginner',

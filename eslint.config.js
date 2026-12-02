@@ -87,7 +87,7 @@ export default defineConfig([
     rules: restringirImports(gsapDireto, importaOutraFeature(slug)),
   })),
   {
-    files: ['src/data/4noobs.ts', 'src/data/tecnologias.ts', 'src/data/system-design.ts'],
+    files: ['src/data/4noobs.ts', 'src/data/technologies.ts', 'src/data/system-design.ts'],
     rules: {
       'no-restricted-syntax': [
         'error',

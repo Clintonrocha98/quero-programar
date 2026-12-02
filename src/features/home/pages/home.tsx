@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
-import { cardsTecnologias } from '@/data/tecnologias'
+import { technologyCards } from '@/data/technologies'
 import { getTechnologyIcon } from '@/components/technology-icon'
 import { useRef } from 'react'
 import { cn } from '@/lib/utils'
@@ -105,7 +105,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {cardsTecnologias.map((tech) => (
+            {technologyCards.map((tech) => (
               <Link
                 key={tech.id}
                 to={tech.url}

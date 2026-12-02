@@ -20,7 +20,7 @@ Esta spec define **como a seção funciona**: rotas, layouts, navegação, visõ
 
 - Hoje todas as rotas ficam dentro de um único `<AppLayout>` (`src/app/App.tsx:35-66`). O layout tem a sidebar QP, o drawer mobile e o footer (`src/app/components/layout/app-layout.tsx:20-41`).
 - A sidebar QP é escrita à mão em `src/data/navigation.ts`.
-- O SEO lê registros TS puros: `scripts/lib/rotas-seo.mjs:3-4,49-61` importa `src/data/tecnologias.ts` e `src/data/4noobs.ts`. `scripts/gerar-og.mjs` e `scripts/gerar-html.mjs` só dependem de `listarRotas()`.
+- O SEO lê registros TS puros: `scripts/lib/rotas-seo.mjs:3-4,49-61` importa `src/data/technologies.ts` e `src/data/4noobs.ts`. `scripts/gerar-og.mjs` e `scripts/gerar-html.mjs` só dependem de `listarRotas()`.
 - Nenhuma página usa query string para estado de UI hoje.
 
 ## Decisões

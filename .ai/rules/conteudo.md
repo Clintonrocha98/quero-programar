@@ -1,7 +1,7 @@
 ---
 paths:
   - 'src/data/resources.ts'
-  - 'src/data/tecnologias.ts'
+  - 'src/data/technologies.ts'
   - 'src/data/4noobs.ts'
   - 'src/data/seo.json'
   - 'src/data/navigation.ts'
@@ -45,7 +45,7 @@ src/features/
 
 - Uma página de catálogo é um `Secao[]`: `titulo`, `nivel` opcional, `intro` opcional e `blocos`. Um bloco é `{ recursos: [...] }` ou `{ dica: 'tip', texto: '...' }`.
 - O texto de `intro` e de `dica` não tem marcação. Se uma página precisar de negrito, link ou lista, ela vira TSX.
-- Uma tecnologia ou categoria nova entra no registro (`src/data/tecnologias.ts` ou `src/data/4noobs.ts`), ganha o arquivo de seções e entra no mapa `tecnologias-secoes.ts` ou `4noobs-secoes.ts`. O `Record<IdTecnologia, Secao[]>` quebra o `tsc` se faltar o mapa.
+- Uma tecnologia ou categoria nova entra no registro (`src/data/technologies.ts` ou `src/data/4noobs.ts`), ganha o arquivo de seções e entra no mapa `tecnologias-secoes.ts` ou `4noobs-secoes.ts`. O `Record<IdTecnologia, Secao[]>` quebra o `tsc` se faltar o mapa.
 
 ## Narrativa
 
@@ -106,7 +106,7 @@ O `balao` é opcional, no máximo um por passo, e não existe no `resumo`.
 
 O build gera um HTML por rota com as meta tags (`scripts/gerar-html.mjs`) e uma imagem Open Graph por rota (`scripts/gerar-og.mjs`). As fontes de metadados são:
 
-- Rota de tecnologia ou de 4Noobs: o registro em `src/data/tecnologias.ts` ou `src/data/4noobs.ts`. Nenhuma ação extra.
+- Rota de tecnologia ou de 4Noobs: o registro em `src/data/technologies.ts` ou `src/data/4noobs.ts`. Nenhuma ação extra.
 - Rota fixa: uma entrada em `src/data/seo.json` com `titulo`, `descricao` e `secao`. Uma rota fixa nova sem entrada aqui sai sem meta tags.
 
 - `scripts/lib/rotas-seo.mjs` importa os registros no Node, sem o alias `@/`. O registro só tem dado e `import type`; um import de valor quebra o `build:seo` com `ERR_MODULE_NOT_FOUND`.

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fourNoobsCategories } from '../../src/data/4noobs.ts'
 import { systemDesignTopics } from '../../src/data/system-design.ts'
-import { tecnologias } from '../../src/data/tecnologias.ts'
+import { technologies } from '../../src/data/technologies.ts'
 
 const RAIZ = new URL('../../', import.meta.url).pathname
 
@@ -42,10 +42,10 @@ export function montarTitulo(titulo) {
 export function listarRotas() {
   const estaticas = Object.entries(seoData.rotas).map(([caminho, meta]) => ({ caminho, ...meta }))
 
-  const rotasTecnologias = Object.entries(tecnologias).map(([id, tecnologia]) => ({
+  const rotasTecnologias = Object.entries(technologies).map(([id, tecnologia]) => ({
     caminho: `/tecnologias/${id}`,
-    titulo: tecnologia.titulo,
-    descricao: tecnologia.descricao,
+    titulo: tecnologia.title,
+    descricao: tecnologia.description,
     secao: 'Tecnologias',
   }))
 

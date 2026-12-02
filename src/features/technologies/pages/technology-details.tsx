@@ -1,17 +1,17 @@
 import { useParams, Navigate } from 'react-router-dom'
-import { ehTecnologia, tecnologias } from '@/data/tecnologias'
+import { isTechnology, technologies } from '@/data/technologies'
 import { getTechnologyIcon } from '@/components/technology-icon'
 import { SectionCatalog } from '@/components/section-catalog'
-import { secoesPorTecnologia } from '@/features/tecnologias/data/tecnologias-secoes'
+import { sectionsByTechnology } from '@/features/technologies/data/technologies-sections'
 
 export default function TechnologyPage() {
-  const id = useParams().nome?.toLowerCase() ?? ''
+  const id = useParams().name?.toLowerCase() ?? ''
 
-  if (!ehTecnologia(id)) {
+  if (!isTechnology(id)) {
     return <Navigate to="/404" replace />
   }
 
-  const tecnologia = tecnologias[id]
+  const technology = technologies[id]
 
   return (
     <div className="container mx-auto px-4 max-w-4xl py-8">
@@ -21,14 +21,14 @@ export default function TechnologyPage() {
             {getTechnologyIcon(id, 'w-12 h-12')}
           </div>
           <div>
-            <h1 className="text-4xl font-bold text-metal-100 mb-2">{tecnologia.titulo}</h1>
-            <p className="text-xl text-metal-300">{tecnologia.descricao}</p>
+            <h1 className="text-4xl font-bold text-metal-100 mb-2">{technology.title}</h1>
+            <p className="text-xl text-metal-300">{technology.description}</p>
           </div>
         </div>
       </div>
 
       <article className="prose prose-invert prose-metal max-w-none">
-        <SectionCatalog sections={secoesPorTecnologia[id]} />
+        <SectionCatalog sections={sectionsByTechnology[id]} />
       </article>
     </div>
   )
