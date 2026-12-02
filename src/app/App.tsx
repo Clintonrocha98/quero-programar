@@ -70,7 +70,7 @@ function AppRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/tecnologias" element={<TechnologiesPage />} />
         <Route path="/plano-de-estudos" element={<StudyPlanPage />} />
-        <Route path="/tecnologias/:nome" element={<TechnologyDetailsPage />} />
+        <Route path="/tecnologias/:name" element={<TechnologyDetailsPage />} />
         <Route path="/recursos" element={<ResourcesPage />} />
         <Route path="/artigos" element={<ArticlesPage />} />
         <Route path="/como-debugar" element={<DebugGuidePage />} />
