@@ -10,6 +10,7 @@ import {
   topicosSystemDesign,
 } from '@/data/system-design'
 import { Cena } from '@/features/system-design/components/cena'
+import { PainelTopico } from '@/features/system-design/components/painel-topico'
 import { LinhaDePassos } from '@/features/system-design/components/linha-de-passos'
 import { LinguagemCodigoProvider } from '@/features/system-design/contexts/linguagem-codigo-provider'
 import { conteudosSystemDesign } from '@/features/system-design/data/system-design-conteudos'
@@ -26,7 +27,8 @@ export default function SystemDesignTopico() {
   }
 
   const meta = topicosSystemDesign[slug]
-  const { cena, minutos } = conteudosSystemDesign[slug]
+  const conteudo = conteudosSystemDesign[slug]
+  const { cena, minutos } = conteudo
   const modulo = gruposTopicos.find((grupo) => grupo.modulo === meta.modulo)
   const publicados = modulo?.publicados ?? []
   const posicao = `Tópico ${publicados.indexOf(slug) + 1} de ${publicados.length}`
@@ -90,10 +92,7 @@ export default function SystemDesignTopico() {
             </div>
             <LinhaDePassos passos={cena.passos} />
           </div>
-          <aside
-            aria-label="Painel do tópico"
-            className="min-h-0 flex-1 overflow-hidden rounded-xl border border-metal-700 bg-metal-900 lg:flex-none"
-          />
+          <PainelTopico slug={slug} conteudo={conteudo} />
         </div>
       </div>
     </LinguagemCodigoProvider>
