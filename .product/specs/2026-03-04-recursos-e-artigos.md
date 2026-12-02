@@ -23,4 +23,4 @@ Parte do que ajuda quem começa não é de uma tecnologia específica: roadmaps,
 
 ## Onde está
 
-`src/data/resources.ts`, `src/features/resources/data/resources-sections.ts`, `src/features/artigos/data/artigos-secoes.ts`, `src/features/resources/pages/resources.tsx`, `src/features/artigos/pages/articles.tsx`.
+`src/data/resources.ts`, `src/features/resources/data/resources-sections.ts`, `src/features/articles/data/articles-sections.ts`, `src/features/resources/pages/resources.tsx`, `src/features/articles/pages/articles.tsx`.

@@ -1,6 +1,6 @@
 import type { Section } from '@/types/content'
 
-export const secoesArtigos: Section[] = [
+export const articleSections: Section[] = [
   {
     title: 'Perfis no DEV Community',
     intro: 'Acompanhe esses desenvolvedores para conteúdos frequentes sobre tecnologia e carreira.',

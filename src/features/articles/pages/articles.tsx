@@ -1,5 +1,5 @@
 import { SectionCatalog } from '@/components/section-catalog'
-import { secoesArtigos } from '@/features/artigos/data/artigos-secoes'
+import { articleSections } from '@/features/articles/data/articles-sections'
 
 export default function ArticlesPage() {
   return (
@@ -10,7 +10,7 @@ export default function ArticlesPage() {
       </header>
 
       <article className="prose prose-slate max-w-none">
-        <SectionCatalog sections={secoesArtigos} />
+        <SectionCatalog sections={articleSections} />
       </article>
     </div>
   )
