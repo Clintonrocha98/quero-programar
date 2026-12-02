@@ -236,4 +236,4 @@ Todas as formas usam contorno escuro, três tons por face (topo, esquerda, direi
 
 ## Onde vai ficar
 
-`src/features/system-design/pages/system-design-topico.tsx` (layout em palco), `components/cena.tsx` e um componente novo para as formas isométricas, `hooks/use-cena-motion.ts`, `lib/system-design-cena.ts` (projeção, `viewBox`), `types/system-design.ts` (`Entidade.g`), as 4 cenas em `data/`, `src/app/App.tsx` (layout do tópico sem sidebar fixa) e `src/app/components/layout/app-layout.tsx` se o drawer precisar de gatilho no desktop.
+`src/features/system-design/pages/system-design-topico.tsx` (layout em palco), `components/{cena,formas-isometricas,metricas-cena,linha-de-passos,painel-topico,aba-passo,objetivos}.tsx`, `hooks/use-cena-motion.ts`, `lib/system-design-cena.ts` (projeção, `viewBox`), `types/system-design.ts` (`Entidade.g`), as 4 cenas em `data/`, `src/app/App.tsx` (`LayoutSystemDesign`, sem sidebar fixa) e `src/app/components/sidebar/sidebar-drawer.tsx` (prop `emTodaLargura`, gatilho do drawer no desktop).

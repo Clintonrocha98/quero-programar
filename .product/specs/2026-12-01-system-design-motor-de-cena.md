@@ -19,12 +19,18 @@ Cada tópico explica a solução numa cena passo a passo. O motor de cena lê um
 As recomendações da issue foram aceitas sem debate.
 
 1. **O passo guarda o estado completo:** quem está visível, que fluxos rodam, os rótulos e as métricas. O `?passo=N` abre sem reproduzir os passos anteriores. A lista "o que mudou" (`+ Banco`) é derivada da diferença entre dois passos.
-2. **SVG com `viewBox` fixo de 480×300.** Nó de 96×40. Entre dois nós vizinhos fica uma folga de pelo menos 32 unidades, para as setas caberem.
+2. > Substituída por 2026-12-02-system-design-topico-em-palco.md.
+
+   **SVG com `viewBox` fixo de 480×300.** Nó de 96×40. Entre dois nós vizinhos fica uma folga de pelo menos 32 unidades, para as setas caberem.
 3. **Um label por `passo.id`.** Avançar e voltar usam `tweenTo(label)`. O primeiro carregamento, o teclado e o reduced motion usam `seek(label)`.
 4. **O fluxo de pacotes é um tween em loop dentro do passo**, fora da timeline principal e sem `gsap.ticker`. O pacote anda pelos centros dos nós da `rota`; `idaEVolta` faz o caminho de volta.
 5. **Reduced motion:** o passo aparece no estado final, sem pacotes. Cada trecho de fluxo tem uma seta estática na conexão, que vale também com movimento.
-6. **Controles:** botões Voltar e Avançar com tamanho fixo, abaixo do SVG, e as setas ← → com a cena em foco. O teclado salta direto ao label, sem animar.
-7. **Layout:** no celular, a cena fica em cima e o texto do passo embaixo; a partir de `lg`, lado a lado (3:2).
+6. > Substituída por 2026-12-02-system-design-topico-em-palco.md.
+
+   **Controles:** botões Voltar e Avançar com tamanho fixo, abaixo do SVG, e as setas ← → com a cena em foco. O teclado salta direto ao label, sem animar.
+7. > Substituída por 2026-12-02-system-design-topico-em-palco.md.
+
+   **Layout:** no celular, a cena fica em cima e o texto do passo embaixo; a partir de `lg`, lado a lado (3:2).
 8. **O passo vive na URL** (`?passo=N`, começa em 1). O passo 1 não escreve o parâmetro. A troca usa `replace`. Chegar ao último passo chama `aoTerminar`, que marca o tópico como lido (spec do funcionamento, decisão 2).
 9. **Schema tipado.** `definirCena` tira os ids das chaves de `entidades` e `conexoes`. Um id errado em `visiveis`, `rota` ou `rotulos` quebra o `tsc`.
 10. **`MotionPathPlugin` não entra:** as conexões são retas, e um tween de `x`/`y` basta.

@@ -24,8 +24,6 @@ import SystemDesignSidebar from '@/features/system-design/pages/system-design-si
 import { useSeo } from '@/app/hooks/use-seo'
 
 const CurriculoPage = lazy(() => import('@/features/curriculo/pages/curriculo'))
-// PROTÓTIPO DESCARTÁVEL — remover junto com src/features/system-design/prototipo-visual/.
-const PrototipoVisual = lazy(() => import('@/features/system-design/prototipo-visual/prototipo-visual'))
 
 function LayoutQueroProgramar() {
   const { pathname } = useLocation()
@@ -90,16 +88,6 @@ function Rotas() {
         <Route path="/system-design" element={<SystemDesignApresentacao />} />
         <Route path="*" element={<NotFound />} />
       </Route>
-      {import.meta.env.DEV && (
-        <Route
-          path="/prototipo/system-design-visual"
-          element={
-            <Suspense>
-              <PrototipoVisual />
-            </Suspense>
-          }
-        />
-      )}
       <Route element={<LayoutSystemDesign />}>
         <Route path="/system-design/:topico" element={<SystemDesignTopico />} />
       </Route>

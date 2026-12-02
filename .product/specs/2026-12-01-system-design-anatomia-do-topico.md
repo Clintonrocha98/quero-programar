@@ -18,7 +18,9 @@ As specs do funcionamento e do mapa de conteúdos definem rotas, visões e o que
 
 As recomendações da issue foram aceitas sem debate, para ver o produto e ajustar a partir dele.
 
-1. **Ordem dos blocos.** Primeiro o problema, depois a explicação visual, depois o concreto, a reflexão e a checagem. A página do tópico fixa a ordem; o tópico só preenche os blocos.
+1. > Substituída por 2026-12-02-system-design-topico-em-palco.md.
+
+   **Ordem dos blocos.** Primeiro o problema, depois a explicação visual, depois o concreto, a reflexão e a checagem. A página do tópico fixa a ordem; o tópico só preenche os blocos.
 
    ```
    ┌ Cabeçalho ───── caminho · título · descrição · módulo · nível · minutos · "Ajuda ter lido"
