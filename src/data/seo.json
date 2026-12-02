@@ -35,6 +35,11 @@
       "descricao": "Antes de pedir ajuda, passe por esta lista de verificação. Aprenda a investigar o erro e a montar um bom pedido de ajuda.",
       "secao": "Debugging"
     },
+    "/system-design": {
+      "titulo": "System Design",
+      "descricao": "Aprenda como servidores, bancos, caches e filas se conectam para aguentar carga e falha, com cenas passo a passo, código e questionário.",
+      "secao": "System Design"
+    },
     "/he4rt/4noobs": {
       "titulo": "4Noobs",
       "descricao": "Os repositórios 4Noobs da comunidade He4rt, organizados por categoria: linguagens, frameworks, ferramentas, bancos de dados e mais.",
