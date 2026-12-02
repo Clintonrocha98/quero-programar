@@ -1,10 +1,8 @@
-import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowRight, Clock } from 'lucide-react'
+import { Clock, PanelLeft } from 'lucide-react'
 import NotFound from '@/components/not-found'
-import { ResourceCard } from '@/components/resource-card'
 import { Tag } from '@/components/ui/tag'
-import { useHoverMotion } from '@/hooks/use-hover-motion'
+import { useSidebar } from '@/app/hooks/use-sidebar'
 import {
   ehTopicoSystemDesign,
   modulosSystemDesign,
@@ -12,126 +10,92 @@ import {
   topicosSystemDesign,
 } from '@/data/system-design'
 import { Cena } from '@/features/system-design/components/cena'
-import { Objetivos } from '@/features/system-design/components/objetivos'
-import { Questionario } from '@/features/system-design/components/questionario'
-import { SecaoTopico } from '@/features/system-design/components/secao-topico'
+import { LinhaDePassos } from '@/features/system-design/components/linha-de-passos'
 import { LinguagemCodigoProvider } from '@/features/system-design/contexts/linguagem-codigo-provider'
 import { conteudosSystemDesign } from '@/features/system-design/data/system-design-conteudos'
-import { proximoTopico } from '@/features/system-design/lib/system-design-catalogo'
+import { gruposTopicos } from '@/features/system-design/lib/system-design-catalogo'
 import { marcarTopicoLido } from '@/features/system-design/lib/system-design-progresso'
 
 export default function SystemDesignTopico() {
   const { topico = '' } = useParams()
   const slug = topico.toLowerCase()
-  const movimentoProximo = useHoverMotion([{ target: '[data-hover-arrow]', hover: { x: 4 }, duration: 0.15 }])
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [slug])
+  const { toggleSidebar } = useSidebar()
 
   if (!ehTopicoSystemDesign(slug)) {
     return <NotFound />
   }
 
   const meta = topicosSystemDesign[slug]
-  const { Gancho, Codigo, MundoReal, TradeOffs, ...dados } = conteudosSystemDesign[slug]
-  const proximo = proximoTopico(slug)
-  const recursos = dados.recursos.map((uso) => (typeof uso === 'string' ? { recurso: uso } : uso))
+  const { cena, minutos } = conteudosSystemDesign[slug]
+  const modulo = gruposTopicos.find((grupo) => grupo.modulo === meta.modulo)
+  const publicados = modulo?.publicados ?? []
+  const posicao = `Tópico ${publicados.indexOf(slug) + 1} de ${publicados.length}`
+  const numeroModulo = Object.keys(modulosSystemDesign).indexOf(meta.modulo) + 1
+  const nomeModulo = `${String(numeroModulo).padStart(2, '0')}. ${modulosSystemDesign[meta.modulo]}`
 
   return (
     <LinguagemCodigoProvider key={slug}>
-      <article className="space-y-14">
-        <header className="max-w-3xl space-y-4">
-          <p className="font-mono text-sm text-metal-400">
-            <Link to="/system-design" className="text-metal-400 hover:text-metal-100">
-              system-design
-            </Link>
-            <span className="text-metal-600"> / </span>
-            {modulosSystemDesign[meta.modulo].toLowerCase()}
-          </p>
-          <h1 className="text-3xl font-bold text-metal-100 md:text-5xl">{meta.titulo}</h1>
-          <p className="text-lg leading-relaxed text-metal-300">{meta.descricao}</p>
-          <div className="flex flex-wrap items-center gap-2">
-            <Tag variant="primary" size="sm">
-              {modulosSystemDesign[meta.modulo]}
-            </Tag>
-            <Tag variant="info" size="sm">
-              {niveisSystemDesign[meta.nivel]}
-            </Tag>
-            <Tag variant="outline" size="sm" icon={<Clock className="h-3 w-3" aria-hidden="true" />}>
-              <span className="tabular-nums">{dados.minutos} min</span>
-            </Tag>
+      <div className="flex h-[calc(100dvh-4rem)] flex-col gap-3 overflow-hidden p-3 text-metal-100 lg:grid lg:h-dvh lg:grid-rows-[auto_minmax(0,1fr)]">
+        <header className="flex shrink-0 items-end justify-between gap-6 px-1 lg:px-3 lg:pt-1">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={toggleSidebar}
+                className="hidden items-center gap-1.5 rounded-md border border-metal-700 px-2.5 py-1 text-xs text-metal-300 transition-colors hover:border-metal-500 hover:text-metal-100 lg:inline-flex"
+              >
+                <PanelLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                Módulos
+              </button>
+              <p className="font-mono text-xs text-metal-400">
+                <span className="hidden lg:inline">{nomeModulo} / </span>
+                {posicao}
+              </p>
+            </div>
+            <h1 className="mt-1 truncate text-lg font-semibold tracking-tight lg:text-2xl">{meta.titulo}</h1>
+            <p className="hidden text-sm text-metal-400 lg:block">{meta.descricao}</p>
           </div>
-          {meta.antes && (
-            <p className="text-sm text-metal-400">
-              Ajuda ter lido:{' '}
-              {meta.antes.map((anterior, posicao) => (
-                <span key={anterior}>
-                  {posicao > 0 && ', '}
-                  <Link to={`/system-design/${anterior}`} className="text-steel-blue-light hover:underline">
-                    {topicosSystemDesign[anterior].titulo}
-                  </Link>
-                </span>
-              ))}
-            </p>
-          )}
+          <div className="hidden shrink-0 flex-col items-end gap-2 lg:flex">
+            {meta.antes && (
+              <p className="text-xs text-metal-400">
+                Ajuda ter lido:{' '}
+                {meta.antes.map((anterior, indice) => (
+                  <span key={anterior}>
+                    {indice > 0 && ', '}
+                    <Link to={`/system-design/${anterior}`} className="text-steel-blue-light hover:underline">
+                      {topicosSystemDesign[anterior].titulo}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <Tag variant="primary" size="sm">
+                {modulosSystemDesign[meta.modulo]}
+              </Tag>
+              <Tag variant="info" size="sm">
+                {niveisSystemDesign[meta.nivel]}
+              </Tag>
+              <Tag variant="outline" size="sm" icon={<Clock className="h-3 w-3" aria-hidden="true" />}>
+                <span className="tabular-nums">{minutos} min</span>
+              </Tag>
+            </div>
+          </div>
         </header>
 
-        <SecaoTopico id="problema" titulo="O problema" prosa>
-          <Gancho />
-        </SecaoTopico>
-
-        <SecaoTopico id="objetivos" titulo="O que você vai entender">
-          <Objetivos objetivos={dados.objetivos} totalPassos={dados.cena.passos.length} />
-        </SecaoTopico>
-
-        <SecaoTopico id="passo-a-passo" titulo="Passo a passo">
-          <Cena key={slug} cena={dados.cena} aoTerminar={() => marcarTopicoLido(slug)} />
-        </SecaoTopico>
-
-        <SecaoTopico id="codigo" titulo="Em código" prosa>
-          <Codigo />
-        </SecaoTopico>
-
-        <SecaoTopico id="mundo-real" titulo="No mundo real" prosa>
-          <MundoReal />
-        </SecaoTopico>
-
-        <SecaoTopico id="trade-offs" titulo="Trade-offs: o que você ganha e o que paga" prosa>
-          <TradeOffs />
-        </SecaoTopico>
-
-        <SecaoTopico id="questionario" titulo="Teste o que ficou">
-          <div className="max-w-3xl">
-            <Questionario key={slug} perguntas={dados.questionario} />
+        <div className="flex min-h-0 flex-1 flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_400px]">
+          <div className="contents lg:flex lg:min-h-0 lg:flex-col lg:gap-3">
+            <div className="h-[40%] min-h-0 shrink-0 lg:h-auto lg:flex-1 lg:shrink">
+              <Cena key={slug} cena={cena} aoTerminar={() => marcarTopicoLido(slug)} />
+            </div>
+            <LinhaDePassos passos={cena.passos} />
           </div>
-        </SecaoTopico>
-
-        <SecaoTopico id="aprofundar" titulo="Para aprofundar">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {recursos.map((uso) => (
-              <ResourceCard key={uso.recurso} {...uso} />
-            ))}
-          </div>
-        </SecaoTopico>
-
-        {proximo && (
-          <nav aria-label="Próximo tópico" className="border-t border-metal-800 pt-8">
-            <Link
-              to={`/system-design/${proximo}`}
-              className="group flex max-w-xl flex-col gap-1 rounded-lg border border-metal-700 bg-metal-900/50 p-4 transition-colors hover:border-metal-500 hover:no-underline"
-              {...movimentoProximo}
-            >
-              <span className="font-mono text-xs text-metal-400">Próximo</span>
-              <span className="inline-flex items-center gap-1 font-semibold text-metal-100 transition-colors group-hover:text-steel-blue-light">
-                {topicosSystemDesign[proximo].titulo}
-                <ArrowRight data-hover-arrow className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span className="text-sm text-metal-300">{topicosSystemDesign[proximo].descricao}</span>
-            </Link>
-          </nav>
-        )}
-      </article>
+          <aside
+            aria-label="Painel do tópico"
+            className="min-h-0 flex-1 overflow-hidden rounded-xl border border-metal-700 bg-metal-900 lg:flex-none"
+          />
+        </div>
+      </div>
     </LinguagemCodigoProvider>
   )
 }

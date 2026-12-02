@@ -8,9 +8,10 @@ import { useStateMotion } from '@/hooks/use-state-motion'
 
 interface SidebarDrawerProps {
   children?: ReactNode
+  emTodaLargura?: boolean
 }
 
-export function SidebarDrawer({ children }: SidebarDrawerProps) {
+export function SidebarDrawer({ children, emTodaLargura }: SidebarDrawerProps) {
   const { isOpen, closeSidebar } = useSidebar()
   const drawerRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
@@ -69,7 +70,8 @@ export function SidebarDrawer({ children }: SidebarDrawerProps) {
       <div
         ref={overlayRef}
         className={cn(
-          'fixed inset-0 z-40 bg-metal-950/50 backdrop-blur-sm lg:hidden',
+          'fixed inset-0 z-40 bg-metal-950/50 backdrop-blur-sm',
+          !emTodaLargura && 'lg:hidden',
           !isOpen && 'pointer-events-none',
         )}
         aria-hidden="true"
@@ -77,7 +79,10 @@ export function SidebarDrawer({ children }: SidebarDrawerProps) {
 
       <div
         ref={drawerRef}
-        className="fixed inset-y-0 left-0 z-50 w-72 bg-metal-950 border-r border-metal-800 shadow-xl lg:hidden"
+        className={cn(
+          'fixed inset-y-0 left-0 z-50 w-72 bg-metal-950 border-r border-metal-800 shadow-xl',
+          !emTodaLargura && 'lg:hidden',
+        )}
         role="dialog"
         aria-modal="true"
         aria-label="Menu de navegação"

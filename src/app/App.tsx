@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Outlet, Routes, Route, useLocation } from 'react-router-dom'
 import Header from '@/app/components/header'
 import { AppLayout } from '@/app/components/layout'
+import { SidebarDrawer } from '@/app/components/sidebar'
 import { SidebarProvider } from '@/app/contexts/sidebar-provider'
 import { Skeleton } from '@/components/ui/skeleton'
 import HomePage from '@/features/home/pages/home'
@@ -23,6 +24,8 @@ import SystemDesignSidebar from '@/features/system-design/pages/system-design-si
 import { useSeo } from '@/app/hooks/use-seo'
 
 const CurriculoPage = lazy(() => import('@/features/curriculo/pages/curriculo'))
+// PROTÓTIPO DESCARTÁVEL — remover junto com src/features/system-design/prototipo-visual/.
+const PrototipoVisual = lazy(() => import('@/features/system-design/prototipo-visual/prototipo-visual'))
 
 function LayoutQueroProgramar() {
   const { pathname } = useLocation()
@@ -42,9 +45,12 @@ function LayoutQueroProgramar() {
 
 function LayoutSystemDesign() {
   return (
-    <AppLayout largura="ampla" rodape={false} sidebar={<SystemDesignSidebar />}>
+    <div className="bg-metal-950">
+      <SidebarDrawer emTodaLargura>
+        <SystemDesignSidebar />
+      </SidebarDrawer>
       <Outlet />
-    </AppLayout>
+    </div>
   )
 }
 
@@ -84,6 +90,16 @@ function Rotas() {
         <Route path="/system-design" element={<SystemDesignApresentacao />} />
         <Route path="*" element={<NotFound />} />
       </Route>
+      {import.meta.env.DEV && (
+        <Route
+          path="/prototipo/system-design-visual"
+          element={
+            <Suspense>
+              <PrototipoVisual />
+            </Suspense>
+          }
+        />
+      )}
       <Route element={<LayoutSystemDesign />}>
         <Route path="/system-design/:topico" element={<SystemDesignTopico />} />
       </Route>
