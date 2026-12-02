@@ -4,7 +4,7 @@ import { ResourceCard } from '@/components/resource-card'
 import { Callout } from '@/components/callout'
 import { ResourceGroup } from '@/components/resource-group'
 
-export function PlanoDeEstudosConteudo() {
+export function StudyPlanContent() {
   return (
     <StudyPathNavigator>
       <StudyPathSection

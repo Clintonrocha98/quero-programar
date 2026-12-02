@@ -1,4 +1,4 @@
-import { PlanoDeEstudosConteudo } from '@/features/plano-de-estudos/components/plano-de-estudos-conteudo'
+import { StudyPlanContent } from '@/features/study-plan/components/study-plan-content'
 
 export default function StudyPlanPage() {
   return (
@@ -13,7 +13,7 @@ export default function StudyPlanPage() {
       </header>
 
       <article className="prose prose-invert prose-metal max-w-none prose-headings:text-metal-100 prose-p:text-metal-300 prose-strong:text-steel-blue-light">
-        <PlanoDeEstudosConteudo />
+        <StudyPlanContent />
       </article>
     </div>
   )
