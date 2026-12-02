@@ -104,12 +104,12 @@ O `balao` é opcional, no máximo um por passo, e não existe no `resumo`.
 
 ## SEO
 
-O build gera um HTML por rota com as meta tags (`scripts/gerar-html.mjs`) e uma imagem Open Graph por rota (`scripts/gerar-og.mjs`). As fontes de metadados são:
+O build gera um HTML por rota com as meta tags (`scripts/generate-html.mjs`) e uma imagem Open Graph por rota (`scripts/generate-og.mjs`). As fontes de metadados são:
 
 - Rota de tecnologia ou de 4Noobs: o registro em `src/data/technologies.ts` ou `src/data/4noobs.ts`. Nenhuma ação extra.
 - Rota fixa: uma entrada em `src/data/seo.json` com `titulo`, `descricao` e `secao`. Uma rota fixa nova sem entrada aqui sai sem meta tags.
 
-- `scripts/lib/rotas-seo.mjs` importa os registros no Node, sem o alias `@/`. O registro só tem dado e `import type`; um import de valor quebra o `build:seo` com `ERR_MODULE_NOT_FOUND`.
+- `scripts/lib/seo-routes.mjs` importa os registros no Node, sem o alias `@/`. O registro só tem dado e `import type`; um import de valor quebra o `build:seo` com `ERR_MODULE_NOT_FOUND`.
 - Numa rota fixa, o texto da tela e o do `seo.json` podem diferir. O de busca se explica sozinho, porque aparece fora do site.
 - `descricao` tem uma frase ou duas e diz o que a pessoa encontra na página.
 - Uma mudança de rota (nova, renomeada, removida) muda, na mesma edição, `src/app/App.tsx`, `src/data/navigation.ts` e a fonte de SEO dela.

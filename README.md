@@ -81,8 +81,8 @@ O build executa três etapas:
 
 ```
 vite build           →  dist/index.html + assets
-gerar-og.mjs         →  dist/og/<rota>.png     (uma imagem 1200x630 por rota)
-gerar-html.mjs       →  dist/<rota>.html       (meta tags por rota)
+generate-og.mjs      →  dist/og/<rota>.png     (uma imagem 1200x630 por rota)
+generate-html.mjs    →  dist/<rota>.html       (meta tags por rota)
                         dist/sitemap.xml
                         dist/robots.txt
 ```
@@ -115,7 +115,7 @@ O valor alimenta `og:url`, `og:image`, o canonical e o sitemap.
 pnpm build:seo
 ```
 
-O comando exige um `dist` existente. As fontes usadas pelas imagens ficam em `scripts/og/fontes`.
+O comando exige um `dist` existente. As fontes usadas pelas imagens ficam em `scripts/og/fonts`.
 
 ## Guia de Contribuição de Conteúdo
 

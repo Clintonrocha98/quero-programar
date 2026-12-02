@@ -1,84 +1,84 @@
 {
   "site": {
-    "nome": "QueroProgramar",
+    "name": "QueroProgramar",
     "locale": "pt_BR",
-    "descricao": "Conteúdos gratuitos e bem selecionados para aprender programação do zero: trilha de estudos, tecnologias, recursos e um construtor de currículo."
+    "description": "Conteúdos gratuitos e bem selecionados para aprender programação do zero: trilha de estudos, tecnologias, recursos e um construtor de currículo."
   },
-  "rotas": {
+  "routes": {
     "/": {
-      "titulo": "Aprenda programação do zero",
-      "descricao": "Conteúdos gratuitos e bem selecionados para guiar seu aprendizado em programação, do básico até a construção de aplicações.",
-      "secao": "Início"
+      "title": "Aprenda programação do zero",
+      "description": "Conteúdos gratuitos e bem selecionados para guiar seu aprendizado em programação, do básico até a construção de aplicações.",
+      "section": "Início"
     },
     "/plano-de-estudos": {
-      "titulo": "Plano de Estudos",
-      "descricao": "Um guia do que estudar antes de começar a programar, na ordem que faz sentido para quem aprende sozinho.",
-      "secao": "Plano de Estudos"
+      "title": "Plano de Estudos",
+      "description": "Um guia do que estudar antes de começar a programar, na ordem que faz sentido para quem aprende sozinho.",
+      "section": "Plano de Estudos"
     },
     "/tecnologias": {
-      "titulo": "Tecnologias",
-      "descricao": "HTML, CSS, JavaScript, TypeScript, Python, Java, Go e PHP: por onde começar em cada tecnologia e o que estudar em seguida.",
-      "secao": "Tecnologias"
+      "title": "Tecnologias",
+      "description": "HTML, CSS, JavaScript, TypeScript, Python, Java, Go e PHP: por onde começar em cada tecnologia e o que estudar em seguida.",
+      "section": "Tecnologias"
     },
     "/recursos": {
-      "titulo": "Recursos",
-      "descricao": "Ferramentas, plataformas e recursos diversos para complementar seus estudos em programação.",
-      "secao": "Recursos"
+      "title": "Recursos",
+      "description": "Ferramentas, plataformas e recursos diversos para complementar seus estudos em programação.",
+      "section": "Recursos"
     },
     "/artigos": {
-      "titulo": "Artigos e Perfis",
-      "descricao": "Artigos técnicos e perfis de desenvolvedores para você acompanhar e continuar aprendendo.",
-      "secao": "Artigos"
+      "title": "Artigos e Perfis",
+      "description": "Artigos técnicos e perfis de desenvolvedores para você acompanhar e continuar aprendendo.",
+      "section": "Artigos"
     },
     "/como-debugar": {
-      "titulo": "Guia de Debugging",
-      "descricao": "Antes de pedir ajuda, passe por esta lista de verificação. Aprenda a investigar o erro e a montar um bom pedido de ajuda.",
-      "secao": "Debugging"
+      "title": "Guia de Debugging",
+      "description": "Antes de pedir ajuda, passe por esta lista de verificação. Aprenda a investigar o erro e a montar um bom pedido de ajuda.",
+      "section": "Debugging"
     },
     "/system-design": {
-      "titulo": "System Design",
-      "descricao": "Aprenda como servidores, bancos, caches e filas se conectam para aguentar carga e falha, com cenas passo a passo, código e questionário.",
-      "secao": "System Design"
+      "title": "System Design",
+      "description": "Aprenda como servidores, bancos, caches e filas se conectam para aguentar carga e falha, com cenas passo a passo, código e questionário.",
+      "section": "System Design"
     },
     "/he4rt/4noobs": {
-      "titulo": "4Noobs",
-      "descricao": "Os repositórios 4Noobs da comunidade He4rt, organizados por categoria: linguagens, frameworks, ferramentas, bancos de dados e mais.",
-      "secao": "He4rt 4Noobs"
+      "title": "4Noobs",
+      "description": "Os repositórios 4Noobs da comunidade He4rt, organizados por categoria: linguagens, frameworks, ferramentas, bancos de dados e mais.",
+      "section": "He4rt 4Noobs"
     },
     "/guia": {
-      "titulo": "Guia",
-      "descricao": "Conteúdo prático e ferramentas para quem está se preparando para buscar as primeiras vagas como desenvolvedor.",
-      "secao": "Guia"
+      "title": "Guia",
+      "description": "Conteúdo prático e ferramentas para quem está se preparando para buscar as primeiras vagas como desenvolvedor.",
+      "section": "Guia"
     },
     "/guia/curriculo": {
-      "titulo": "Modelo de Currículo",
-      "descricao": "Monte seu currículo de desenvolvedor direto no navegador: estrutura recomendada por profissionais de RH, avisos de formatação e download em PDF.",
-      "secao": "Guia"
+      "title": "Modelo de Currículo",
+      "description": "Monte seu currículo de desenvolvedor direto no navegador: estrutura recomendada por profissionais de RH, avisos de formatação e download em PDF.",
+      "section": "Guia"
     },
     "/mentoria": {
-      "titulo": "Mentoria",
-      "descricao": "Você não precisa ser sênior para mentorar. Veja se já pode ajudar alguém e como começar uma mentoria, de um lado ou do outro.",
-      "secao": "Mentoria"
+      "title": "Mentoria",
+      "description": "Você não precisa ser sênior para mentorar. Veja se já pode ajudar alguém e como começar uma mentoria, de um lado ou do outro.",
+      "section": "Mentoria"
     },
     "/mentoria/como-mentorar": {
-      "titulo": "Como mentorar",
-      "descricao": "Como oferecer mentoria a partir do que você já viveu: o que fazer, o que evitar e como combinar as conversas.",
-      "secao": "Mentoria"
+      "title": "Como mentorar",
+      "description": "Como oferecer mentoria a partir do que você já viveu: o que fazer, o que evitar e como combinar as conversas.",
+      "section": "Mentoria"
     },
     "/mentoria/como-ser-mentorado": {
-      "titulo": "Como ser mentorado",
-      "descricao": "Como encontrar alguém para mentorar você, pedir uma conversa e aproveitar cada sessão.",
-      "secao": "Mentoria"
+      "title": "Como ser mentorado",
+      "description": "Como encontrar alguém para mentorar você, pedir uma conversa e aproveitar cada sessão.",
+      "section": "Mentoria"
     },
     "/mentoria/roteiro": {
-      "titulo": "Roteiro de uma sessão de mentoria",
-      "descricao": "Roteiro de 30 ou 60 minutos para a primeira conversa e para as seguintes, com perguntas que funcionam para qualquer tema.",
-      "secao": "Mentoria"
+      "title": "Roteiro de uma sessão de mentoria",
+      "description": "Roteiro de 30 ou 60 minutos para a primeira conversa e para as seguintes, com perguntas que funcionam para qualquer tema.",
+      "section": "Mentoria"
     },
     "/mentoria/modelos": {
-      "titulo": "Modelos de mensagem para mentoria",
-      "descricao": "Mensagens prontas para copiar: oferecer mentoria, pedir uma conversa, combinar, mandar pauta e resumo, recusar e encerrar.",
-      "secao": "Mentoria"
+      "title": "Modelos de mensagem para mentoria",
+      "description": "Mensagens prontas para copiar: oferecer mentoria, pedir uma conversa, combinar, mandar pauta e resumo, recusar e encerrar.",
+      "section": "Mentoria"
     }
   }
 }

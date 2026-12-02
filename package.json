@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && pnpm run build:seo",
-    "build:seo": "node scripts/gerar-og.mjs && node scripts/gerar-html.mjs",
+    "build:seo": "node scripts/generate-og.mjs && node scripts/generate-html.mjs",
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0 && prettier --check .",
     "format": "prettier --write .",
     "preview": "vite preview"

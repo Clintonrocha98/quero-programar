@@ -1,4 +1,4 @@
-// scripts/lib/rotas-seo.mjs imports this file in Node, without the @/ alias. Use only data and `import type`.
+// scripts/lib/seo-routes.mjs imports this file in Node, without the @/ alias. Use only data and `import type`.
 import type { Technology } from '@/types'
 
 interface TechnologyEntry {
