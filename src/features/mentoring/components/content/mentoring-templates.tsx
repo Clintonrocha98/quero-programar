@@ -1,9 +1,9 @@
 import { Callout } from '@/components/callout'
-import { ModelosLista } from '@/features/mentoria/components/modelos-lista'
-import { CicloMentoria } from '@/features/mentoria/components/ciclo-mentoria'
-import { CampoDestacado } from '@/features/mentoria/components/campo-destacado'
+import { TemplateList } from '@/features/mentoring/components/template-list'
+import { MentoringCycle } from '@/features/mentoring/components/mentoring-cycle'
+import { HighlightedField } from '@/features/mentoring/components/highlighted-field'
 
-export function MentoriaModelos() {
+export function MentoringTemplates() {
   return (
     <>
       <p>
@@ -11,11 +11,11 @@ export function MentoriaModelos() {
         combinar, conduzir as sessões e sair.
       </p>
 
-      <CicloMentoria destino="mesma-pagina" />
+      <MentoringCycle target="same-page" />
 
       <p>
-        Pegue o que precisa agora. Troque o que está entre <CampoDestacado>[colchetes]</CampoDestacado>, adapte ao seu
-        jeito de falar e use na rede onde você já está.
+        Pegue o que precisa agora. Troque o que está entre <HighlightedField>[colchetes]</HighlightedField>, adapte ao
+        seu jeito de falar e use na rede onde você já está.
       </p>
 
       <Callout type="tip">
@@ -25,7 +25,7 @@ export function MentoriaModelos() {
         </p>
       </Callout>
 
-      <ModelosLista />
+      <TemplateList />
     </>
   )
 }

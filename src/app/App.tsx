@@ -16,8 +16,8 @@ import DebugGuidePage from '@/features/como-debugar/pages/debug-guide'
 import FourNoobsPage from '@/features/4noobs/pages/4noobs-list'
 import FourNoobsCategoryPage from '@/features/4noobs/pages/4noobs-details'
 import GuiaHubPage from '@/features/guia/pages/guia-hub'
-import MentoriaHubPage from '@/features/mentoria/pages/mentoria-hub'
-import MentoriaPagina from '@/features/mentoria/pages/mentoria-pagina'
+import MentoringHubPage from '@/features/mentoring/pages/mentoring-hub'
+import MentoringPage from '@/features/mentoring/pages/mentoring-page'
 import SystemDesignOverview from '@/features/system-design/pages/system-design-overview'
 import SystemDesignTopic from '@/features/system-design/pages/system-design-topic'
 import SystemDesignSidebar from '@/features/system-design/pages/system-design-sidebar'
@@ -92,8 +92,8 @@ function Rotas() {
             </Suspense>
           }
         />
-        <Route path="/mentoria" element={<MentoriaHubPage />} />
-        <Route path="/mentoria/:pagina" element={<MentoriaPagina />} />
+        <Route path="/mentoria" element={<MentoringHubPage />} />
+        <Route path="/mentoria/:page" element={<MentoringPage />} />
         <Route path="/system-design" element={<SystemDesignOverview />} />
         <Route path="*" element={<NotFound />} />
       </Route>

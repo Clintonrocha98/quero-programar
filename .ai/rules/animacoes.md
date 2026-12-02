@@ -56,4 +56,4 @@ const movimentoCard = useHoverMotion([{ target: '[data-hover-arrow]', hover: { x
 
 ## Revelar ao rolar
 
-Use `scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true }` dentro de `useEntranceMotion`, como em `src/features/mentoria/components/ciclo-mentoria.tsx`. Não crie `IntersectionObserver`.
+Use `scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true }` dentro de `useEntranceMotion`, como em `src/features/mentoring/components/mentoring-cycle.tsx`. Não crie `IntersectionObserver`.

@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
 import { Callout } from '@/components/callout'
-import { DegrauAFrente } from '@/features/mentoria/components/degrau-a-frente'
-import { ListaEmCartoes } from '@/features/mentoria/components/lista-em-cartoes'
-import { MomentosSessao, MomentoSessao } from '@/features/mentoria/components/momentos-sessao'
-import { ConversaOuVarias, FormaConversa } from '@/features/mentoria/components/conversa-ou-varias'
-import { ComeceAgora } from '@/features/mentoria/components/comece-agora'
+import { StepAhead } from '@/features/mentoring/components/step-ahead'
+import { CardList } from '@/features/mentoring/components/card-list'
+import { SessionMoments, SessionMoment } from '@/features/mentoring/components/session-moments'
+import { OneOrManyTalks, TalkFormat } from '@/features/mentoring/components/one-or-many-talks'
+import { StartNow } from '@/features/mentoring/components/start-now'
 
-export function MentoriaComoMentorar() {
+export function MentoringHowToMentor() {
   return (
     <>
       <h2>Você já pode mentorar</h2>
@@ -15,7 +15,7 @@ export function MentoriaComoMentorar() {
         vale por tema, não por cargo.
       </p>
 
-      <DegrauAFrente perspectiva="mentor" disposicao="lado-a-lado" />
+      <StepAhead perspective="mentor" layout="side-by-side" />
 
       <p>
         Ter passado por isso há pouco tempo tem uma vantagem: você ainda lembra da dor. Lembra do que confundia, do que
@@ -27,7 +27,7 @@ export function MentoriaComoMentorar() {
       </p>
 
       <h2>A mentalidade de quem mentora</h2>
-      <ListaEmCartoes variante="principio">
+      <CardList variant="principle">
         <ul>
           <li>
             <strong>Ouça mais do que fala.</strong> Boa parte do valor está em deixar a outra pessoa organizar o que
@@ -54,7 +54,7 @@ export function MentoriaComoMentorar() {
             caminho que a outra pessoa precisa repetir.
           </li>
         </ul>
-      </ListaEmCartoes>
+      </CardList>
 
       <Callout type="tip">
         <p>
@@ -64,8 +64,8 @@ export function MentoriaComoMentorar() {
       </Callout>
 
       <h2>Antes, durante e depois da sessão</h2>
-      <MomentosSessao rotulo="Momentos da sessão" tom="mentor">
-        <MomentoSessao id="antes">
+      <SessionMoments label="Momentos da sessão" tone="mentor">
+        <SessionMoment id="before">
           <ul>
             <li>
               <strong>Diga que está disponível.</strong> Muita gente quer ajuda e não pede. Use a{' '}
@@ -87,8 +87,8 @@ export function MentoriaComoMentorar() {
               <strong>Leia a pauta com calma.</strong> Anote uma ou duas perguntas. Não precisa estudar o tema inteiro.
             </li>
           </ul>
-        </MomentoSessao>
-        <MomentoSessao id="durante">
+        </SessionMoment>
+        <SessionMoment id="during">
           <ul>
             <li>
               <strong>Comece pela pessoa, não pelo tema.</strong> Pergunte como ela está e o que mudou desde a última
@@ -108,8 +108,8 @@ export function MentoriaComoMentorar() {
               consegue fazer antes da próxima conversa.
             </li>
           </ul>
-        </MomentoSessao>
-        <MomentoSessao id="depois">
+        </SessionMoment>
+        <SessionMoment id="after">
           <ul>
             <li>
               <strong>Espere o resumo.</strong> Quem é mentorado manda o resumo da conversa e o próximo passo. Indique
@@ -133,19 +133,19 @@ export function MentoriaComoMentorar() {
               caber na sua rotina.
             </p>
           </Callout>
-        </MomentoSessao>
-      </MomentosSessao>
+        </SessionMoment>
+      </SessionMoments>
 
       <h2>Uma conversa ou várias</h2>
-      <ConversaOuVarias>
-        <FormaConversa tipo="unica" titulo="Se for uma conversa única">
+      <OneOrManyTalks>
+        <TalkFormat kind="single" title="Se for uma conversa única">
           <ul>
             <li>Use o roteiro da primeira sessão.</li>
             <li>Foque em um problema só. Tentar resolver tudo em uma hora deixa tudo pela metade.</li>
             <li>Saia com um próximo passo claro e diga se a pessoa pode voltar a falar com você depois.</li>
           </ul>
-        </FormaConversa>
-        <FormaConversa tipo="longa" titulo="Se for uma mentoria mais longa">
+        </TalkFormat>
+        <TalkFormat kind="long" title="Se for uma mentoria mais longa">
           <ul>
             <li>Combine a frequência no começo e revise de vez em quando.</li>
             <li>Use o roteiro de acompanhamento para não repetir a mesma conversa toda vez.</li>
@@ -157,8 +157,8 @@ export function MentoriaComoMentorar() {
               <Link to="/mentoria/modelos#pausar-encerrar">aviso de pausa ou encerramento</Link>.
             </li>
           </ul>
-        </FormaConversa>
-      </ConversaOuVarias>
+        </TalkFormat>
+      </OneOrManyTalks>
 
       <p>
         Se não puder aceitar um pedido agora, tudo bem dizer não. Veja como{' '}
@@ -166,7 +166,7 @@ export function MentoriaComoMentorar() {
       </p>
 
       <h2>Limites e cuidados</h2>
-      <ListaEmCartoes variante="limite">
+      <CardList variant="limit">
         <ul>
           <li>
             <strong>Você não é suporte 24 horas.</strong> Combine por onde e quando a pessoa pode falar com você entre
@@ -189,7 +189,7 @@ export function MentoriaComoMentorar() {
             <strong>Você pode dizer não.</strong> A um pedido, a um tema que não domina ou a mais tempo do que você tem.
           </li>
         </ul>
-      </ListaEmCartoes>
+      </CardList>
 
       <Callout type="warning">
         <p>
@@ -199,7 +199,7 @@ export function MentoriaComoMentorar() {
         </p>
       </Callout>
 
-      <ComeceAgora acao={{ rotulo: 'Abrir a oferta pública', href: '/mentoria/modelos#oferta-publica' }}>
+      <StartNow action={{ label: 'Abrir a oferta pública', href: '/mentoria/modelos#oferta-publica' }}>
         <p>Você não precisa esperar o momento certo.</p>
         <ol>
           <li>
@@ -211,7 +211,7 @@ export function MentoriaComoMentorar() {
             <Link to="/mentoria/roteiro">roteiro da sessão</Link>.
           </li>
         </ol>
-      </ComeceAgora>
+      </StartNow>
     </>
   )
 }

@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 import { Callout } from '@/components/callout'
 import { LearningPath, LearningPathItem } from '@/components/learning-path'
-import { DegrauAFrente } from '@/features/mentoria/components/degrau-a-frente'
-import { PedidoComparado } from '@/features/mentoria/components/pedido-comparado'
-import { ListaEmCartoes } from '@/features/mentoria/components/lista-em-cartoes'
-import { MomentosSessao, MomentoSessao } from '@/features/mentoria/components/momentos-sessao'
-import { ConversaOuVarias, FormaConversa } from '@/features/mentoria/components/conversa-ou-varias'
-import { ComeceAgora } from '@/features/mentoria/components/comece-agora'
+import { StepAhead } from '@/features/mentoring/components/step-ahead'
+import { ComparedRequest } from '@/features/mentoring/components/compared-request'
+import { CardList } from '@/features/mentoring/components/card-list'
+import { SessionMoments, SessionMoment } from '@/features/mentoring/components/session-moments'
+import { OneOrManyTalks, TalkFormat } from '@/features/mentoring/components/one-or-many-talks'
+import { StartNow } from '@/features/mentoring/components/start-now'
 
-export function MentoriaComoSerMentorado() {
+export function MentoringHowToBeMentored() {
   return (
     <>
       <h2>Por que procurar uma mentoria</h2>
@@ -22,7 +22,7 @@ export function MentoriaComoSerMentorado() {
         você vive agora. Isso vale por tema, não por cargo.
       </p>
 
-      <DegrauAFrente perspectiva="mentorado" disposicao="lado-a-lado" />
+      <StepAhead perspective="mentee" layout="side-by-side" />
 
       <p>
         Quem passou por isso há pouco tempo ainda lembra do que confunde, das dúvidas que teve e do que ninguém
@@ -42,9 +42,9 @@ export function MentoriaComoSerMentorado() {
           <p>
             <strong>Faça um pedido pequeno e específico.</strong>
           </p>
-          <PedidoComparado
-            vago="Você pode ser meu mentor?"
-            especifico="Posso te apresentar meu projeto de lista de tarefas em 30 minutos e ouvir o que você melhoraria?"
+          <ComparedRequest
+            vague="Você pode ser meu mentor?"
+            specific="Posso te apresentar meu projeto de lista de tarefas em 30 minutos e ouvir o que você melhoraria?"
           />
           <p>Comece com uma conversa. Se fizer sentido, vocês combinam mais.</p>
         </LearningPathItem>
@@ -74,7 +74,7 @@ export function MentoriaComoSerMentorado() {
       </Callout>
 
       <h2>A mentalidade de quem é mentorado</h2>
-      <ListaEmCartoes variante="principio">
+      <CardList variant="principle">
         <ul>
           <li>
             <strong>Você é dono da relação.</strong> Você marca, manda a pauta, conduz o próximo passo e manda o resumo.
@@ -94,11 +94,11 @@ export function MentoriaComoSerMentorado() {
             <strong>A decisão é sua.</strong> Conselho é uma opinião. Ouça, pense e decida o que faz sentido para você.
           </li>
         </ul>
-      </ListaEmCartoes>
+      </CardList>
 
       <h2>Antes, durante e depois da sessão</h2>
-      <MomentosSessao rotulo="Momentos da sessão" tom="mentorado">
-        <MomentoSessao id="antes">
+      <SessionMoments label="Momentos da sessão" tone="mentee">
+        <SessionMoment id="before">
           <ul>
             <li>
               <strong>Mande a pauta.</strong> Alguns dias antes, envie o que quer conversar. Use o modelo de{' '}
@@ -115,8 +115,8 @@ export function MentoriaComoSerMentorado() {
               para saber como a conversa vai andar.
             </li>
           </ul>
-        </MomentoSessao>
-        <MomentoSessao id="durante">
+        </SessionMoment>
+        <SessionMoment id="during">
           <ul>
             <li>
               <strong>Anote.</strong> Você vai esquecer metade do que ouvir se não escrever.
@@ -135,8 +135,8 @@ export function MentoriaComoSerMentorado() {
               <strong>Saia com um próximo passo.</strong> Uma ação pequena, que você escolhe e consegue fazer.
             </li>
           </ul>
-        </MomentoSessao>
-        <MomentoSessao id="depois">
+        </SessionMoment>
+        <SessionMoment id="after">
           <ul>
             <li>
               <strong>Mande o resumo.</strong> No mesmo dia, se der: o que vocês falaram e qual é o seu próximo passo.
@@ -152,19 +152,19 @@ export function MentoriaComoSerMentorado() {
           <Callout type="tip">
             <p>O resumo também serve para você. Releia antes da próxima conversa e veja o quanto já andou.</p>
           </Callout>
-        </MomentoSessao>
-      </MomentosSessao>
+        </SessionMoment>
+      </SessionMoments>
 
       <h2>Uma conversa ou várias</h2>
-      <ConversaOuVarias>
-        <FormaConversa tipo="unica" titulo="Se for uma conversa única">
+      <OneOrManyTalks>
+        <TalkFormat kind="single" title="Se for uma conversa única">
           <ul>
             <li>Escolha um problema só e vá direto ao ponto.</li>
             <li>Chegue com a pauta pronta e o material à mão.</li>
             <li>Pergunte, no fim, se pode voltar a falar com a pessoa depois.</li>
           </ul>
-        </FormaConversa>
-        <FormaConversa tipo="longa" titulo="Se for uma mentoria mais longa">
+        </TalkFormat>
+        <TalkFormat kind="long" title="Se for uma mentoria mais longa">
           <ul>
             <li>Mantenha a constância. Marque a próxima conversa antes de terminar a atual.</li>
             <li>Volte sempre com o resultado do próximo passo, mesmo que pequeno.</li>
@@ -174,11 +174,11 @@ export function MentoriaComoSerMentorado() {
               deu certo. Use o modelo para <Link to="/mentoria/modelos#pausar-encerrar">pausar ou encerrar</Link>.
             </li>
           </ul>
-        </FormaConversa>
-      </ConversaOuVarias>
+        </TalkFormat>
+      </OneOrManyTalks>
 
       <h2>Limites e cuidados</h2>
-      <ListaEmCartoes variante="limite">
+      <CardList variant="limit">
         <ul>
           <li>
             <strong>Respeite o tempo da pessoa.</strong> Chegue no horário, termine no horário e não espere resposta
@@ -195,7 +195,7 @@ export function MentoriaComoSerMentorado() {
             <strong>A decisão final é sua.</strong> Quem mentora ajuda a pensar, mas quem vive com a escolha é você.
           </li>
         </ul>
-      </ListaEmCartoes>
+      </CardList>
 
       <Callout type="warning">
         <p>
@@ -205,7 +205,7 @@ export function MentoriaComoSerMentorado() {
         </p>
       </Callout>
 
-      <ComeceAgora acao={{ rotulo: 'Abrir o pedido direto', href: '/mentoria/modelos#pedido-direto' }}>
+      <StartNow action={{ label: 'Abrir o pedido direto', href: '/mentoria/modelos#pedido-direto' }}>
         <ol>
           <li>Pense em uma pessoa que passou há pouco tempo pela etapa que você vive agora.</li>
           <li>Escreva em uma frase o que quer resolver.</li>
@@ -214,7 +214,7 @@ export function MentoriaComoSerMentorado() {
           </li>
           <li>Quando ela aceitar, marque a primeira conversa e mande a pauta.</li>
         </ol>
-      </ComeceAgora>
+      </StartNow>
     </>
   )
 }

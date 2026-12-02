@@ -1,9 +1,9 @@
 import { Callout } from '@/components/callout'
-import { RoteiroSessao } from '@/features/mentoria/components/roteiro-sessao'
-import { CardapioTemas } from '@/features/mentoria/components/cardapio-temas'
-import { ListaEmCartoes } from '@/features/mentoria/components/lista-em-cartoes'
+import { SessionScript } from '@/features/mentoring/components/session-script'
+import { TopicMenu } from '@/features/mentoring/components/topic-menu'
+import { CardList } from '@/features/mentoring/components/card-list'
 
-export function MentoriaRoteiro() {
+export function MentoringScript() {
   return (
     <>
       <p>
@@ -11,14 +11,14 @@ export function MentoriaRoteiro() {
         regra. Adapte à vontade.
       </p>
 
-      <RoteiroSessao />
+      <SessionScript />
 
-      <CardapioTemas titulo="Sem tema para hoje?">
+      <TopicMenu title="Sem tema para hoje?">
         <p>Se a pessoa chegou sem pauta, escolham juntos um dos temas abaixo.</p>
-      </CardapioTemas>
+      </TopicMenu>
 
       <h2>Dicas para o tempo render</h2>
-      <ListaEmCartoes variante="dica">
+      <CardList variant="tip">
         <ul>
           <li>
             <strong>Combine quem controla o tempo.</strong> Pode ser qualquer um dos dois, mas alguém precisa olhar o
@@ -39,7 +39,7 @@ export function MentoriaRoteiro() {
             <strong>Passou do horário? Pergunte.</strong> Antes de esticar, confirme se a outra pessoa pode continuar.
           </li>
         </ul>
-      </ListaEmCartoes>
+      </CardList>
 
       <Callout type="tip">
         <p>
