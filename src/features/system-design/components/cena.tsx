@@ -129,8 +129,8 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
       ref={ref}
       tabIndex={0}
       onKeyDown={usarTeclado}
-      aria-label="Cena passo a passo. Use as setas do teclado para mudar de passo e Espaço para pausar."
-      className="relative h-full w-full scroll-mt-20 overflow-hidden rounded-xl border border-metal-700 bg-metal-900 outline-none focus-visible:ring-2 focus-visible:ring-steel-blue"
+      aria-label="Cena passo a passo. Use as setas do teclado para mudar de passo."
+      className="relative h-full w-full overflow-hidden rounded-xl border border-metal-700 bg-metal-900 outline-none focus-visible:ring-2 focus-visible:ring-steel-blue"
     >
       <svg ref={svgRef} viewBox={viewBoxDaCena(cena)} className="h-full w-full" role="img" aria-label={passo.titulo}>
         <defs>
@@ -271,7 +271,7 @@ export function Cena({ cena, aoTerminar }: CenaProps) {
           type="button"
           onClick={alternarPausa}
           aria-label={rotuloPausa}
-          className="pointer-events-auto ml-auto inline-flex flex-shrink-0 items-center justify-center gap-1.5 rounded-lg border border-metal-700 bg-metal-900/90 p-2 text-sm text-metal-200 transition-colors hover:border-metal-500 hover:text-metal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel-blue lg:w-28 lg:px-3 lg:py-1.5"
+          className="pointer-events-auto ml-auto inline-flex flex-shrink-0 motion-reduce:hidden items-center justify-center gap-1.5 rounded-lg border border-metal-700 bg-metal-900/90 p-2 text-sm text-metal-200 transition-colors hover:border-metal-500 hover:text-metal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel-blue lg:w-28 lg:px-3 lg:py-1.5"
         >
           <IconePausa className="h-4 w-4" aria-hidden="true" />
           <span className="hidden lg:inline">{rotuloPausa}</span>

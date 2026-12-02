@@ -81,6 +81,7 @@ export const dadosLatencia: DadosTopico = {
       },
       {
         id: 'vazao',
+        curto: 'vazão',
         titulo: 'Vazão é o que o sistema entrega',
         texto:
           'Vazão (throughput) é quantas chamadas o sistema termina por segundo. Se o servidor atende uma chamada por vez e cada uma leva 100 ms, ele termina 10 por segundo. A latência fala de uma chamada; a vazão, do sistema.',

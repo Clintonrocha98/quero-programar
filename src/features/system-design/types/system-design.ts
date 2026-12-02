@@ -30,6 +30,7 @@ export interface Metrica {
 /** Um passo guarda o estado completo da cena, não a diferença para o passo anterior. */
 export interface Passo<E extends string = string, C extends string = string> {
   id: string
+  curto?: string
   titulo: string
   texto: string
   visiveis: (E | C)[]

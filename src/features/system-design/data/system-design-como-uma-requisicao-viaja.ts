@@ -87,6 +87,7 @@ export const dadosRequisicao: DadosTopico = {
       },
       {
         id: 'dns',
+        curto: 'DNS',
         titulo: 'Descobrir o endereço (DNS)',
         texto:
           'O DNS (Domain Name System) traduz um nome num endereço IP, como uma agenda de contatos. O navegador pergunta a um resolvedor, que consulta outros servidores até achar a resposta. A resposta fica em cache, então a próxima visita pula esta parada.',
@@ -100,6 +101,7 @@ export const dadosRequisicao: DadosTopico = {
       },
       {
         id: 'conexao',
+        curto: 'conexão',
         titulo: 'Abrir a conexão (TCP e TLS)',
         texto:
           'Com o IP em mãos, o navegador abre uma conexão TCP e depois negocia a criptografia do HTTPS (TLS). Cada negociação é uma ida e volta na rede antes de qualquer dado útil. Quanto mais longe o destino, mais cara cada volta.',

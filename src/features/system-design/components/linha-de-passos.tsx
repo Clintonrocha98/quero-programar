@@ -38,6 +38,7 @@ export function LinhaDePassos({ passos }: LinhaDePassosProps) {
                 type="button"
                 onClick={() => irPara(i)}
                 aria-current={i === indice ? 'step' : undefined}
+                aria-label={`Passo ${i + 1}: ${passo.titulo}`}
                 className={cn(
                   'relative z-10 grid h-7 w-7 place-items-center rounded-full border font-mono text-xs transition-colors',
                   i === indice
@@ -50,7 +51,7 @@ export function LinhaDePassos({ passos }: LinhaDePassosProps) {
                 {i + 1}
               </button>
               <span className={cn('mt-1 text-xs', i === indice ? 'text-metal-100' : 'text-metal-500')}>
-                {passo.id.split('-').join(' ')}
+                {passo.curto ?? passo.id.split('-').join(' ')}
               </span>
             </li>
           ))}

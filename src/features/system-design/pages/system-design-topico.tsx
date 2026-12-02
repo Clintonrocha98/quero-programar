@@ -56,10 +56,8 @@ export default function SystemDesignTopico() {
             </div>
             <h1 className="mt-1 truncate text-lg font-semibold tracking-tight lg:text-2xl">{meta.titulo}</h1>
             <p className="hidden text-sm text-metal-400 lg:block">{meta.descricao}</p>
-          </div>
-          <div className="hidden shrink-0 flex-col items-end gap-2 lg:flex">
             {meta.antes && (
-              <p className="text-xs text-metal-400">
+              <p className="mt-1 hidden text-xs text-metal-400 lg:block">
                 Ajuda ter lido:{' '}
                 {meta.antes.map((anterior, indice) => (
                   <span key={anterior}>
@@ -71,17 +69,17 @@ export default function SystemDesignTopico() {
                 ))}
               </p>
             )}
-            <div className="flex flex-wrap items-center justify-end gap-2">
-              <Tag variant="primary" size="sm">
-                {modulosSystemDesign[meta.modulo]}
-              </Tag>
-              <Tag variant="info" size="sm">
-                {niveisSystemDesign[meta.nivel]}
-              </Tag>
-              <Tag variant="outline" size="sm" icon={<Clock className="h-3 w-3" aria-hidden="true" />}>
-                <span className="tabular-nums">{minutos} min</span>
-              </Tag>
-            </div>
+          </div>
+          <div className="hidden shrink-0 flex-wrap items-center justify-end gap-2 lg:flex">
+            <Tag variant="primary" size="sm">
+              {modulosSystemDesign[meta.modulo]}
+            </Tag>
+            <Tag variant="info" size="sm">
+              {niveisSystemDesign[meta.nivel]}
+            </Tag>
+            <Tag variant="outline" size="sm" icon={<Clock className="h-3 w-3" aria-hidden="true" />}>
+              <span className="tabular-nums">{minutos} min</span>
+            </Tag>
           </div>
         </header>
 
